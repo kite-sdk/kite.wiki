@@ -1,0 +1,130 @@
+This page documents how to make a CDK release. Pre-requisites:
+* You must have the correct credentials to commit to the [Kite repo](https://github.com/kite-sdk/kite) and [Kite examples repo](https://github.com/kite-sdk/kite-examples) from the command line. (This [GitHub article about SSH issues](https://help.github.com/articles/error-permission-denied-publickey) has some useful advice if you are getting an error.)
+* You must have the necessary credentials in `~/.m2/settings.xml` to deploy artifacts to the Cloudera Maven repository.
+* You must add your GitHub credentials to `~/.m2/settings.xml` to deploy the site documentation to GitHub pages (more [details](https://github.com/github/maven-plugins)):
+```
+<server>
+  <id>github</id>
+  <password>YOUR-OAUTH2-TOKEN</password>
+</server>
+```
+
+### Pre-release sanity checks
+* Ensure the build is clean with `mvn clean install`
+* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/cdk/warnings27/trendDetails/?
+* Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation.
+```bash
+export MAVEN_OPTS=-Xmx512m
+mvn post-site site:stage -DstagingDirectory=/tmp/cdk-stage -DtopSiteURL=http://kite-sdk.org
+open /tmp/kite-stage/docs/*/index.html
+```
+* Check _target/site/jdiff/missingSinces.txt_ for missing javadoc documentation and @since tags and fix anything that it reports.
+
+### Generate release notes
+* In [JIRA](https://issues.cloudera.org/browse/CDK), create a new release version for the release _after_ the one you are doing.
+* If there are any open issues against the release, then fix them or push them to the next release.
+* Update _src/site/markdown/release_notes.md_ with a section for the new release describing the high-level changes.
+* Push all your changes.
+
+### Do the release
+* We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
+* First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct.
+```bash
+VERSION=...
+mvn release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION -DdryRun=true
+```
+* If the dry run worked, then prepare the release.
+```bash
+mvn release:clean release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION
+```
+* Perform the release - this will deploy the artifacts to Maven.
+```bash
+mvn release:perform
+```
+* Note that if anything fails you can rollback with `mvn release:rollback`, although this does not delete tags in the repo, so you should delete these [manually](http://nathanhoad.net/how-to-delete-a-remote-git-tag).
+
+### Publish the docs
+```bash
+export MAVEN_OPTS=-Xmx512m
+export REMOTE=origin
+git checkout release-$VERSION
+mvn site-deploy
+git checkout -b gh-pages $REMOTE/gh-pages
+git pull $REMOTE gh-pages
+rm -rf docs/current
+cp -r docs/$VERSION docs/current
+git add docs/current
+git commit -am "Update 'current' link to $VERSION."
+git push $REMOTE gh-pages
+git checkout master
+```
+Then check in the jdiff files for the release:
+* Back in the `master` branch, edit the top-level _pom.xml_ to update `previous.project.version` to the version you just released.
+* Copy and commit the jdiff XML file:
+```bash
+cp ./target/site/jdiff/*.xml ./src/jdiff/
+git add src/jdiff
+git commit -am "Update jdiff files."
+git push $REMOTE master
+```
+
+### Update kite-examples and associated integration tests
+* Create a new branch:
+```bash
+SED="sed -i ''" # on Linux omit the space after -i: "sed -i''"
+
+VERSION=...
+git checkout -b $VERSION
+for module in $(ls -d -- */); do
+  (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
+done
+# Edit all POMs that reference CDK to use the new, non-snapshot version
+find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$VERSION</cdk-version>|"
+git diff
+for module in $(ls -d -- */); do
+  (cd $module; mvn install)
+done
+git commit -am "Update to use version $VERSION artifacts."
+```
+* Update the master branch too:
+```bash
+NEW_VERSION=... # e.g. 0.7.1-SNAPSHOT
+git checkout master
+for module in $(ls -d -- */); do
+  (cd $module; mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false)
+done
+# Edit all POMs that reference CDK to use the next snapshot version
+find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$NEW_VERSION</cdk-version>|"
+git commit -am "Prepare for next development iteration $NEW_VERSION"
+```
+* Update cdk-examples-integration-tests and run against the QuickStart VM:
+```bash
+VERSION=...
+git checkout -b $VERSION
+mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
+# Edit all POMs that reference CDK to use the new, non-snapshot version
+find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$VERSION</cdk-version>|"
+git diff
+# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/cdk-examples-integration-tests)
+mvn clean verify
+git commit -am "Update to use version $VERSION artifacts."
+```
+* Update the master branch too:
+```bash
+NEW_VERSION=... # e.g. 0.7.1-SNAPSHOT
+git checkout master
+mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false
+find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$NEW_VERSION</cdk-version>|"
+git commit -am "Prepare for next development iteration $NEW_VERSION"
+```
+* Push all changes
+* Update the links for both the [CDK](https://github.com/cloudera/cdk) and [CDK examples](https://github.com/cloudera/cdk-examples) repos to point to the new versions.
+
+### Post-release sanity checks
+* Run a sanity check such as trying one of the examples.
+
+### Post-release tasks
+* In JIRA, under [Manage Versions](https://issues.cloudera.org/secure/project/ManageVersions.jspa?pid=10143), click 'release' to show the version is released.
+
+### Announce the release
+* Consult a previous release for an example.
