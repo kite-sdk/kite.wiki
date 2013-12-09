@@ -30,7 +30,7 @@ open /tmp/kite-stage/docs/*/index.html
 * We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
 * First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct.
 ```bash
-VERSION=...
+export VERSION=...
 mvn release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION -DdryRun=true
 ```
 * If the dry run worked, then prepare the release.
