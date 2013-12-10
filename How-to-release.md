@@ -71,7 +71,7 @@ git push $REMOTE master
 ### Update kite-examples and associated integration tests
 * Create a new branch:
 ```bash
-SED="sed -i ''" # on Linux omit the space after -i: "sed -i''"
+SED="sed -i ''" # on Linux omit argument after -i: "sed -i"
 
 export VERSION=...
 git checkout -b $VERSION
