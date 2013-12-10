@@ -73,13 +73,13 @@ git push $REMOTE master
 ```bash
 SED="sed -i ''" # on Linux omit the space after -i: "sed -i''"
 
-VERSION=...
+export VERSION=...
 git checkout -b $VERSION
 for module in $(ls -d -- */); do
   (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
 done
 # Edit all POMs that reference CDK to use the new, non-snapshot version
-find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$VERSION</cdk-version>|"
+find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
 for module in $(ls -d -- */); do
   (cd $module; mvn install)
