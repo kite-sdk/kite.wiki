@@ -69,43 +69,48 @@ git push $REMOTE master
 ```
 
 ### Update kite-examples and associated integration tests
-* Create a new branch:
+* Update the `master` branch:
 ```bash
+# in the kite-examples project
 SED="sed -i ''" # on Linux omit argument after -i: "sed -i"
-
-export VERSION=...
-git checkout -b $VERSION
+VERSION=... # e.g., 0.10.0
+git checkout master
 for module in $(ls -d -- */); do
   (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
 done
-# Edit all POMs that reference CDK to use the new, non-snapshot version
+# Edit all POMs that reference Kite to use the current version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
-git diff
-for module in $(ls -d -- */); do
-  (cd $module; mvn install)
-done
-git commit -am "Update to use version $VERSION artifacts."
+git commit -am "Update stable examples for version $VERSION"
+git push $REMOTE master
 ```
-* Update the master branch too:
+* Create a new branch for the current version:
 ```bash
-NEW_VERSION=... # e.g. 0.7.1-SNAPSHOT
 git checkout master
-for module in $(ls -d -- */); do
-  (cd $module; mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false)
-done
-# Edit all POMs that reference CDK to use the next snapshot version
-find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$NEW_VERSION</cdk-version>|"
-git commit -am "Prepare for next development iteration $NEW_VERSION"
+git checkout -b $VERSION
+git push $REMOTE $VERSION
 ```
-* Update cdk-examples-integration-tests and run against the QuickStart VM:
+* Update the `snapshot` branch:
 ```bash
-VERSION=...
+VERSION=... # e.g.,  # e.g., 0.10.1-SNAPSHOT
+git checkout snapshot
+for module in $(ls -d -- */); do
+  (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
+done
+# Edit all POMs that reference Kite to use the current version
+find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
+git commit -am "Update snapshot examples for version $VERSION"
+git push $REMOTE snapshot
+```
+* Update `cdk-examples-integration-tests` for the new SNAPSHOT and run against the QuickStart VM:
+```bash
+# in the kite-examples-integration-tests project
+VERSION=... # e.g., 0.10.1-SNAPSHOT
 git checkout -b $VERSION
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference CDK to use the new, non-snapshot version
-find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$VERSION</cdk-version>|"
+find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
-# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/cdk-examples-integration-tests)
+# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Update to use version $VERSION artifacts."
 ```
