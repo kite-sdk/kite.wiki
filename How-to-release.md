@@ -101,11 +101,11 @@ find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-versi
 git commit -am "Update snapshot examples for version $VERSION"
 git push $REMOTE snapshot
 ```
-* Update `cdk-examples-integration-tests` for the new SNAPSHOT and run against the QuickStart VM:
+* Update `cdk-examples-integration-tests` for the new version and run against the QuickStart VM:
 ```bash
 # in the kite-examples-integration-tests project
-VERSION=... # e.g., 0.10.1-SNAPSHOT
-git checkout -b $VERSION
+VERSION=... # e.g., 0.10.0
+git checkout master
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference CDK to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
@@ -113,17 +113,21 @@ git diff
 # run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Update to use version $VERSION artifacts."
+git push $REMOTE master
 ```
-* Update the master branch too:
+* Update the snapshot branch too:
 ```bash
-NEW_VERSION=... # e.g. 0.7.1-SNAPSHOT
-git checkout master
-mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false
-find . -name pom.xml | xargs $SED "s|<cdk-version>.*</cdk-version>|<cdk-version>$NEW_VERSION</cdk-version>|"
-git commit -am "Prepare for next development iteration $NEW_VERSION"
+VERSION=... # e.g., 0.10.1-SNAPSHOT
+git checkout snapshot
+mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
+# Edit all POMs that reference CDK to use the new, non-snapshot version
+find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
+git diff
+# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
+mvn clean verify
+git commit -am "Prepare for next development iteration $VERSION"
+git push $REMOTE snapshot
 ```
-* Push all changes
-* Update the links for both the [CDK](https://github.com/cloudera/cdk) and [CDK examples](https://github.com/cloudera/cdk-examples) repos to point to the new versions.
 
 ### Post-release sanity checks
 * Run a sanity check such as trying one of the examples.
