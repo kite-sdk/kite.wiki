@@ -1,4 +1,4 @@
-This page documents how to make a CDK release. Pre-requisites:
+This page documents how to make a Kite release. Pre-requisites:
 * You must have the correct credentials to commit to the [Kite repo](https://github.com/kite-sdk/kite) and [Kite examples repo](https://github.com/kite-sdk/kite-examples) from the command line. (This [GitHub article about SSH issues](https://help.github.com/articles/error-permission-denied-publickey) has some useful advice if you are getting an error.)
 * You must have the necessary credentials in `~/.m2/settings.xml` to deploy artifacts to the Cloudera Maven repository.
 * You must add your GitHub credentials to `~/.m2/settings.xml` to deploy the site documentation to GitHub pages (more [details](https://github.com/github/maven-plugins)):
@@ -11,11 +11,11 @@ This page documents how to make a CDK release. Pre-requisites:
 
 ### Pre-release sanity checks
 * Ensure the build is clean with `mvn clean install`
-* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/cdk/warnings27/trendDetails/?
+* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings27/trendDetails/?
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation.
 ```bash
 export MAVEN_OPTS=-Xmx512m
-mvn post-site site:stage -DstagingDirectory=/tmp/cdk-stage -DtopSiteURL=http://kite-sdk.org
+mvn post-site site:stage -DstagingDirectory=/tmp/kite-stage -DtopSiteURL=http://kite-sdk.org
 open /tmp/kite-stage/docs/*/index.html
 ```
 * Check _target/site/jdiff/missingSinces.txt_ for missing javadoc documentation and @since tags and fix anything that it reports.
@@ -101,13 +101,13 @@ find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-versi
 git commit -am "Update snapshot examples for version $VERSION"
 git push $REMOTE snapshot
 ```
-* Update `cdk-examples-integration-tests` for the new version and run against the QuickStart VM:
+* Update `kite-examples-integration-tests` for the new version and run against the QuickStart VM:
 ```bash
 # in the kite-examples-integration-tests project
 VERSION=... # e.g., 0.10.0
 git checkout master
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
-# Edit all POMs that reference CDK to use the new, non-snapshot version
+# Edit all POMs that reference Kite to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
 # run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
@@ -120,7 +120,7 @@ git push $REMOTE master
 VERSION=... # e.g., 0.10.1-SNAPSHOT
 git checkout snapshot
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
-# Edit all POMs that reference CDK to use the new, non-snapshot version
+# Edit all POMs that reference Kite to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
 # run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
