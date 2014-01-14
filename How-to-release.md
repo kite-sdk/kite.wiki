@@ -82,6 +82,10 @@ done
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git commit -am "Update stable examples for version $VERSION"
 git push $REMOTE master
+# build so the integration tests can run
+for module in $(ls -d -- */); do
+  (cd $module; mvn clean install)
+done
 ```
 * Create a new branch for the current version:
 ```bash
