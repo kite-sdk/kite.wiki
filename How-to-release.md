@@ -1,4 +1,5 @@
 This page documents how to make a Kite release. Pre-requisites:
+* You must have sent an email to the list saying when the release is planned for and when committers should stop committing to the master branch.
 * You must have the correct credentials to commit to the [Kite repo](https://github.com/kite-sdk/kite) and [Kite examples repo](https://github.com/kite-sdk/kite-examples) from the command line. (This [GitHub article about SSH issues](https://help.github.com/articles/error-permission-denied-publickey) has some useful advice if you are getting an error.)
 * You must have the necessary credentials in `~/.m2/settings.xml` to deploy artifacts to the Cloudera Maven repository.
 * You must add your GitHub credentials to `~/.m2/settings.xml` to deploy the site documentation to GitHub pages (more [details](https://github.com/github/maven-plugins)):
