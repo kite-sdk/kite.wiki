@@ -57,7 +57,7 @@ git checkout -b gh-pages $REMOTE/gh-pages
 git pull $REMOTE gh-pages
 rm -rf docs/current
 cp -r docs/$VERSION docs/current
-git add docs/current
+git add --all docs/current
 git commit -am "Update 'current' link to $VERSION."
 git push $REMOTE gh-pages
 git checkout master
