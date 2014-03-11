@@ -43,7 +43,7 @@ mvn release:clean release:prepare -DautoVersionSubmodules=true -DreleaseVersion=
 ```
 * Perform the release - this will deploy the artifacts to Maven.
 ```bash
-mvn release:perform
+mvn release:perform -Darguments="-Dmaven.test.skip=true"
 ```
 * Note that if anything fails you can rollback with `mvn release:rollback`, although this does not delete tags in the repo, so you should delete these [manually](http://nathanhoad.net/how-to-delete-a-remote-git-tag).
 
