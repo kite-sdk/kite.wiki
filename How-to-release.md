@@ -82,6 +82,7 @@ git push $REMOTE master
 SED="sed -i ''" # on Linux omit argument after -i: "sed -i"
 VERSION=... # e.g., 0.10.0
 git checkout master
+git merge -X theirs snapshot # merge all changes to snapshot
 for module in $(ls -d -- */); do
   (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
 done
@@ -117,6 +118,7 @@ git push $REMOTE snapshot
 # in the kite-examples-integration-tests project
 VERSION=... # e.g., 0.10.0
 git checkout master
+git merge -X theirs snapshot # merge all changes to snapshot
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference Kite to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
