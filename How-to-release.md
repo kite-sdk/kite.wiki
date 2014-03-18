@@ -11,9 +11,11 @@ This page documents how to make a Kite release. Pre-requisites:
 ```
 
 ### Pre-release sanity checks
-* Ensure the build is clean with:
- * `mvn clean install`
- * `mvn clean install -Dhadoop.profile=1 -Dthrift.version=0.9.0 # see CDK-357 for why we need thrift.version`
+* Ensure the CI builds are clean:
+ * Check the [latest Travis CI builds](https://travis-ci.org/kite-sdk/kite/builds) for master or build locally with:
+   * `mvn clean install`
+    * `mvn clean install -Dhadoop.profile=1 -Dthrift.version=0.9.0 # see CDK-357 for why we need thrift.version`
+* Ensure the java-7 build is clean:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
 * Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings27/trendDetails/?
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation.
