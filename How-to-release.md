@@ -18,6 +18,7 @@ This page documents how to make a Kite release. Pre-requisites:
 * Ensure the java-7 build is clean:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
 * Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings27/trendDetails/?
+* If releasing a major version, edit the top-level _pom.xml_ to update `previous.project.version` to the current major version.
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation.
 ```bash
 export MAVEN_OPTS=-Xmx512m
@@ -67,8 +68,6 @@ git push $REMOTE gh-pages
 git checkout master
 ```
 Then check in the jdiff files for the release:
-* Back in the `master` branch, edit the top-level _pom.xml_ to update `previous.project.version` to the version you just released.
-* Re-enable the Hadoop 1 modules in kite-hadoop-dependencies/pom.xml.
 * Copy and commit the jdiff XML file:
 ```bash
 cp ./target/site/jdiff/*.xml ./src/jdiff/
@@ -76,6 +75,9 @@ git add src/jdiff
 git commit -am "Update jdiff files."
 git push $REMOTE master
 ```
+
+Re-enable hadoop-1 dependencies and update the versions (by hand) to the new SNAPSHOT version:
+* Re-enable the Hadoop 1 modules in kite-hadoop-dependencies/pom.xml.
 
 ### Update kite-examples and associated integration tests
 * Update the `master` branch:
