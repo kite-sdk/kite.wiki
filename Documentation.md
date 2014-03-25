@@ -9,4 +9,4 @@ This is the [current documentation](http://kitesdk.org/docs/current/), providing
 
 ## Documentation Plan
 
-Documentation planning uses [systematic design](http://github.com/kite-sdk/kite/wiki/Design), building from the most generic and essential skills required to get started, addressing more specific skills further up the hierarchy.
+Documentation planning uses [systematic design](http://github.com/kite-sdk/kite/wiki/Documentation Design), building from the most generic and essential skills required to get started, addressing more specific skills further up the hierarchy.
