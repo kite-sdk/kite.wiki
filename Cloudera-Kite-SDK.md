@@ -1,19 +1,19 @@
 This is the landing page for new Cloudera Kite documentation in progress.
 
-Defining a Schema
+#Defining a Schema
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
 
-Defining a Dataset
+#Defining a Dataset
 
-Loading Data
+#Loading Data
 * Loading from CSV
 * Loading with Flume
 
-Viewing Data
+#Viewing Data
 * Viewing with CLI
 * Viewing with Impala
 
-Querying Data
+#Querying Data
 * Query with Hive 
