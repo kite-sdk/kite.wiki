@@ -1,6 +1,4 @@
 This is the landing page for new Cloudera Kite documentation in progress.
-[[Defining a Schema| https://github.com/kite-sdk/kite/wiki/Cloudera-Kite-SDK/#Viewing]]
-
 
 #Defining a Schema
 * Inferring a schema from a Java class
