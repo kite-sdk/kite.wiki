@@ -1,5 +1,5 @@
 This is the landing page for new Cloudera Kite documentation in progress.
-[Defining a Schema](#Viewing Data)
+[Defining a Schema](./#Viewing Data)
 
 #Defining a Schema
 * Inferring a schema from a Java class
