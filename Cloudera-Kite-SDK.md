@@ -14,6 +14,9 @@ Many of these objects are interfaces, permitting multiple implementations, each 
 
 While, in theory, any implementation of Hadoop’s FileSystem abstract class is supported by the Kite Data module, only the local and HDFS filesystem implementations are tested and officially supported.
 
+#Defining Entities
+
+
 #Defining a Schema
 * [What is a schema, and why do you need one?](What is a schema, and why do you need one?)
 * Inferring a schema from a Java class
