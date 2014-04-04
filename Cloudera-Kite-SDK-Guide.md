@@ -22,7 +22,7 @@ An entity is a single record in a dataset. The name _entity_ is a better term th
 Entities can be simple types, representing data structures with a few string attributes, or as complex as necessary.
 
 #Schemas
-* [What is a schema, and why do you need one?](What is a schema, and why do you need one?)
+* What is a schema, and why do you need one?
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
@@ -30,7 +30,7 @@ Entities can be simple types, representing data structures with a few string att
 #Dataset Descriptor
 * What is a dataset descriptor, and why do you need one?
 
-#Dataset Instance
+#Dataset Repository
 * Loading data from CSV
 * Loading data with Flume
 
