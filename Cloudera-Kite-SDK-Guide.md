@@ -6,7 +6,8 @@ The primary actors in the Data module are:
 * schemas
 * dataset descriptors
 * dataset repositories
-* datasets, dataset readers
+* datasets
+* dataset readers
 * dataset writers
 * metadata providers
 
