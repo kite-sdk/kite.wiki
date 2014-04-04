@@ -21,6 +21,8 @@ An entity is a single record in a dataset. The name _entity_ is a better term th
 
 Entities can be simple types, representing data structures with a few string attributes, or as complex as necessary.
 
+Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you want from your system. Once you identify the required fields, you can define one or more related entities that capture the information you need to create your output. Define the format and structure for your entities using a schema.
+
 #Schemas
 * What is a schema, and why do you need one?
 * Inferring a schema from a Java class
