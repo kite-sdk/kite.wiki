@@ -15,25 +15,28 @@ Many of these objects are interfaces, permitting multiple implementations, each 
 
 While, in theory, any implementation of Hadoop’s FileSystem abstract class is supported by the Kite Data module, only the local and HDFS filesystem implementations are tested and officially supported.
 
-#Defining Entities
+#Entities
 
+An entity is a single record in a dataset. The name _entity_ is a better term than _record_, because _record_ sounds as if it is a simple list of primitives, while _entity_ evokes the notion of a Plain Old Java Object as you would find in a JPA class (see [JPA Entity in Wikipedia.org](https://en.wikipedia.org/wiki/Java_Persistence_API#Entities). That said, _entity_ and _record_ are often used interchangeably when talking about datasets. 
 
-#Defining a Schema
+Entities can be simple types, representing data structures with a few string attributes, or as complex as necessary.
+
+#Schemas
 * [What is a schema, and why do you need one?](What is a schema, and why do you need one?)
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
 
-#Defining a Dataset Descriptor
+#Dataset Descriptor
 * What is a dataset descriptor, and why do you need one?
 
-#Creating a Dataset Instance
+#Dataset Instance
 * Loading data from CSV
 * Loading data with Flume
 
-#Viewing
+#Viewing Your Data
 * Viewing with CLI
 * Viewing with Impala
 
-#Querying Data
+#Querying Your Data
 * Query with Hive 
