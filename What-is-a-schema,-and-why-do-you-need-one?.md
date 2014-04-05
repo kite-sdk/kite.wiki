@@ -1,1 +1,0 @@
-Why you need a schema, Charlie.
