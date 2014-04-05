@@ -21,10 +21,31 @@ An entity is a single record in a dataset. The name _entity_ is a better term th
 
 Entities can be simple types, representing data structures with a few string attributes, or as complex as necessary.
 
-Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you want from your system. Once you identify the required fields, you can define one or more related entities that capture the information you need to create your output. Define the format and structure for your entities using a schema.
+Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you want from your system. Once you identify your required fields, you define one or more related entities where you store the information you need to create your output. Define the format and structure for your entities using a schema.
 
 #Schemas
-* What is a schema, and why do you need one?
+
+A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition stored with each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
+`{`
+  `"type" : "record",`
+  `"name" : "Movie",`
+  `"fields" : [ {`
+    `"name" : "movieId",`
+    `"type" : "int"`
+  `}, {`
+    `"name" : "title",`
+    `"type" : "string"`
+  `}, {`
+    `"name" : "releaseDate",`
+    `"type" : "string"`
+  `}, {`
+    `"name" : "videoReleaseDate",`
+    `"type" : "string"`
+  `}, {`
+    `"name" : "imdbURL",`
+    `"type" : "string"`
+  `} ]`
+`}` 
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
