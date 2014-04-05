@@ -26,7 +26,9 @@ Best practices are to define the output for your system, identifying all of the 
 #Schemas
 
 A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition stored with each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
-`{
+
+***
+{
   "type" : "record",
   "name" : "Movie",
   "fields" : [ {
@@ -45,7 +47,10 @@ A schema defines the field names and datatypes for a dataset. Kite relies on an 
     "name" : "imdbURL",
     "type" : "string"
   } ]
-}`
+}
+
+***
+
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
