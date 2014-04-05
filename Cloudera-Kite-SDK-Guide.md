@@ -28,7 +28,8 @@ Best practices are to define the output for your system, identifying all of the 
 A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition stored with each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
 
 ***
-![Schema for the Movies Dataset](https://github.com/DennisDawson/KiteImages/blob/master/movieSchema.png)
+
+![Schema for the movies dataset.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/movieSchema.png)
 
 ***
 
