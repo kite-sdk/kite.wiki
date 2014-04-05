@@ -29,23 +29,41 @@ A schema defines the field names and datatypes for a dataset. Kite relies on an 
 
 ***
 {
+
   "type" : "record",
+
   "name" : "Movie",
+
   "fields" : [ {
+
     "name" : "movieId",
+
     "type" : "int"
+
   }, {
+
     "name" : "title",
+
     "type" : "string"
+
   }, {
+
     "name" : "releaseDate",
+
     "type" : "string"
+
   }, {
+
     "name" : "videoReleaseDate",
+
     "type" : "string"
+
   }, {
+
     "name" : "imdbURL",
+
     "type" : "string"
+
   } ]
 }
 
