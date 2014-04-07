@@ -32,9 +32,9 @@ A schema defines the field names and datatypes for a dataset. Kite relies on an 
 ![Schema for the movies dataset.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/movieSchema.png)
 
 ***
-The goal is to get the schema into this format and store it in the dataset repository. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
+The goal is to get the schema into the *.avsc format and store it in the Hadoop file system. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
 
-* Inferring a schema from a Java class
+* [Inferring a schema from a Java class](Inferring_a_Schema_from_a_Java_Class)
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
 
