@@ -19,9 +19,9 @@ While, in theory, any implementation of Hadoop’s FileSystem abstract class is 
 
 An entity is a single record in a dataset. The name _entity_ is a better term than _record_, because _record_ sounds as if it is a simple list of primitives, while _entity_ evokes the notion of a Plain Old Java Object as you would find in a JPA class (see [JPA Entity](https://en.wikipedia.org/wiki/Java_Persistence_API#Entities) in Wikipedia.org). That said, _entity_ and _record_ are often used interchangeably when talking about datasets. 
 
-Entities can be simple types, representing data structures with a few string attributes, or as complex as necessary.
+Entities can be simple types, representing data structures with a few string attributes, or as complex as you require.
 
-Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you want from your system. Once you identify your required fields, you define one or more related entities where you store the information you need to create your output. Define the format and structure for your entities using a schema.
+Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you need. Once you identify your required fields, you define one or more related entities where you store the information you need to create your output. Define the format and structure for your entities using a schema.
 
 #Schemas
 
