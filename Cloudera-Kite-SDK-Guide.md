@@ -25,14 +25,14 @@ Best practices are to define the output for your system, identifying all of the 
 
 #Schemas
 
-A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition stored with each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
+A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition for each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
 
 ***
 
 ![Schema for the movies dataset.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/movieSchema.png)
 
 ***
-The goal is to get the schema into this format and stored with the dataset. To get the schema into the correct format, you can enter it directly, import an *.avsc file, or infer the schema from an existing data file. The following links take you to an example for each of these approaches. Choose one that fits your needs.
+The goal is to get the schema into this format and store it in the dataset repository. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
 
 * Inferring a schema from a Java class
 * Inferring a schema from an Avro data file
