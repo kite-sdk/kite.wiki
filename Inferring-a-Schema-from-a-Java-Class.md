@@ -11,11 +11,11 @@ For example, the following class defines a Java object that provides access to t
    private String releaseDate;
    private String url;
 
-    public Movie(int id, String title, String releaseDate, String url) {
+    public Movie(int id, String title, String releaseDate, String imdbUrl) {
 	  this.id = id;
 	  this.title = title;
 	  this.releaseDate = releaseDate;
-	  this.url = url;
+	  this.imdbUrl = imdbUrl;
     }
 	
   public Movie() {
@@ -48,17 +48,17 @@ For example, the following class defines a Java object that provides access to t
 	  this.releaseDate = releaseDate;
   }
   
-  public String getUrl () {
-	  return url;
+  public String getImdbUrl () {
+	  return imdbUrl;
   }
   
-  public void setUrl (String url) {
-	  this.url = url;
+  public void setImdbUrl (String url) {
+	  this.imdbUrl = imdbUrl;
   }
   
   public void describeMovie() {
 	  System.out.println(title + ", ID: " + id + ", was released on " + 
-		releaseDate + ". For more info, see " + url + ".");
+		releaseDate + ". For more info, see " + imdbUrl + ".");
   }
 }
 ```
@@ -82,7 +82,7 @@ The Builder uses the field names and data types to construct an Avro schema defi
     "name" : "releaseDate",
     "type" : [ "null", "string" ],
   }, {
-    "name" : "url",
+    "name" : "imdbUrl",
     "type" : [ "null", "string" ],
   }
 }
