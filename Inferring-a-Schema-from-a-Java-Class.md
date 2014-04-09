@@ -4,65 +4,105 @@ For example, the following class defines a Java object that provides access to t
 
 ***
 
-`package org.kitesdk.examples.data;`
+`package org.kitesdk.examples.data;
+  /** Simple Movie class */
+  class Movie {
 
-`/** Simple Movie class */`
-`class Movie {`
-  `private int id;`
-  `private String title;`
-  `private String releaseDate;`
-  `private String url;`
+   private int id;
 
-  `public Movie(int id, String title, String releaseDate, String url) {`
-	  `this.id = id;`
-	  `this.title = title;`
-	  `this.releaseDate = releaseDate;`
-	  `this.url = url;`
-  `}`
+   private String title;
+
+   private String releaseDate;
+
+   private String url;
+
+
+    `public Movie(int id, String title, String releaseDate, String url) {
+
+	  this.id = id;
+
+	  this.title = title;
+
+	  this.releaseDate = releaseDate;
+
+	  this.url = url;
+
+    }`
+
 	
   `public Movie() {`
+
     `// Empty constructor for serialization purposes`
+
   `}`
+
   
   `public int getId() {`
+
 	  `return id;`
+
   `}`
+
  
  `public void setId (int id)`
+
  `{`
+
 	 `this.id = id;`
+
+
  `}`
 
+
   `public String getTitle() {`
+
     `return title;`
+
   `}`
+
 
   `public void setTitle(String title) {`
     `this.title = title;`
   `}`
   
   `public String getReleaseDate() {`
+
 	  `return releaseDate;`
+
   `}`
+
   
   `public void setReleaseDate (String releaseDate) {`
+
 	  `this.releaseDate = releaseDate;`
+
   `}`
   
+
   `public String getUrl () {`
+
 	  `return url;`
+
   `}`
   
+
   `public void setUrl (String url) {`
+
 	  `this.url = url;`
+
   `}`
+
   
   `public void describeMovie() {`
+
 	  `System.out.println(title + ", ID: " + id + ", was released on " + `
+
 		`releaseDate + ". For more info, see " + url + ".");`
+
   `}`
  
 `}`
+
 ***
 Use `DatasetDescriptor.Builder schema(Movie.class).Build();` to create a new schema.
 
