@@ -9,7 +9,7 @@ For example, the following class defines a Java object that provides access to t
    private int id;
    private String title;
    private String releaseDate;
-   private String url;
+   private String imdbUrl;
 
     public Movie(int id, String title, String releaseDate, String imdbUrl) {
 	  this.id = id;
@@ -52,7 +52,7 @@ For example, the following class defines a Java object that provides access to t
 	  return imdbUrl;
   }
   
-  public void setImdbUrl (String url) {
+  public void setImdbUrl (String imdbUrl) {
 	  this.imdbUrl = imdbUrl;
   }
   
