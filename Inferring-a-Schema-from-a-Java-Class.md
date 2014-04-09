@@ -66,7 +66,7 @@ For example, the following class defines a Java object that provides access to t
 ***
 Use `DatasetDescriptor.Builder schema(Movie.class).Build();` to create a new schema.
 
-The Builder uses the field names and data types to construct an Avro schema definition.
+The Builder uses the field names and data types to construct an Avro schema definition and store it in the default location.
 ***
 ```
 {
