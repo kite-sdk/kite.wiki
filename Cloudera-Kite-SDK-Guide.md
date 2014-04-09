@@ -34,9 +34,14 @@ A schema defines the field names and datatypes for a dataset. Kite relies on an 
 ***
 The goal is to get the schema into the *.avsc format and store it in the Hadoop file system. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
 
+## Command Line Interface
+* Inferring a schema from a Comma-Separated Value file.
+
+## Java API
 * [Inferring a schema from a Java class](Inferring a Schema from a Java Class)
 * Inferring a schema from an Avro data file
 * Importing an Avro *.avsc schema
+* Creating a schema from a string
 
 #Dataset Descriptor
 * What is a dataset descriptor, and why do you need one?
