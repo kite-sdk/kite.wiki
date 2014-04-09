@@ -3,8 +3,7 @@ You can use the `public <T> DatasetDescriptor.Builder schema(Class<T> type)` met
 For example, the following class defines a Java object that provides access to the ID, Title, Release Date, and IMDB URL for a movie database.
 
 ***
-
-`package org.kitesdk.examples.data;
+```package org.kitesdk.examples.data;
   /** Simple Movie class */
   class Movie {
 
@@ -17,7 +16,7 @@ For example, the following class defines a Java object that provides access to t
    private String url;
 
 
-    `public Movie(int id, String title, String releaseDate, String url) {
+    public Movie(int id, String title, String releaseDate, String url) {
 
 	  this.id = id;
 
@@ -27,81 +26,61 @@ For example, the following class defines a Java object that provides access to t
 
 	  this.url = url;
 
-    }`
+    }
 
 	
-  `public Movie() {`
+  public Movie() {
 
-    `// Empty constructor for serialization purposes`
+    // Empty constructor for serialization purposes
 
-  `}`
+  }
 
   
-  `public int getId() {`
+  public int getId() {
 
-	  `return id;`
+	  return id;
 
-  `}`
+  }
 
  
- `public void setId (int id)`
+ public void setId (int id)
+ {
+	 this.id = id;
+ }
 
- `{`
+ public String getTitle() {
+    return title;
+ }
 
-	 `this.id = id;`
-
-
- `}`
-
-
-  `public String getTitle() {`
-
-    `return title;`
-
-  `}`
-
-
-  `public void setTitle(String title) {`
-    `this.title = title;`
-  `}`
+  public void setTitle(String title) {
+    this.title = title;
+  }
   
-  `public String getReleaseDate() {`
-
-	  `return releaseDate;`
-
-  `}`
-
+  public String getReleaseDate() {
+	  return releaseDate;
+  }
   
-  `public void setReleaseDate (String releaseDate) {`
-
-	  `this.releaseDate = releaseDate;`
-
-  `}`
+  public void setReleaseDate (String releaseDate) {
+	  this.releaseDate = releaseDate;
+  }
   
+  public String getUrl () {
 
-  `public String getUrl () {`
+	  return url;
 
-	  `return url;`
-
-  `}`
+  }
   
-
-  `public void setUrl (String url) {`
-
-	  `this.url = url;`
-
-  `}`
-
+  public void setUrl (String url) {
+	  this.url = url;
+  }
   
-  `public void describeMovie() {`
+  public void describeMovie() {
+	  System.out.println(title + ", ID: " + id + ", was released on " + 
+		releaseDate + ". For more info, see " + url + ".");
 
-	  `System.out.println(title + ", ID: " + id + ", was released on " + `
-
-		`releaseDate + ". For more info, see " + url + ".");`
-
-  `}`
+  }
  
-`}`
+}```
 
 ***
 Use `DatasetDescriptor.Builder schema(Movie.class).Build();` to create a new schema.
