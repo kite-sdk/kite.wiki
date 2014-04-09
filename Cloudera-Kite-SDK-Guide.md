@@ -28,9 +28,19 @@ Best practices are to define the output for your system, identifying all of the 
 A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition for each dataset. For example, this is the schema definition for a table listing movies from the [put in all the disclaimers and stuff] dataset.
 
 ***
-
-![Schema for the movies dataset.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/movieSchema.png)
-
+```
+{
+  "type":"record",
+  "name":"Movie",
+  "namespace":"org.kitesdk.examples.data",
+  "fields":[
+    {"name":"id","type":"int"},
+    {"name":"title","type":"string"},
+    {"name":"releaseDate","type":"string"},
+    {"name":"imdbUrl","type":"string"}
+  ]
+}
+```
 ***
 The goal is to get the schema into the *.avsc format and store it in the Hadoop file system. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
 
