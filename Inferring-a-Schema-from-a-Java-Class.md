@@ -6,40 +6,24 @@ For example, the following class defines a Java object that provides access to t
  package org.kitesdk.examples.data;
   /** Simple Movie class */
   class Movie {
-
    private int id;
-
    private String title;
-
    private String releaseDate;
-
    private String url;
 
-
     public Movie(int id, String title, String releaseDate, String url) {
-
 	  this.id = id;
-
 	  this.title = title;
-
 	  this.releaseDate = releaseDate;
-
 	  this.url = url;
-
     }
-
 	
   public Movie() {
-
     // Empty constructor for serialization purposes
-
   }
 
-  
   public int getId() {
-
-	  return id;
-
+    return id;
   }
 
  
@@ -65,9 +49,7 @@ For example, the following class defines a Java object that provides access to t
   }
   
   public String getUrl () {
-
 	  return url;
-
   }
   
   public void setUrl (String url) {
@@ -77,9 +59,7 @@ For example, the following class defines a Java object that provides access to t
   public void describeMovie() {
 	  System.out.println(title + ", ID: " + id + ", was released on " + 
 		releaseDate + ". For more info, see " + url + ".");
-
   }
- 
 }
 ```
 
