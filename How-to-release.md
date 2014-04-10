@@ -19,7 +19,7 @@ This page documents how to make a Kite release. Pre-requisites:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
 * Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings27/trendDetails/?
 * If releasing a major version, edit the top-level _pom.xml_ to update `previous.project.version` to the current major version.
-* Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation.
+* Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation. Are there any new packages that we shouldn't be publishing Javadoc for?
 ```bash
 export MAVEN_OPTS=-Xmx512m
 mvn post-site site:stage -DstagingDirectory=/tmp/kite-stage -DtopSiteURL=http://kite-sdk.org
