@@ -4,12 +4,12 @@ This is the landing page for new Cloudera Kite documentation in progress.
 The primary actors in the Data module are:
 * entities
 * schemas
+* metadata providers
 * dataset descriptors
-* dataset repositories
 * datasets
+* dataset repositories
 * dataset readers
 * dataset writers
-* metadata providers
 
 Many of these objects are interfaces, permitting multiple implementations, each with different functionality. The current release contains an implementation of each of these components for the Hadoop FileSystem abstraction (found in the org.kitesdk.data.filesystem package), for Hive (found in the org.kitesdk.data.hcatalog package), and for HBase (see the section about Dataset Repository URIs for how to access it).
 
@@ -44,9 +44,6 @@ A schema defines the field names and datatypes for a dataset. Kite relies on an 
 ***
 The goal is to get the schema into the *.avsc format and store it in the Hadoop file system. There are several ways to get the schema into the correct format. The following links take you to an example for each of these approaches.
 
-## Command Line Interface
-* Inferring a schema from a Comma-Separated Value file.
-
 ## Java API
 * [Inferring a schema from a Java class](Inferring a Schema from a Java Class)
 * Inferring a schema from an Avro data file
@@ -66,3 +63,16 @@ The goal is to get the schema into the *.avsc format and store it in the Hadoop 
 
 #Querying Your Data
 * Query with Hive 
+
+
+## Command Line Interface
+The command line interface (CLI) provides utility commands that let you quickly create a schema and dataset, import data from a CSV file, then view the results.
+* [create](Kite CLI create)
+* [delete](Kite CLI delete)
+* [csv-schema](Kite CLI csv-schema)
+* [obj-schema](Kite CLI obj-schema)
+* [schema](Kite CLI schema)
+* [csv-import](Kite CLI csv-import)
+* [show](Kite CLI show)
+
+
