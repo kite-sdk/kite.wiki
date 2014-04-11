@@ -63,14 +63,3 @@ The goal is to get the schema into the *.avsc format and store it in the Hadoop 
 
 #Querying Your Data
 * Query with Hive 
-
-# Command Line Interface
-The command line interface (CLI) provides utility commands that let you quickly create a schema and dataset, import data from a CSV file, then view the results.
-* [csv-schema](Kite CLI csv-schema)
-* [obj-schema](Kite CLI obj-schema)
-* [create](Kite CLI create)
-* [schema](Kite CLI schema)
-* [csv-import](Kite CLI csv-import)
-* [show](Kite CLI show)
-* [delete](Kite CLI delete)
-
