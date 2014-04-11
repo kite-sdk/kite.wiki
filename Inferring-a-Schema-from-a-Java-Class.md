@@ -4,7 +4,7 @@ For example, the following class defines a Java object that provides access to t
 
 ```
  package org.kitesdk.examples.data;
-  /** Simple Movie class */
+  /** Movie class */
   class Movie {
    private int id;
    private String title;
