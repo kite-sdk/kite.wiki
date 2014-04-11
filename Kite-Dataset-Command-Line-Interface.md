@@ -7,3 +7,4 @@ The Kite Dataset command line interface (CLI) provides utility commands that let
 * [csv-import](Kite Dataset CLI csv-import) (import a CSV data file)
 * [show](Kite Dataset CLI show) (show the first _n_ records of a dataset)
 * [delete](Kite Dataset CLI delete) (delete a dataset)
+* [help](Kite Dataset CLI help) (get help for the dataset command in general or a specific command)
