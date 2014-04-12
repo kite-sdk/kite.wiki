@@ -1,0 +1,34 @@
+Use `csv-schema` to generate a schema from a CSV file.
+
+## Syntax
+```
+dataset [general options] csv-schema <sample csv path> [command options]
+```
+###Options
+    `--skip-lines`
+	The number of lines to skip before the start of the CSV data. Default is 0.
+    `--quote`
+	Quote character in the CSV data file. Default is the double-quote (").
+    --delimiter
+	Delimiter character in the CSV data file. Default is the comma (,).
+     --escape
+	Escape character in the CSV data file. Default is the backslash (\).
+ * `--class, --record-name`
+	A class name or record name for the schema result. This value is required.
+    -o, --output
+	Save schema avsc to path
+    --no-header
+	Don't use first line as CSV header (default: false)
+    --minimize
+	Minimize schema file size (default: false)
+
+  * = required
+
+  Examples:
+
+    # Print the schema to standard out:
+    dataset csv-schema sample.csv
+
+    # Write schema to sample-schema.avsc:
+    dataset csv-schema sample.csv -o sample-schema.avsc
+```
