@@ -2,9 +2,8 @@ Use `csv-schema` to generate a schema from a CSV file.
 
 ## Syntax
 
-```
-dataset [general options] csv-schema <sample csv path> [command options]
-```
+`dataset [general options] csv-schema <sample csv path> [command options]`
+
 
 ###Options
     `--skip-lines`
