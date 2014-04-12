@@ -24,15 +24,16 @@ Escape character in the CSV data file. Default is the backslash (\).
 
  * `--class, --record-name`
 
-	A class name or record name for the schema result. This value is required.
+A class name or record name for the schema result. This value is required.
 
-    `-o, --output`
+`-o, --output`
 
-	Save schema avsc to path
+Save schema avsc to path
 
-    `--no-header`
+`--no-header`
 
-	Don't use first line as CSV header (default: false)
+The CSV data file does not have header information in the first line of the file. Fields are given default names *field_0*, *field_1,...field_n*.
+
     --minimize
 	Minimize schema file size (default: false)
 
