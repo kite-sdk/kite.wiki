@@ -42,8 +42,8 @@ Minimize schema file size (default: false)
 
 Print the schema to standard out:
 
-    `dataset csv-schema sample.csv --class Sample`
+`dataset csv-schema sample.csv --class Sample`
 
 Write the schema to sample-schema.avsc:
 
-    `dataset csv-schema sample.csv -o sample-schema.avsc`
+`dataset csv-schema sample.csv -o sample-schema.avsc`
