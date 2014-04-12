@@ -34,16 +34,16 @@ Save schema avsc to path
 
 The CSV data file does not have header information in the first line of the file. Fields are given default names *field_0*, *field_1,...field_n*.
 
-    --minimize
-	Minimize schema file size (default: false)
+`--minimize`
 
-  * = required
+Minimize schema file size (default: false)
 
-  Examples:
+##Examples:
 
-    # Print the schema to standard out:
-    dataset csv-schema sample.csv
+Print the schema to standard out:
 
-    # Write schema to sample-schema.avsc:
-    dataset csv-schema sample.csv -o sample-schema.avsc
-```
+    `dataset csv-schema sample.csv --class Sample`
+
+Write the schema to sample-schema.avsc:
+
+    `dataset csv-schema sample.csv -o sample-schema.avsc`
