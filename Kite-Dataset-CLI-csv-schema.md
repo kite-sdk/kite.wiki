@@ -1,9 +1,11 @@
 Use `csv-schema` to generate a schema from a CSV file.
 
 ## Syntax
+
 ```
 dataset [general options] csv-schema <sample csv path> [command options]
 ```
+
 ###Options
     `--skip-lines`
 	The number of lines to skip before the start of the CSV data. Default is 0.
