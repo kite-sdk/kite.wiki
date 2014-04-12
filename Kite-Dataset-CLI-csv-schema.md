@@ -6,18 +6,21 @@ Use `csv-schema` to generate a schema from a CSV file.
 
 
 ###Options
-    `--skip-lines`
+`--skip-lines`
 
-	The number of lines to skip before the start of the CSV data. Default is 0.
-    `--quote`
+The number of lines to skip before the start of the CSV data. Default is 0.
 
-	Quote character in the CSV data file. Default is the double-quote (").
-    `--delimiter`
+`--quote`
 
-	Delimiter character in the CSV data file. Default is the comma (,).
-     `--escape`
+Quote character in the CSV data file. Default is the double-quote (").
 
-	Escape character in the CSV data file. Default is the backslash (\).
+`--delimiter`
+
+Delimiter character in the CSV data file. Default is the comma (,).
+
+`--escape`
+
+Escape character in the CSV data file. Default is the backslash (\).
 
  * `--class, --record-name`
 
