@@ -265,7 +265,7 @@ Show the first 50 records in dataset "users": `dataset show users -n 50`
 
 #delete
 
-Delete a dataset and its metadata.
+Delete one or more datasets and related metadata.
 
 ##Syntax
 
@@ -301,3 +301,9 @@ Retrieves details on the functions of one or more dataset commands.
 ##Example
 
 Retrieve details for the create, show, and delete commands. `dataset help create show delete`
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
