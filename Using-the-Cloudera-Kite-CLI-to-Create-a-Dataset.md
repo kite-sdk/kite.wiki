@@ -21,7 +21,7 @@ All right. Now we get to use the CLI. Start by inferring an Avro schema file fro
 
 `dataset csv-schema sandwich.csv --class Sandwich -o sandwich.avsc`
 
-The CLI creates the schema. If you open the file in a text editor, it looks something like this. It infers the names of the columns from the header, and the data type for each column from the first row of values.
+If you open *sandwich.csv* in a text editor, it looks something like this. It infers the names of the columns from the header, and the data type for each column from the first row of values.
 
 ```
 {
