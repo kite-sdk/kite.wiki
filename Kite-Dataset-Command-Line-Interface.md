@@ -62,7 +62,7 @@ Write the schema to sample-schema.avsc: `dataset csv-schema sample.csv -o sample
 
 ***
 
-[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)|
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
 
@@ -105,6 +105,6 @@ Save the schema for the example User class to user.avsc:
 
 ***
 
-[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)|
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
