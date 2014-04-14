@@ -1,3 +1,7 @@
+[Return to Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface).
+
+***
+
 Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) file.
 
 ## Syntax
