@@ -1,4 +1,4 @@
-Use `csv-schema` to generate a schema from a CSV file.
+Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) file.
 
 ## Syntax
 
