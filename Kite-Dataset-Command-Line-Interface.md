@@ -219,6 +219,12 @@ Lines to skip before CSV start (default: 0)
 
 Use this option when the CSV data file does not have header information in the first line. Fields are given the default names *field_0*, *field_1,...field_n*.
 
-#Examples
+##Examples
 
 Copy the records from `sample.csv` to a dataset named "sample": `dataset csv-import csv-import path/to/sample.csv sample`
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
