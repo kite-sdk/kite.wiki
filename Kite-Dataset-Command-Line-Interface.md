@@ -16,10 +16,9 @@ The Kite Dataset command line interface (CLI) provides utility commands that let
 #csv-schema
 Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) file.
 
-## Syntax
+##Syntax
 
 `dataset [general options] csv-schema <sample csv path> [command options]`
-
 
 ##Options
 `--skip-lines`
@@ -48,7 +47,7 @@ Save schema avsc to path.
 
 `--no-header`
 
-The CSV data file does not have header information in the first line of the file. Fields are given default names *field_0*, *field_1,...field_n*.
+Use this option when the CSV data file does not have header information in the first line. Fields are given the default names *field_0*, *field_1,...field_n*.
 
 `--minimize`
 
@@ -68,11 +67,10 @@ Write the schema to sample-schema.avsc: `dataset csv-schema sample.csv -o sample
 
 <a name="objSchema" />
 #obj-schema
-Usage: `dataset [general options] obj-schema <class name> [command options]`
-
-##Description
-
 Build a schema from a Java class.
+##Syntax
+
+`dataset [general options] obj-schema <class name> [command options]`
 
 ##Options
 
@@ -102,6 +100,43 @@ Create a schema for a class in a jar:
 
 Save the schema for the example User class to user.avsc:
 `dataset obj-schema org.kitesdk.cli.example.User -o user.avsc`
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
+
+#create
+After you have generated an Avro schema, you can use `create` to make an empty dataset.
+
+##Usage
+
+`dataset [general options] create <dataset name> [command options]`
+
+##Options:
+
+`-d, --directory`
+
+The root directory of the dataset repository. Optional if using HCatalog for metadata storage.
+
+`--use-hcatalog`
+
+If true, store dataset metadata in HCatalog, otherwise store it on the filesystem. (default: true)
+
+`-s, --schema`
+
+The file containing the Avro schema. This value is **required**.
+
+`-f, --format`
+
+The file format: avro or parquet. (default: "avro")
+
+##Examples:
+
+Create dataset "users" in Hive: `dataset create users --schema user.avsc`
+
+Create dataset "users" using parquet: `dataset create users --schema user.avsc --format parquet`
 
 ***
 
