@@ -61,7 +61,7 @@ Print the schema to standard out: `dataset csv-schema sample.csv --class Sample`
 Write the schema to sample-schema.avsc: `dataset csv-schema sample.csv -o sample-schema.avsc`
 
 ***
-* [Top](#top) (back to the top of this page)
+[Top](#top) (back to the top of this page) [csv-schema](#csvSchema) [obj-schema](#objSchema) [create](#create) [schema](#schema) [csv-import](#csvImport) [show](#show) [delete](#delete) [help](#help)
 
 ***
 <a name="objSchema" />
@@ -86,7 +86,7 @@ Add a jar to the classpath used when loading the Java class.
 
 Add a directory to the classpath used when loading the Java class.
 
-`minimize`
+`--minimize`
 
 Minimize schema file size by eliminating white space.
 
@@ -100,3 +100,8 @@ Create a schema for a class in a jar:
 
 Save the schema for the example User class to user.avsc:
 `dataset obj-schema org.kitesdk.cli.example.User -o user.avsc`
+
+***
+[Top](#top) (back to the top of this page) [csv-schema](#csvSchema) [obj-schema](#objSchema) [create](#create) [schema](#schema) [csv-import](#csvImport) [show](#show) [delete](#delete) [help](#help)
+
+***
