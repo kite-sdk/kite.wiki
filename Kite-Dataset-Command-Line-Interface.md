@@ -232,7 +232,7 @@ Copy the records from `sample.csv` to a dataset named "sample": `dataset csv-imp
 <a name="show" />
 #Show
 
-Print the first n records in a Dataset
+Print the first *n* records in a dataset.
 
 ##Syntax
 `dataset [general options] show <dataset name> [command options]`
