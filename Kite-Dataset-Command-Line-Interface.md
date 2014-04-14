@@ -61,9 +61,11 @@ Print the schema to standard out: `dataset csv-schema sample.csv --class Sample`
 Write the schema to sample-schema.avsc: `dataset csv-schema sample.csv -o sample-schema.avsc`
 
 ***
-[Top](#top) (back to the top of this page) [csv-schema](#csvSchema) [obj-schema](#objSchema) [create](#create) [schema](#schema) [csv-import](#csvImport) [show](#show) [delete](#delete) [help](#help)
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)|
 
 ***
+
 <a name="objSchema" />
 #obj-schema
 Usage: `dataset [general options] obj-schema <class name> [command options]`
@@ -103,6 +105,6 @@ Save the schema for the example User class to user.avsc:
 
 ***
 
-|[Top](#top)|(back to the top of this page)|[csv-schema](#csvSchema)|[obj-schema](#objSchema)|[create](#create)|[schema](#schema)|[csv-import](#csvImport)|[show](#show)|[delete](#delete)|[help](#help)|
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)|
 
 ***
