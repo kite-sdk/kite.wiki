@@ -1,7 +1,7 @@
 <a name="top" />
 The Kite Dataset command line interface (CLI) provides utility commands that let you quickly create a schema and dataset, import data from a CSV file, then view the results.
 ***
-* [Top](#top) (back to the top of this page)
+
 * [csv-schema](#csvSchema) (create a schema from a CSV data file)
 * [obj-schema](#objSchema) (create a schema from a Java object)
 * [create](#create) (create a dataset based on an existing schema)
@@ -66,13 +66,4 @@ Write the schema to sample-schema.avsc:
 
 ***
 * [Top](#top) (back to the top of this page)
-* [csv-schema](#csvSchema) (create a schema from a CSV data file)
-* [obj-schema](#objSchema) (create a schema from a Java object)
-* [create](#create) (create a dataset based on an existing schema)
-* [schema](#schema) (view the schema for an existing dataset)
-* [csv-import](#csvImport) (import a CSV data file)
-* [show](#show) (show the first _n_ records of a dataset)
-* [delete](#delete) (delete a dataset)
-* [help](#help) (get help for the dataset command in general or a specific command)
-
 ***
