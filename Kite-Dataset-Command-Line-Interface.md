@@ -16,7 +16,7 @@ The Kite Dataset command line interface (CLI) provides utility commands that let
 #csv-schema
 Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) file.
 
-### Syntax
+## Syntax
 
 `dataset [general options] csv-schema <sample csv path> [command options]`
 
@@ -76,7 +76,7 @@ Usage: `dataset [general options] obj-schema <class name> [command options]`
 
 Build a schema from a Java class.
 
-##Command options:
+##Options:
 
     -o, --output
 	Save schema in Avro format to path.
