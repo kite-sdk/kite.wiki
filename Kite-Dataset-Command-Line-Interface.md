@@ -229,3 +229,38 @@ Copy the records from `sample.csv` to a dataset named "sample": `dataset csv-imp
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
+<a name="show" />
+#Show
+
+Print the first n records in a Dataset
+
+##Syntax
+`dataset [general options] show <dataset name> [command options]`
+
+##Options
+
+`-d, --directory`
+
+The root directory of the dataset repository. Optional if using Hive for metadata storage.
+
+`--use-hive`
+
+By default, dataset metadata is stored in Hive. Set this switch to false to use the file system (`--use-hive false`).
+
+`-n, --num-records`
+
+The number of records to print (default: 10)
+
+  Examples:
+
+    # Show the first 10 records in dataset "users":
+    dataset show users
+
+    # Show the first 50 records in dataset "users":
+    dataset show users -n 50
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
