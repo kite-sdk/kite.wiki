@@ -1,4 +1,4 @@
-[Test link](#Chaka Khan)
+[Test link](#Chaka)
 a
 
 a
