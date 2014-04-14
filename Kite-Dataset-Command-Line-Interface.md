@@ -118,11 +118,11 @@ After you have generated an Avro schema, you can use `create` to make an empty d
 
 `-d, --directory`
 
-The root directory of the dataset repository. Optional if using HCatalog for metadata storage.
+The root directory of the dataset repository. Optional if using Hive for metadata storage.
 
-`--use-hcatalog`
+`--use-hive`
 
-The dataset is stored in the filesystem by default. Use this switch to store the dataset in HCatalog.
+The dataset is stored in the filesystem by default. Set this switch to false to store the dataset in the file system.
 
 `-s, --schema`
 
@@ -136,7 +136,7 @@ By default, the dataset is created in Avro format. Use this switch to set the fo
 
 Create dataset "users" in Hive: `dataset create users --schema user.avsc`
 
-Create dataset "users" using parquet: `dataset create users --schema user.avsc --format parquet`
+Create dataset "users" using Parquet: `dataset create users --schema user.avsc --format parquet`
 
 ***
 
@@ -156,11 +156,11 @@ Show the schema for a dataset.
 
 `-d, --directory`
 
-The root directory of the dataset repository. Optional if you are using HCatalog for metadata storage.
+The root directory of the dataset repository. Optional if you are using Hive for metadata storage.
 
-`--use-hcatalog`
+`--use-hive`
 
-By default, dataset metadata is stored in the file system. Use this switch to store dataset metadata in HCatalog.
+By default, dataset metadata is stored in the file system. Use this switch to store dataset metadata in Hive.
 
 `--minimize`
 
@@ -193,11 +193,11 @@ Copy CSV records into a dataset.
 
 `-d, --directory`
 
-The root directory of the dataset repository. Optional if using HCatalog for metadata storage.
+The root directory of the dataset repository. Optional if using Hive for metadata storage.
 
-`--use-hcatalog`
+`--use-hive`
 
-By default, dataset metadata is stored in the file system. Use this switch to store the dataset metadata in HCatalog.
+By default, dataset metadata is stored in Hive. Use this switch to store the dataset metadata in the file system.
 
 `--escape`
 
@@ -249,15 +249,13 @@ By default, dataset metadata is stored in Hive. Set this switch to false to use 
 
 `-n, --num-records`
 
-The number of records to print (default: 10)
+The number of records to print. The default number is 10.
 
-  Examples:
+##Examples
 
-    # Show the first 10 records in dataset "users":
-    dataset show users
+Show the first 10 records in dataset "users": `dataset show users`
 
-    # Show the first 50 records in dataset "users":
-    dataset show users -n 50
+Show the first 50 records in dataset "users": `dataset show users -n 50`
 
 ***
 
