@@ -150,12 +150,15 @@ Show the schema for a dataset.
 ##Options
 
 `-d, --directory`
+
 The root directory of the dataset repository. Optional if you are using HCatalog for metadata storage.
 
 `--use-hcatalog`
+
 By default, dataset metadata is stored in the file system. Use this switch to store dataset metadata in HCatalog.
 
 `--minimize`
+
 Minimize schema file size by eliminating white space.
 
 `-o, --output`
@@ -167,3 +170,9 @@ Save schema in Avro format to a given path.
 Print the schema for dataset "users" to standard out: `dataset schema users`
 
 Save the schema for dataset "users" to user.avsc: `dataset schema users -o user.avsc`
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
