@@ -47,7 +47,7 @@ a
 
 a
 
-# Chaka Khan
+# Chaka
 a
 
 a
