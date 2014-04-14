@@ -54,7 +54,7 @@ The CSV data file does not have header information in the first line of the file
 
 Minimize schema file size by eliminating white space.
 
-##Examples:
+##Examples
 
 Print the schema to standard out:
 
@@ -72,11 +72,11 @@ Write the schema to sample-schema.avsc:
 #obj-schema
 Usage: `dataset [general options] obj-schema <class name> [command options]`
 
-##Description:
+##Description
 
 Build a schema from a Java class.
 
-##Options:
+##Options
 
     -o, --output
 	Save schema in Avro format to path.
@@ -87,7 +87,7 @@ Build a schema from a Java class.
     --minimize
 	Minimize schema file size by eliminating white space.
 
-##Examples:
+##Examples
 
 Create a schema for an example User class:
 `dataset obj-schema org.kitesdk.cli.example.User`
