@@ -13,7 +13,7 @@ The Kite Dataset command line interface (CLI) provides utility commands that let
 
 ***
 <a name="csvSchema" />
-##csv-schema
+#csv-schema
 Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) file.
 
 ### Syntax
@@ -21,7 +21,7 @@ Use `csv-schema` to generate an Avro schema from a comma separated value (CSV) f
 `dataset [general options] csv-schema <sample csv path> [command options]`
 
 
-###Options
+##Options
 `--skip-lines`
 
 The number of lines to skip before the start of the CSV data. Default is 0.
@@ -44,7 +44,7 @@ A class name or record name for the schema result. This value is required.
 
 `-o, --output`
 
-Save schema avsc to path
+Save schema avsc to path.
 
 `--no-header`
 
@@ -52,9 +52,9 @@ The CSV data file does not have header information in the first line of the file
 
 `--minimize`
 
-Minimize schema file size (default: false)
+Minimize schema file size by eliminating white space.
 
-###Examples:
+##Examples:
 
 Print the schema to standard out:
 
@@ -66,4 +66,34 @@ Write the schema to sample-schema.avsc:
 
 ***
 * [Top](#top) (back to the top of this page)
+
 ***
+<a name="objSchema" />
+#obj-schema
+Usage: `dataset [general options] obj-schema <class name> [command options]`
+
+##Description:
+
+Build a schema from a Java class.
+
+##Command options:
+
+    -o, --output
+	Save schema in Avro format to path.
+    --jar
+	Add a jar to the classpath used when loading the Java class.
+    --lib-dir
+	Add a directory to the classpath used when loading the Java class.
+    --minimize
+	Minimize schema file size by eliminating white space.
+
+##Examples:
+
+Create a schema for an example User class:
+`dataset obj-schema org.kitesdk.cli.example.User`
+
+Create a schema for a class in a jar:
+`dataset obj-schema com.example.MyRecord --jar my-application.jar`
+
+Save the schema for the example User class to user.avsc:
+`dataset obj-schema org.kitesdk.cli.example.User -o user.avsc`
