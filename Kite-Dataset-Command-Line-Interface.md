@@ -35,7 +35,7 @@ Delimiter character in the CSV data file. Default is the comma (,).
 
 `--escape`
 
-Escape character in the CSV data file. Default is the backslash (\).
+Escape character in the CSV data file. Default is the backslash (\\).
 
 `--class, --record-name`
 
@@ -201,7 +201,7 @@ By default, dataset metadata is stored in Hive. Use this switch to store the dat
 
 `--escape`
 
-Escape character. Default is backslash (\).
+Escape character. Default is backslash (\\).
 
 `--delimiter`
 
