@@ -76,7 +76,7 @@ Build a schema from a Java class.
 
 `-o, --output`
 
-Save schema in Avro format to path.
+Save schema in Avro format to a given path.
 
 `--jar`
 
@@ -114,7 +114,7 @@ After you have generated an Avro schema, you can use `create` to make an empty d
 
 `dataset [general options] create <dataset name> [command options]`
 
-##Options:
+##Options
 
 `-d, --directory`
 
@@ -122,7 +122,7 @@ The root directory of the dataset repository. Optional if using HCatalog for met
 
 `--use-hcatalog`
 
-If true, store dataset metadata in HCatalog, otherwise store it on the filesystem. (default: true)
+The dataset is stored in the filesystem by default. Use this switch to store the dataset in HCatalog.
 
 `-s, --schema`
 
@@ -130,7 +130,7 @@ The file containing the Avro schema. This value is **required**.
 
 `-f, --format`
 
-The file format: avro or parquet. (default: "avro")
+By default, the dataset is created in Avro format. Use this switch to set the format to Parquet (`-f parquet`).
 
 ##Examples:
 
@@ -143,3 +143,27 @@ Create dataset "users" using parquet: `dataset create users --schema user.avsc -
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
+#Schema
+
+Show the schema for a dataset.
+
+##Options
+
+`-d, --directory`
+The root directory of the dataset repository. Optional if you are using HCatalog for metadata storage.
+
+`--use-hcatalog`
+By default, dataset metadata is stored in the file system. Use this switch to store dataset metadata in HCatalog.
+
+`--minimize`
+Minimize schema file size by eliminating white space.
+
+`-o, --output`
+
+Save schema in Avro format to a given path.
+
+##Examples:
+
+Print the schema for dataset "users" to standard out: `dataset schema users`
+
+Save the schema for dataset "users" to user.avsc: `dataset schema users -o user.avsc`
