@@ -102,6 +102,7 @@ Save the schema for the example User class to user.avsc:
 `dataset obj-schema org.kitesdk.cli.example.User -o user.avsc`
 
 ***
-[Top](#top) (back to the top of this page) [csv-schema](#csvSchema) [obj-schema](#objSchema) [create](#create) [schema](#schema) [csv-import](#csvImport) [show](#show) [delete](#delete) [help](#help)
+
+|[Top](#top)|(back to the top of this page)|[csv-schema](#csvSchema)|[obj-schema](#objSchema)|[create](#create)|[schema](#schema)|[csv-import](#csvImport)|[show](#show)|[delete](#delete)|[help](#help)|
 
 ***
