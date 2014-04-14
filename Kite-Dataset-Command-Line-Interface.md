@@ -262,3 +262,42 @@ Show the first 50 records in dataset "users": `dataset show users -n 50`
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
+
+#delete
+
+Delete a dataset and its metadata.
+
+##Syntax
+
+`dataset [general options] delete <dataset names> [command options]`
+
+##Options
+
+`-d, --directory`
+
+The root directory of the dataset repository. Optional if using Hive for metadata storage.
+
+`--use-hive`
+
+By default, metadata is stored in Hive. Set this value to false to store the metadata in the file system (`--use-hive false`).
+
+##Examples
+
+Delete all data and metadata for the dataset "users": `dataset delete users`
+
+***
+
+[Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
+
+***
+#Help
+
+Retrieves details on the functions of one or more dataset commands.
+
+##Syntax
+
+`dataset [general options] help <commands> [command options]`
+
+##Example
+
+Retrieve details for the create, show, and delete commands. `dataset help create show delete`
