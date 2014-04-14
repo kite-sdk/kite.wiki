@@ -40,7 +40,7 @@ Escape character in the CSV data file. Default is the backslash (\).
 
 `--class, --record-name`
 
-A class name or record name for the schema result. This value is <font color="#770000">required</font>.
+A class name or record name for the schema result. This value is **required**.
 
 `-o, --output`
 
@@ -74,14 +74,21 @@ Build a schema from a Java class.
 
 ##Options
 
-    -o, --output
-	Save schema in Avro format to path.
-    --jar
-	Add a jar to the classpath used when loading the Java class.
-    --lib-dir
-	Add a directory to the classpath used when loading the Java class.
-    --minimize
-	Minimize schema file size by eliminating white space.
+`-o, --output`
+
+Save schema in Avro format to path.
+
+`--jar`
+
+Add a jar to the classpath used when loading the Java class.
+
+`--lib-dir`
+
+Add a directory to the classpath used when loading the Java class.
+
+`minimize`
+
+Minimize schema file size by eliminating white space.
 
 ##Examples
 
