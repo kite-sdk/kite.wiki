@@ -38,9 +38,9 @@ Delimiter character in the CSV data file. Default is the comma (,).
 
 Escape character in the CSV data file. Default is the backslash (\).
 
- * `--class, --record-name`
+`--class, --record-name`
 
-A class name or record name for the schema result. This value is required.
+A class name or record name for the schema result. This value is <font color="darkred">required</font>.
 
 `-o, --output`
 
