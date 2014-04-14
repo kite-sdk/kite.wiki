@@ -147,6 +147,10 @@ Create dataset "users" using parquet: `dataset create users --schema user.avsc -
 
 Show the schema for a dataset.
 
+##Syntax
+
+`dataset [general options] schema <dataset name> [command options]`
+
 ##Options
 
 `-d, --directory`
@@ -176,3 +180,45 @@ Save the schema for dataset "users" to user.avsc: `dataset schema users -o user.
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
+
+#csv-import
+
+Copy CSV records into a dataset.
+
+##Syntax
+`dataset [general options] csv-import <csv path> <dataset name> [command options]`
+
+##Options
+
+`-d, --directory`
+
+The root directory of the dataset repository. Optional if using HCatalog for metadata storage.
+
+`--use-hcatalog`
+
+By default, dataset metadata is stored in the file system. Use this switch to store the dataset metadata in HCatalog.
+
+`--escape`
+
+Escape character. Default is backslash (\).
+
+`--delimiter`
+
+Delimiter character. Default is comma (,).
+
+`--quote`
+
+Quote character. Default is double quote (").
+
+`--skip-lines`
+
+
+Lines to skip before CSV start (default: 0)
+
+`--no-header`
+
+Use this option when the CSV data file does not have header information in the first line. Fields are given the default names *field_0*, *field_1,...field_n*.
+
+#Examples
+
+Copy the records from `sample.csv` to a dataset named "sample": `dataset csv-import csv-import path/to/sample.csv sample`
