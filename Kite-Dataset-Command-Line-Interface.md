@@ -143,6 +143,7 @@ Create dataset "users" using parquet: `dataset create users --schema user.avsc -
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
+<a name="schema" />
 #schema
 
 Show the schema for a dataset.
@@ -180,7 +181,7 @@ Save the schema for dataset "users" to user.avsc: `dataset schema users -o user.
 [Top](#top) | [csv-schema](#csvSchema) | [obj-schema](#objSchema) | [create](#create) | [schema](#schema) | [csv-import](#csvImport) | [show](#show) | [delete](#delete) | [help](#help)
 
 ***
-
+<a name="csvImport" />
 #csv-import
 
 Copy CSV records into a dataset.
