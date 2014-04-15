@@ -110,3 +110,7 @@ Given the ease with which you just created the Sandwich dataset, it seems a sham
 `dataset delete Sandwiches`
 
 There they go. Reuben and PBJ are gone. But you can create them again, or any other dataset you choose, using the CLI.
+
+***
+[Kite Command Line Interface](Kite Dataset Command Line Interface)
+Back to the [Kite Documentation](https://github.com/kite-sdk/kite/wiki/Documentation) page.
