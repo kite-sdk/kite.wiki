@@ -4,7 +4,7 @@ Kite provides a set of tools that handle the basic legwork for creating a datase
 
 If you have not done so already, navigate to the kite-tools directory in a terminal window and enter the command `mvn install`. When the shell script is finished, navigate to the kite-tools/target directory.
 
-##Creating a CSV Data File
+##Create a CSV Data File
 
 If you have a CSV file sitting around waiting to be used, you can substitute your file for the one that follows. The truth is, it doesn't matter if you have 100 columns or 2 columns, the process is the same. Larger datasets are only larger, not more complex.
 
@@ -80,7 +80,7 @@ The method returns a record count.
 
 But can you believe that? Inquiring minds want to verify that the information is actually in the dataset.
 
-#Showing the Results
+#Show the Results
 
 You can list records from your newly created dataset using the `show` command.
 
