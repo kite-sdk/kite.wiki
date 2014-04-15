@@ -6,7 +6,7 @@ If you have not done so already, navigate to the kite-tools directory in a termi
 
 ##Creating a CSV Data File
 
-If you have a CSV file sitting around waiting to be used, you can substitute your file for the ones that follow. The truth is, it doesn't matter if you have 100 columns or 2 columns, the process is the same. Larger datasets are only larger, not more complex.
+If you have a CSV file sitting around waiting to be used, you can substitute your file for the one that follows. The truth is, it doesn't matter if you have 100 columns or 2 columns, the process is the same. Larger datasets are only larger, not more complex.
 
 If you don't have a CSV file handy, you can copy the next code snippet and save it as a plain text file named *sandwich.csv* in the `kite-tools/target` directory.
 
