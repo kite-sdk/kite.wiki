@@ -9,7 +9,7 @@ We're posting new documentation on the GitHub wiki. You are welcome to comment a
 
 [Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface)
 
-[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Cloudera-Kite-CLI-to-Create-a-Dataset)
+[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)
 
 ## Documentation in GitHub
 
