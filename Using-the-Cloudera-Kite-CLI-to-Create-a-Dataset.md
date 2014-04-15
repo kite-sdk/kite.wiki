@@ -69,4 +69,14 @@ You'll get the same schema back, but this time, trust me, it's coming from the H
   } ]
 }
 ```
+#Import the CSV Data
+You've created a dataset in the Hive repository, which is the container, but not the information itself. Next, you might want to add some data so that you can run some queries. Use the following command from the kite-tools/target directory.
 
+`dataset csv-import sandwich.csv Sandwiches`
+
+The method returns a record count. 
+`Added 2 records to dataset "Sandwiches"`
+
+But can you believe that? Inquiring minds want to verify that the information is actually in the dataset.
+
+ 
