@@ -1,5 +1,7 @@
 <a name="top" />
 The Kite Dataset command line interface (CLI) provides utility commands that let you quickly create a schema and dataset, import data from a CSV file, then view the results.
+
+Each command is described below. See [Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Cloudera-Kite-CLI-to-Create-a-Dataset) for a practical example of the CLI in use.
 ***
 
 * [csv-schema](#csvSchema) (create a schema from a CSV data file)
