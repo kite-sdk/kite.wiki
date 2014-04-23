@@ -50,7 +50,7 @@ While it does not create actual sandwiches, it does create an empty dataset in w
 
 Just for giggles, you can reverse the process you just completed and look at the underlying schema of your dataset using the following command.
 
-`sh dataset schema sandwiches`
+`dataset schema sandwiches`
 
 You'll get the same schema back, but this time, trust me, it's coming from the Hive repository. Honest.
 
