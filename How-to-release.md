@@ -36,7 +36,6 @@ open /tmp/kite-stage/docs/*/index.html
 ### Do the release
 * We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
 * Change and check in `vers.hadoop-deps` in pom.xml to the current SNAPSHOT version. 
-* Comment out the Hadoop 1 modules in kite-hadoop-dependencies/pom.xml and check in. (See [CDK-363](https://issues.cloudera.org/browse/CDK-363).)
 * First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct.
 ```bash
 export VERSION=...
@@ -76,9 +75,6 @@ git add src/jdiff
 git commit -am "Update jdiff files."
 git push $REMOTE master
 ```
-
-Re-enable hadoop-1 dependencies and update the versions (by hand) to the new SNAPSHOT version:
-* Re-enable the Hadoop 1 modules in kite-hadoop-dependencies/pom.xml.
 
 ### Update kite-examples and associated integration tests
 * Update the `master` branch:
