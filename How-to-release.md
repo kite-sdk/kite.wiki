@@ -51,6 +51,7 @@ mvn release:clean release:prepare -DautoVersionSubmodules=true -DreleaseVersion=
 mvn release:perform
 ```
 * Note that if anything fails you can rollback with `mvn release:rollback`, although this does not delete tags in the repo, so you should delete these [manually](http://nathanhoad.net/how-to-delete-a-remote-git-tag).
+* If you need to run the dry run more than once and know the tests are passing, you can skip the tests using `-Darguments="-DskipTests"` ([source](https://stackoverflow.com/questions/8685100/how-can-i-get-maven-release-plugin-to-skip-my-tests))
 
 ### Publish the docs
 ```bash
