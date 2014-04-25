@@ -22,7 +22,7 @@ PBJ, Peanut butter and grape jelly on white bread.
 ```
 #Infer the Schema
 
-All right. Now we get to use the CLI. Start by inferring an Avro schema file from the *sandwiches.csv* file you just created. Enter the following command from the `kite-tools/target` directory. This command creates an Avro schema file named *sandwich.avsc* with the class name *Sandwich*. The schema details are based on the headings and data in *sandwiches.csv*.
+All right. Now we get to use the CLI. Start by inferring an Avro schema file from the *sandwiches.csv* file you just created. Enter the following command to create an Avro schema file named *sandwich.avsc* with the class name *Sandwich*. The schema details are based on the headings and data in *sandwiches.csv*.
 
 `dataset csv-schema sandwiches.csv --class Sandwich -o sandwich.avsc`
 
@@ -76,7 +76,7 @@ You'll get the same schema back, but this time, trust me, it's coming from the H
 }
 ```
 #Import the CSV Data
-You've created a dataset in the Hive repository, which is the container, but not the information itself. Next, you might want to add some data so that you can run some queries. Use the following command from the kite-tools/target directory.
+You've created a dataset in the Hive repository, which is the container, but not the information itself. Next, you might want to add some data so that you can run some queries. Use the following command to import the sandwiches in your CSV file.
 
 `dataset csv-import sandwiches.csv sandwiches`
 
