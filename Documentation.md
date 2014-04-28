@@ -4,7 +4,8 @@ This is the anchor page for Kite documentation development. You can link to the 
 The primary author/gatekeeper for Kite documentation is [Dennis Dawson](mailto:ddawson@cloudera.com). Dennis joined Cloudera in February, 2014. His primary mission is to provide reference and tutorial information in easily digestible form that enables our partners and customers to immediately benefit from the enhancements offered by the Kite platform.
 
 #What is Kite, and Why Should I Care?
-![Kite Overview Video](https://github.com/DennisDawson/KiteImages/blob/master/kiteOverviewStillImage.png)(https://www.youtube.com/watch?v=JXAm3aasI6c)
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c" target="_blank"><img src="http://img.youtube.com/vi/JXAm3aasI6c/0.jpg" 
+alt="Kite Overview Video" width="240" height="180" border="10" /></a>
 
 CDH and Cloudera Manager provide a data platform and data management platform, but they aren't enough. You need higher-level tools, APIs, documentation, and examples to get working quickly. 
 
