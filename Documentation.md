@@ -5,7 +5,7 @@ The primary author/gatekeeper for Kite documentation is [Dennis Dawson](mailto:d
 
 #What is Kite, and Why Should I Care?
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c" target="_blank"><img src="http://img.youtube.com/vi/JXAm3aasI6c/0.jpg" 
-alt="Kite Overview Video" width="240" height="180" border="10" /></a>
+alt="Kite Overview Video" width="240" height="180" border="10" align="right" /></a>
 
 CDH and Cloudera Manager provide a data platform and data management platform, but they aren't enough. You need higher-level tools, APIs, documentation, and examples to get working quickly. 
 
