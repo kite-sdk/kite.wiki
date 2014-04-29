@@ -2,6 +2,9 @@
 This is the anchor page for Kite documentation development. You can link to the current documentation for the project as well as plans for documentation development. Your comments and participation are encouraged!
 
 #What is Kite, and Why Is It Awesome?
+
+You can learn about why Kite is awesome by watching this <a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c" target="_blank">Kite Overview video</a>.
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c" target="_blank"><img src="https://raw.githubusercontent.com/DennisDawson/KiteImages/master/kiteOverviewStillImage.png" 
 alt="Kite Overview Video" width="240" height="180" border="10" align="right" title="Link to Kite Overview Video"/></a>
 
