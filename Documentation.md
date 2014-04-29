@@ -3,7 +3,7 @@ This is the anchor page for Kite documentation development. You can link to the 
 
 The primary author/gatekeeper for Kite documentation is [Dennis Dawson](mailto:ddawson@cloudera.com). Dennis joined Cloudera in February, 2014. His primary mission is to provide reference and tutorial information in easily digestible form that enables our partners and customers to immediately benefit from the enhancements offered by the Kite platform.
 
-#What is Kite, and Why Should I Care?
+#What is Kite, and Why Is It Going to Change My Life?
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c" target="_blank"><img src="https://raw.githubusercontent.com/DennisDawson/KiteImages/master/kiteOverviewStillImage.png" 
 alt="Kite Overview Video" width="240" height="180" border="10" align="right" /></a>
 
