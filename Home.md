@@ -4,7 +4,7 @@ Welcome to the kite wiki!
 
 #Kite Overview
 
-[Quick Introduction to Kite (video)(http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c)
+[Quick Introduction to Kite](http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c)
 
 #Kite Dataset Command Line Interface
 
