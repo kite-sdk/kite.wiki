@@ -4,7 +4,7 @@ This is the default landing page for Kite SDK documentation.
 #Kite Overview
 [Kite Overview](https://github.com/kite-sdk/kite/wiki/0.-Kite-SDK-Documentation)
 
-[Quick Introduction to Kite](http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c)
+[Quick Video Introduction to Kite](http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c)
 
 #Kite Dataset Command Line Interface
 
