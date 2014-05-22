@@ -18,7 +18,7 @@ This page documents how to make a Kite release. Pre-requisites:
     * `mvn clean install -Dhadoop.profile=1 -Dthrift.version=0.9.0 # see CDK-357 for why we need thrift.version`
 * Ensure the java-7 build is clean:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
-* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings27/trendDetails/?
+* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings28/trendDetails/?
 * If releasing a major version, edit the top-level _pom.xml_ to update `previous.project.version` to the current major version.
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation. Are there any new packages that we shouldn't be publishing Javadoc for?
 ```bash
