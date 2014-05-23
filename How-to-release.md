@@ -19,7 +19,7 @@ This page documents how to make a Kite release. Pre-requisites:
 * Ensure the java-7 build is clean:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
 * Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings28/trendDetails/?
-* If releasing a major version, edit the top-level _pom.xml_ to update `previous.project.version` to the current major version.
+* Check that `previous.project.version` in the top-level _pom.xml_ is the version of the previous release.
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation. Are there any new packages that we shouldn't be publishing Javadoc for?
 ```bash
 export MAVEN_OPTS=-Xmx512m
@@ -36,13 +36,12 @@ open /tmp/kite-stage/docs/*/index.html
 
 ### Do the release
 * We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
-* Change and check in `vers.hadoop-deps` in pom.xml to the current SNAPSHOT version. 
 * First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct.
 ```bash
 export VERSION=...
 mvn release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION -DdryRun=true
 ```
-* If the dry run worked, then prepare the release. Change and check in `vers.hadoop-deps` in pom.xml to the new version.
+* If the dry run worked, then prepare the release.
 ```bash
 mvn release:clean release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION
 ```
@@ -73,6 +72,7 @@ Then check in the jdiff files for the release:
 ```bash
 cp ./target/site/jdiff/*.xml ./src/jdiff/
 git add src/jdiff
+# Update `previous.project.version` in the top-level _pom.xml_ to be the new version number.
 git commit -am "Update jdiff files."
 git push $REMOTE master
 ```
