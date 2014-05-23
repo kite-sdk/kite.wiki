@@ -126,7 +126,7 @@ mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference Kite to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
-# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
+# run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Update to use version $VERSION artifacts."
 git push $REMOTE master
@@ -140,7 +140,7 @@ mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference Kite to use the new, non-snapshot version
 find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
 git diff
-# run the tests against the QuickStart VM (see instructions at https://github.com/cloudera/kite-examples-integration-tests)
+# run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Prepare for next development iteration $VERSION"
 git push $REMOTE snapshot
