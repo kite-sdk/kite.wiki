@@ -58,7 +58,7 @@ The HDFS implementation of a dataset is stored as Snappy-compressed Avro data fi
 You can work with a subset of dataset entities using the Views API.
 
 <a name="repository" />
-#Dataset Repository
+##Dataset Repository
 
 A _dataset repository_ is a physical storage location for datasets. Keeping with the relational database analogy, a dataset repository is the equivalent of a database of tables.
 
