@@ -72,7 +72,7 @@ Each dataset belongs to exactly one dataset repository. Kite doesn&apos;t provid
 
 You can load comma separated value data into a dataset repository using the command line interface function [csv-import](kitedatasetcli.html#csvImport). 
 <a name="viewing" />
-#Viewing Your Data
+##Viewing Your Data
 
 Datasets you create Kite are no different than any other Hadoop dataset in your system, once created. You can query the data with Hive or view it using Impala.
 
