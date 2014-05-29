@@ -57,14 +57,6 @@ The HDFS implementation of a dataset is stored as Snappy-compressed Avro data fi
 
 You can work with a subset of dataset entities using the Views API.
 
-###Dataset Descriptor
-
-All datasets have a name and an associated dataset descriptor. The dataset descriptor describes all aspects of the dataset. Primarily, the descriptor information is the dataset’s required schema and format. It might also store the dataset location (a repository URI) and a partition strategy. You must provide a descriptor at the time you create a dataset. You define the schema using Avro Schema APIs.
-
-Entities must all conform to the same schema.
-
-Datasets are represented by the `org.kitesdk.data.Dataset` interface. The parameters of `Dataset` correspond to the Java type of the entities it is used to read and write.
-
 ##Partitioned Datasets
 
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
@@ -141,37 +133,6 @@ dataset create HighRollersClub -s HighRollers.avsc -p HighRollers.json
 
 See [create](kitedatasetcli.html#create) for more options when creating a dataset.
 You can also use Kite to manage datasets in HBase, using the same tools and APIs. HBase datasets work differently than datasets backed by files in HDFS in two ways. First, dataset partitioning is handled by HBase and configuring it is a little different. Second, HBase stores data as a group of values, or cells, so you will need to configure how Kite divides your records into separate cells.
-
-## Background: HBase storage cells
-
-HBase stores data as a group of values, or cells, uniquely identified by a key. Using a key, you can look up the data for records stored in HBase very quickly, and also insert, modify, or delete records in the middle of a dataset. HBase makes this possible by keeping data organized by storage key.
-
-While HDFS writes files into statically configured partitions, HBase dynamically groups keys, as needed, into files. When a group of records (a __region__) grows too large, HBase splits it into two regions. As more data is added, regions grow more specific, and the boundary between regions could be between any two keys.
-
-Data cells are organized by column family, and then column qualifier. The cells form columns and groups of columns in a table structure. For example, a user&apos;s data can be stored using the e-mail address for a key, then a &quot;name&quot; column family with &quot;first&quot; and &quot;last&quot; qualifiers. We end up with a view that looks like this:
-
-```
-|  key           | name family      |
-| (e-mail)       | first|   last    |
-| -------------- | -----| --------- |
-| buzz@pixar.com | Buzz | Lightyear |
-```
-
-## HBase partitioning
-
-Kite uses a dataset&apos;s partitioning strategy to make storage keys for records. In HDFS, the key identifies a directory where the record is stored along with others with the same key (for example, events that happened on the same day). In HBase, keys are unique, making it very fast to find a particular record. A key in HBase might be an ID number or an e-mail address, as in the example above.
-
-When configuring a partitioning strategy for HBase, always include a field that uniquely identifies the record.
-
-### Organizing data
-
-Good performance comes from being able to ignore as much of a dataset as possible. HBase partitioning works just like HDFS, even though you don&apos;t know where the partition boundaries are. The same guidelines for performance still apply: your partitioning strategy should start with information that helps eliminate the most data.
-
-For example, storing events in HDFS by year, then month, and then day, allows Kite to ignore files that can&apos;t have data in a given time range. A similar partition strategy for HBase would include the entire timestamp, because the region boundaries are not statically set ahead of time and might be small.
-
-### Balancing keys
-
-TBD
 
 #Dataset Repository
 
