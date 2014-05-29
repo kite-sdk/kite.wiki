@@ -1,4 +1,4 @@
-# [Kite Wiki Home](https://github.com/kite-sdk/kite/wiki)
+# [Kite SDK Wiki Home](https://github.com/kite-sdk/kite/wiki)
 
 ##   [Kite SDK Guide](https://github.com/kite-sdk/kite/wiki/Kite-SDK-Guide)<br />
 <ul>
