@@ -7,7 +7,7 @@
 
 ## [Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface)
 <ul>
-<li>[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)</li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset">Using the Kite CLI to Create a Dataset</a></li>
 </ul>
 
 ## [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual-Topics)
