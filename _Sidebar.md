@@ -7,11 +7,10 @@
 
 ## [Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface)
 <ul>
-<li>
-[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)</li>
+<li>[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)</li>
 </ul>
 
-## [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual_Topics)
+## [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual-Topics)
 <ul>
 <li>[Partition Strategy](https://github.com/kite-sdk/kite/wiki/Partition-Strategy)</li>
 <li>[Column Mapping](https://github.com/kite-sdk/kite/wiki/Column-Mapping)</li>
