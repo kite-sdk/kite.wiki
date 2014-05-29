@@ -1,7 +1,7 @@
 #Welcome to the Kite wiki!
 This is the default landing page for Kite SDK documentation.
 
-##Kite SDK Overview  
+<h2>Kite SDK Overview</h2>
 <ul>
 <li><a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c">Quick Video Introduction to Kite</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Kite-Data-Module-Overview">Kite Data Module Overview</a></li>
