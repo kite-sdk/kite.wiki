@@ -1,6 +1,3 @@
-<a name="partitioning" />
-##Partitioned Datasets
-
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
 
 Imagine that you are working the registration desk at a conference. There are 100 attendees. You might decide you can hand out the name badges more efficiently if you have two lines that distribute the badges alphabetically, from A-M and N-Z. The attendee knows to go to one line or the other. The conference worker at the N-Z station doesn&apos;t bother looking through the badges A-M, because she knows that the attendee is going to be in her set of badges. It&apos;s more efficient, because she only has to search half of the items to find the right one.
@@ -37,7 +34,7 @@ You can create a partition strategy by hand, but it's usually easier to use the 
 
 If you write your own field definition with _source_ and _type_, the system fills in the _name_ automatically. If you change the default name, the system internally still uses the original name of the field when the partition strategy was created to maintain consistency.
 
-##Defining a Partitioning Strategy
+###Defining a Partitioning Strategy
 
 Partitioning strategies are described in JSON format. You have the option of providing a partitioning strategy when you first create a dataset (you cannot apply a partitioning strategy to an existing dataset after you create it).
 
