@@ -11,7 +11,7 @@ When you store records in HDFS, the data is stored in &quot;partitions&quot; tha
 ##Partition Strategies
 Partition strategies configure how kite will logically divide your dataset. Good partitioning enhances performance by making it easier to look in the correct places (and more importantly, to avoid looking in places where the data is not likely to be found). For example, if you partition a database by Year and Month, then send a query to locate data from February 2012, the system knows to only search for records in the partition for February in the year 2012: it doesn't have to search any other year, or any other month in the same year. This can lead to great improvements in performance.
 
-A partition strategy can be defined using JSON notation.
+A partition strategy is defined using JSON notation.
 
 Partition strategies have the following traits:
 * Each must be defined in a valid JSON file.
