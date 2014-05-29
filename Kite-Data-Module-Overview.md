@@ -55,6 +55,8 @@ A dataset is a collection of zero or more entities, represented by the interface
 
 The HDFS implementation of a dataset is stored as Snappy-compressed Avro data files by default. The HDFS implementation is made up of zero or more files in a directory. You also have the option of storing your dataset in the column-oriented Parquet file format.
 
+Performance can be enhanced by defining a <a href="https://github.com/kite-sdk/kite/wiki/Partitioned-Datasets">partition strategy</a> for your dataset.
+
 You can work with a subset of dataset entities using the Views API.
 
 <a name="repository" />
