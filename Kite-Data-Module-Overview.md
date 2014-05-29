@@ -47,8 +47,8 @@ The goal is to get the schema into the `.avsc` format and store it in the Hadoop
 
 Java API | Command Line Interface
 ---------|-----------------------
-[Inferring a schema from a Java class](inferschemafromobject.html) | [Inferring a schema from a Java class.](kitedatasetcli.html#objSchema)
-[Using the schema of an Avro data file](inferschemafromavro.html) | [Inferring a schema from a CSV file.](kitedatasetcli.html#csvSchema)
+<a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-a-Java-Class">Inferring a schema from a Java Class</a> | <a href="https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface#objSchema">Inferring a schema from a Java class</a>
+<a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-an-Avro-Data-File">Inferring a  schema from an Avro data file</a> | <a href="https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface#csvSchema">Inferring a schema from a CSV file</a>
 
 ##Datasets
 A dataset is a collection of zero or more entities, represented by the interface Dataset. The relational database analog of a dataset is a table.
