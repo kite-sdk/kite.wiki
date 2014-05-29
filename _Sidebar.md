@@ -19,3 +19,17 @@
 <ul>
 <li>[Partition Strategy](https://github.com/kite-sdk/kite/wiki/Partition-Strategy)</li>
 <li>[Column Mapping](https://github.com/kite-sdk/kite/wiki/Column-Mapping)</li>
+</ul>
+
+### Meta Topics
+<ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/How-to-release">How to Release</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Parent-POM-for-Kite-Applications">Parent POM for Kite Applications</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Powered-By">Applications Powered By Kite</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Schema-URL-Warning">Schema URL Warning</a></li>
+</ul>
+
+#### Documentation Planning and Design
+<ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Documentation-Design">Documentation Design</a></li>
+</ul>
