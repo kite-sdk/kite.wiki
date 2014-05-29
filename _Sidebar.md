@@ -5,7 +5,11 @@
 <li><a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-an-Avro-Data-File">Inferring a Schema from an Avro Data File</a></li>
 </ul>
 ## [Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface)
-* [Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)<p/>
-## [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual_Topics)<br />
-* [Partition Strategy](https://github.com/kite-sdk/kite/wiki/Partition-Strategy)<br />
-* [Column Mapping](https://github.com/kite-sdk/kite/wiki/Column-Mapping)<br />
+<ul>
+<li>
+[Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)</li>
+</ul>
+## [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual_Topics)
+<ul>
+<li>[Partition Strategy](https://github.com/kite-sdk/kite/wiki/Partition-Strategy)</li>
+<li>[Column Mapping](https://github.com/kite-sdk/kite/wiki/Column-Mapping)</li>
