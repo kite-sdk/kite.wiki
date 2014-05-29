@@ -36,23 +36,3 @@ Kite provides higher-level APIs atop existing components of CDH. It doesn’t re
 The ultimate goal is to provide an API that is closer to how developers think about their data model; a higher-level API that provides Hadoop’s flexibility and performance, but lets developers focus on their business problems.
 
 Kite supports piecemeal adoption via loosely coupled modules. You can pick and choose the parts that make sense for you and your solution, without requiring you to use parts that don’t apply, or forcing you to follow a particular programming paradigm.
-
-# Kite Documentation on GitHub Wiki
-
-We're posting new documentation on the GitHub wiki. You are welcome to comment and contribute.
-
-[Kite SDK Data Module](https://github.com/kite-sdk/kite/wiki/1.-Cloudera-Kite-SDK-Guide)
-
-[Kite Dataset Command Line Interface](https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface)
-
-* [Using the Kite CLI to Create a Dataset](https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset)
-
-# Documentation on KiteSDK.org
-
-This is the [current documentation on KiteSDK.org](http://kitesdk.org/docs/current/kite-data/guide.html), providing an overview of the Kite API and the rationale for its creation.
-
-## Documentation Plan
-
-Documentation planning uses [systematic design](http://github.com/kite-sdk/kite/wiki/Documentation Design), building from the most generic and essential skills required to get started, addressing more specific skills further up the hierarchy.
-
-The primary author/gatekeeper for Kite documentation is [Dennis Dawson](mailto:ddawson@cloudera.com). Dennis joined Cloudera in February, 2014. His primary mission is to provide reference and tutorial information in easily digestible form that enables our partners and customers to immediately benefit from the enhancements offered by the Kite platform.
