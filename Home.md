@@ -12,7 +12,7 @@ This is the default landing page for Kite SDK documentation.
 <h2>Kite Dataset Command Line Interface</h2>
 
 <ul>
-<li><a href="https://github.com/kite-sdk/kite/wiki/2.-Kite-Dataset-Command-Line-Interface">Kite SDK Dataset CLI</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface">Kite SDK Dataset CLI</a></li>
 <li>
-<a href="https://github.com/kite-sdk/kite/wiki/2.1-Using-the-Kite-CLI-to-Create-a-Dataset">Using the Kite Dataset CLI to Create a Dataset</a></li>
+<a href="https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset">Using the Kite Dataset CLI to Create a Dataset</a></li>
 </ul>
