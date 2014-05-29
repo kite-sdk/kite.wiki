@@ -1,4 +1,8 @@
-##   [Kite SDK Guide](https://github.com/kite-sdk/kite/wiki/Kite-SDK-Documentation)<br />
+##   [Kite SDK Guide](https://github.com/kite-sdk/kite/wiki/Kite-SDK-Guide)<br />
+<ul>
+<li><a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c">Quick Video Intro to Kite</a></li>
+
+</ul>
 ### [Kite Data Module Overview](https://github.com/kite-sdk/kite/wiki/Kite-Data-Module-Overview)<br />
 <ul>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-a-Java-Class">Inferring a Schema from a Java Class</a></li>
