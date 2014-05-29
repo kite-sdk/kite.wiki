@@ -6,17 +6,16 @@ Limiting your options is not the goal. The Kite Data module is designed to be im
 
 The primary actors in the Data module are:
 
-* entities
-* schemas
-* datasets
-* partitioning strategies
-* dataset descriptors
-* dataset repositories
+* <a href="#entities">entities</a>
+* <a href="#schemas">schemas</a>
+* <a href="#datasets">datasets</a>
+* <a href="#partitioning">partitions</a>
+* <a href="#dataset repositories">repositories</a>
 
 Many of these objects are interfaces, permitting multiple implementations, each with different functionality. The current release contains an implementation of each of these components for the Hadoop FileSystem abstraction (found in the org.kitesdk.data.filesystem package), for Hive (found in the org.kitesdk.data.hcatalog package), and for HBase.
 
 While, in theory, any implementation of Hadoop’s FileSystem abstract class is supported by the Kite Data module, only the local and HDFS filesystem implementations are tested and officially supported.
-
+<a name="entities" />
 ##Entities
 
 An entity is a single record in a dataset. The name _entity_ is a better term than _record_, because _record_ sounds as if it is a simple list of primitives, while _entity_ sounds more like a Plain Old Java Object you would find in a JPA class (see [JPA Entity](https://en.wikipedia.org/wiki/Java_Persistence_API#Entities) in Wikipedia.org). That said, _entity_ and _record_ are often used interchangeably when talking about datasets. 
@@ -24,7 +23,7 @@ An entity is a single record in a dataset. The name _entity_ is a better term th
 Entities can be simple types, representing data structures with a few string attributes, or as complex as required.
 
 Best practices are to define the output for your system, identifying all of the field values required to produce the report or analytics results you need. Once you identify your required fields, you define one or more related entities where you store the information you need to create your output. Define the format and structure for your entities using a schema.
-
+<a name="schemas" />
 ##Schemas
 
 A schema defines the field names and datatypes for a dataset. Kite relies on an Apache Avro schema definition for each dataset. For example, this is the schema definition for a table listing movies from the `movies.csv` dataset.*
@@ -49,14 +48,14 @@ Java API | Command Line Interface
 ---------|-----------------------
 <a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-a-Java-Class">Inferring a schema from a Java Class</a> | <a href="https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface#objSchema">Inferring a schema from a Java class</a>
 <a href="https://github.com/kite-sdk/kite/wiki/Inferring-a-Schema-from-an-Avro-Data-File">Inferring a  schema from an Avro data file</a> | <a href="https://github.com/kite-sdk/kite/wiki/Kite-Dataset-Command-Line-Interface#csvSchema">Inferring a schema from a CSV file</a>
-
+<a name="datasets" />
 ##Datasets
 A dataset is a collection of zero or more entities, represented by the interface Dataset. The relational database analog of a dataset is a table.
 
 The HDFS implementation of a dataset is stored as Snappy-compressed Avro data files by default. The HDFS implementation is made up of zero or more files in a directory. You also have the option of storing your dataset in the column-oriented Parquet file format.
 
 You can work with a subset of dataset entities using the Views API.
-
+<a name="partitions" />
 ##Partitioned Datasets
 
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
@@ -143,11 +142,11 @@ You can organize datasets into different dataset repositories for reasons relate
 A dataset repository is represented by instances of the `org.kitesdk.data.DatasetRepository` interface in the Kite Data module. An instance of `DatasetRepository` acts as a factory for datasets, supplying methods for creating, loading, and deleting datasets.
 
 Each dataset belongs to exactly one dataset repository. Kite doesn&apos;t provide built-in support for moving or copying datasets between repositories. MapReduce and other execution engines provide copy functionality, if you need it.
-
+<a name="loading" />
 ##Loading data from CSV
 
 You can load comma separated value data into a dataset repository using the command line interface function [csv-import](kitedatasetcli.html#csvImport). 
-
+<a name="viewing" />
 #Viewing Your Data
 
 Datasets you create Kite are no different than any other Hadoop dataset in your system, once created. You can query the data with Hive or view it using Impala.
