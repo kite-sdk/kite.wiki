@@ -57,7 +57,7 @@ A dataset is a collection of zero or more entities, represented by the interface
 The HDFS implementation of a dataset is stored as Snappy-compressed Avro data files by default. The HDFS implementation is made up of zero or more files in a directory. You also have the option of storing your dataset in the column-oriented Parquet file format.
 
 You can work with a subset of dataset entities using the Views API.
-<a name="partitions" />
+<a name="partitioning" />
 ##Partitioned Datasets
 
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
