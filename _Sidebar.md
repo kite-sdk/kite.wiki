@@ -17,8 +17,8 @@
 
 ### [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual-Topics)
 <ul>
-<li>[Partition Strategy](https://github.com/kite-sdk/kite/wiki/Partition-Strategy)</li>
-<li>[Column Mapping](https://github.com/kite-sdk/kite/wiki/Column-Mapping)</li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Partition-Strategy">Partition Strategy</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Column-Mapping">Column Mapping</a></li>
 </ul>
 
 ### Meta Topics
