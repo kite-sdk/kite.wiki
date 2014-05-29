@@ -4,13 +4,15 @@ These APIs do not replace or supersede any of the existing Hadoop APIs. Instead,
 
 Limiting your options is not the goal. The Kite Data module is designed to be immediately useful, obvious, and in line with what most users do most frequently. Whenever revealing an option creates complexity, or otherwise requires you to research and assess additional choices, the option is omitted.
 
-The primary actors in the Data module are:
+The data module contains APIs and utilities for defining and performing actions on datasets.
 
 * <a href="#entities">entities</a>
 * <a href="#schemas">schemas</a>
 * <a href="#datasets">datasets</a>
 * <a href="#partitioning">partitions</a>
-* <a href="#dataset repositories">repositories</a>
+* <a href="#repository">repositories</a>
+* <a href="#loading">loading data</a>
+* <a href="#viewing">viewing data</a>
 
 Many of these objects are interfaces, permitting multiple implementations, each with different functionality. The current release contains an implementation of each of these components for the Hadoop FileSystem abstraction (found in the org.kitesdk.data.filesystem package), for Hive (found in the org.kitesdk.data.hcatalog package), and for HBase.
 
@@ -133,6 +135,7 @@ dataset create HighRollersClub -s HighRollers.avsc -p HighRollers.json
 See [create](kitedatasetcli.html#create) for more options when creating a dataset.
 You can also use Kite to manage datasets in HBase, using the same tools and APIs. HBase datasets work differently than datasets backed by files in HDFS in two ways. First, dataset partitioning is handled by HBase and configuring it is a little different. Second, HBase stores data as a group of values, or cells, so you will need to configure how Kite divides your records into separate cells.
 
+<a name="repository" />
 #Dataset Repository
 
 A _dataset repository_ is a physical storage location for datasets. Keeping with the relational database analogy, a dataset repository is the equivalent of a database of tables.
