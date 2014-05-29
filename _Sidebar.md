@@ -1,3 +1,5 @@
+# [Kite Wiki Home](https://github.com/kite-sdk/kite/wiki)
+
 ##   [Kite SDK Guide](https://github.com/kite-sdk/kite/wiki/Kite-SDK-Guide)<br />
 <ul>
 <li><a href="http://www.youtube.com/watch?feature=player_embedded&v=JXAm3aasI6c">Quick Video Intro to Kite</a></li>
