@@ -16,3 +16,10 @@ This is the default landing page for Kite SDK documentation.
 <li>
 <a href="https://github.com/kite-sdk/kite/wiki/Using-the-Kite-CLI-to-Create-a-Dataset">Using the Kite Dataset CLI to Create a Dataset</a></li>
 </ul>
+
+<h2>Conceptual Topics</h2>
+<ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Partition-Strategy">Partition Strategy</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Column-Mapping">Column Mapping</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/HBase-Storage-Cells">HBase Storage Cells</a></li>
+</ul>
