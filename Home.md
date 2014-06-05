@@ -19,6 +19,7 @@ This is the default landing page for Kite SDK documentation.
 
 <h2>Conceptual Topics</h2>
 <ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Parquet-vs-Avro-Format">Parquet vs Avro Format</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Partitioned-Datasets">Partitioned Datasets</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Column-Mapping">Column Mapping</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/HBase-Storage-Cells">HBase Storage Cells</a></li>
