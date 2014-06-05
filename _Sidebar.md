@@ -17,10 +17,10 @@
 
 ### [Conceptual Topics](https://github.com/kite-sdk/kite/wiki/Conceptual-Topics)
 <ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Parquet-vs-Avro-Format">Parquet versus Avro Format</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Partitioned-Datasets">Partitioned Datasets</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/Column-Mapping">Column Mapping</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/HBase-Storage-Cells">HBase Storage Cells</a></li>
-<li><a href="https://github.com/kite-sdk/kite/wiki/Parquet-vs-Avro-Format">Parquet versus Avro Format</a></li>
 </ul>
 
 ### Meta Topics
