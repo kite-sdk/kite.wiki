@@ -1,3 +1,6 @@
+<a href="https://www.youtube.com/watch?v=-riSzScHvkk&list=PLGzsQf6UXBR-BJz5BGzJb2mMulWTfTu99&index=3" target="_blank"><img src="https://raw.githubusercontent.com/DennisDawson/KiteImages/master/kiteOverviewStillImage.png" 
+alt="Partitioning Video" width="240" height="180" border="10" align="right" title="Link to Partitioning Video"/></a>
+
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps Hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
 
 Imagine that you are working the registration desk at a conference. There are 100 attendees. You might decide you can hand out the name badges more efficiently if you have two lines that distribute the badges alphabetically, from A-M and N-Z. The attendee knows to go to one line or the other. The conference worker at the N-Z station doesn&apos;t bother looking through the badges A-M, because she knows that the attendee is going to be in her set of badges. It&apos;s more efficient, because she only has to search half of the items to find the right one.
@@ -98,4 +101,3 @@ dataset create HighRollersClub -s HighRollers.avsc -p HighRollers.json
 
 See [create](kitedatasetcli.html#create) for more options when creating a dataset.
 You can also use Kite to manage datasets in HBase, using the same tools and APIs. HBase datasets work differently than datasets backed by files in HDFS in two ways. First, dataset partitioning is handled by HBase and configuring it is a little different. Second, HBase stores data as a group of values, or cells, so you will need to configure how Kite divides your records into separate cells.
-
