@@ -1,4 +1,4 @@
-<a href="https://www.youtube.com/watch?v=-riSzScHvkk&list=PLGzsQf6UXBR-BJz5BGzJb2mMulWTfTu99&index=3" target="_blank"><img src="https://raw.githubusercontent.com/DennisDawson/KiteImages/master/kiteOverviewStillImage.png" 
+<a href="https://www.youtube.com/watch?v=-riSzScHvkk&list=PLGzsQf6UXBR-BJz5BGzJb2mMulWTfTu99&index=3" target="_blank"><img src="https://raw.githubusercontent.com/DennisDawson/KiteImages/master/partitionTitleSlide.png" 
 alt="Partitioning Video" width="240" height="180" border="10" align="right" title="Link to Partitioning Video"/></a>
 
 You can partition your dataset on one or more attributes of an entity. Proper partitioning helps Hadoop store information for improved performance. You can partition your records using hash, identity, or date (year, month, day, hour) strategies.
