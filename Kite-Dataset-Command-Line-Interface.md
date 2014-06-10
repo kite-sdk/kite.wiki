@@ -60,7 +60,7 @@ Minimize schema file size by eliminating white space.
 
 Print the schema to standard out: `dataset csv-schema sample.csv --class Sample`
 
-Write the schema to sample-schema.avsc: `dataset csv-schema sample.csv -o sample-schema.avsc`
+Write the schema to sample.avsc: `dataset csv-schema sample.csv --class Sample -o sample.avsc`
 
 ***
 
