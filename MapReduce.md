@@ -12,5 +12,5 @@ While it makes sense to think of the map and reduce processes in sequential term
 
 Here's an analogy.
 
-![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops.png)
+![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops.png scale="50%")
 
