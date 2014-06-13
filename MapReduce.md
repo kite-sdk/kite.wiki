@@ -1,4 +1,4 @@
-_MapReduce_ is a framework for processing huge datasets in parallel using lots of computers (nodes), all running in a cluster, behaving as if they were one big computer.
+_MapReduce_ is a framework for processing large datasets in parallel using lots of computers (nodes) running in a cluster, behaving as if they were one big computer.
 
 You can extend the Mapper class with your own instructions for how to handle input. You might think of the map method as a data extractor that pulls and organizes values from the input source. 
 
