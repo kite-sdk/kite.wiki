@@ -6,3 +6,5 @@ This section lists topics that explain some of the rationale behind the implemen
 
 [HBase Storage Cells](https://github.com/kite-sdk/kite/wiki/HBase-Storage-Cells)
 
+[MapReduce](https://github.com/kite-sdk/kite/wiki/MapReduce)
+
