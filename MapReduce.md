@@ -10,9 +10,11 @@ You can extend the Reducer class with your own output instructions. You can thin
 
 While it makes sense to think of the map and reduce processes in sequential terms, there might be some overlap at runtime. For example, if all of the output for the same key value is available from the map nodes, that data can be distributed to the reduce nodes, even though the map phase is not completely finished.
 
-For example, Hadoop recently released an eponymous product to market, a roasted triticale cereal with unexpectedly savory elements: purple circles, yellow triangles, orange hexagon, blue squares, green octagons, and red rhombuses.
+For example, Hadoop recently released an eponymous product to market, a roasted triticale cereal with unexpectedly savory elements: purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses.
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops.png)
 
-He wondered what the actual distribution of candy bits was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful.
+He wondered what the actual distribution of candy bits was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop sent boxes of cereal to his friends and relatives, and asked them to count the savory bits in their box, and report back the results.
+
+
 
