@@ -9,3 +9,8 @@ The next phase is the magical _shuffle_ process, which Hadoop performs for you. 
 You can extend the Reducer class with your own output instructions. You can think of the reduce method as a "summarizer," gathering the results from the map method and generating useful output.
 
 While it makes sense to think of the map and reduce processes in sequential terms, there might be some overlap at runtime. For example, if all of the output for the same key value is available from the map nodes, that data can be distributed to the reduce nodes, even though the map phase is not completely finished.
+
+Here's an analogy.
+
+![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops.png)
+
