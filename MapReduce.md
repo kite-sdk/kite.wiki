@@ -18,7 +18,7 @@ He wondered what the actual distribution of candy elements was in the real world
 
 ![Happy Hadoops taking their cereal boxes](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cerealStampede.png)
 
-When all of the individuals had sorted and counted the contents of their own boxes, they returned to Hadoop. 
+When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they returned to Hadoop. 
 
 ![Many Hadoopy returns.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/mapReturns.png)
 
@@ -26,9 +26,9 @@ Hadoop then redistributed the sorted purple circles, yellow triangles, orange he
 
 ![Do the shuffle!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/shuffle.png)
 
-He asked them to summarize the results by dividing the total number of savory shapes by the number of boxes, giving an average number of each type of savory item one should expect to find in each box.
+He asked them to summarize the results (reduce the data) by dividing the total number of savory shapes by the number of cereal boxes, giving an average number of each type of savory item one should expect to find in each box.
 
-By spreading the workload around, Hadoop was able to map all of the values and reduce the data to a set of averages quickly, accurately, without unduly taxing any one member of his cluster.
+By spreading the workload around, Hadoop was able to map all of the values and reduce the data to a set of averages quickly and accurately, without unduly taxing any one member of his cluster.
 
 
 
