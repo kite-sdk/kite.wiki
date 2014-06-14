@@ -14,7 +14,7 @@ For example, Hadoop recently released an eponymous product to market, a roasted 
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops.png)
 
-He wondered what the actual distribution of candy bits was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop gave boxes of cereal to his friends and relatives, asked them to count the savory delights in their box, and report back the results.
+He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop assembled a cluster of friends and relatives, gave each a box of cereal, asked them to count the savory delights in their box, and report back the results.
 
 ![Happy Hadoops taking their cereal boxes](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cerealStampede.png)
 
@@ -22,7 +22,14 @@ When all of the individuals had sorted and counted the contents of their own box
 
 ![Many Hadoopy returns.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/mapReturns.png)
 
-Hadoop then distributed the purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses that had been sorted out, and asked his friends and relatives to summarize the results by dividing the total number of each savory bit by the number of boxes, giving an average number of each type of savory bit one should expect to find in each box.
+Hadoop then redistributed the sorted purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses to his friends and relatives.
+
+![Do the shuffle!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/shuffle.png)
+
+He asked them to summarize the results by dividing the total number of savory shapes by the number of boxes, giving an average number of each type of savory item one should expect to find in each box.
+
+By spreading the workload around, Hadoop was able to map all of the values and reduce the data to a set of averages quickly, accurately, without unduly taxing any one member of his cluster.
+
 
 
 
