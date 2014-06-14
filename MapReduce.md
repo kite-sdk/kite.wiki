@@ -16,9 +16,13 @@ For example, Hadoop recently released an eponymous product to market, a roasted 
 
 He wondered what the actual distribution of candy bits was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop gave boxes of cereal to his friends and relatives, asked them to count the savory delights in their box, and report back the results.
 
-[hadoops taking boxes]
+![Happy Hadoops taking their cereal boxes](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cerealStampede.png)
 
-When all of the individuals had sorted and counted the contents of their own boxes, they returned to Hadoop. Hadoop then distributed the purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses that had been sorted out, and asked his friends and relatives to summarize the results by dividing the total number of each savory bit by the number of boxes, giving an average number of each type of savory bit one should expect to find in each box.
+When all of the individuals had sorted and counted the contents of their own boxes, they returned to Hadoop. 
+
+![Many Hadoopy returns.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/mapReturns.png)
+
+Hadoop then distributed the purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses that had been sorted out, and asked his friends and relatives to summarize the results by dividing the total number of each savory bit by the number of boxes, giving an average number of each type of savory bit one should expect to find in each box.
 
 
 
