@@ -24,6 +24,11 @@ Reed and Deuce divided the sum of each candy element by the number of cereal box
 
 By spreading the workload around and working in parallel, Hadoop and his friends were able to accomplish this cereal task quickly and accurately, without unduly taxing anyone in his cluster.
 
+##An Example
+
+You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps the words in your input and reduces (summarizes) the results with a count of the number of instances of each word.
+
+
 
 
 
