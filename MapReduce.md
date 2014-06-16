@@ -17,9 +17,9 @@ He wondered what the actual distribution of candy elements was in the real world
 
 When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they sent the results to Hadoop's direct subordinates, Reed and Deuce. Reed got the results for the purple circles, yellow triangles, and orange hexagons. Deuce got the results for the blue squares, green octagons, and red rhombuses.
 
-Reed and Deuce divided sum of each candy element by the number of cereal boxes, and were able to compute an average number of each type of candy in a typical box of Hadoops!
+Reed and Deuce divided the sum of each candy element by the number of cereal boxes, and computed an average number of each type of candy in a typical box of _Hadoops!_ cereal.
 
-By spreading the workload around, Hadoop was able to map all of the values and reduce the data to a set of averages quickly and accurately, without unduly taxing anyone in his cluster.
+By spreading the workload around and working in parallel, Hadoop and his friends were able to accomplish this cereal task quickly and accurately, without unduly taxing anyone in his cluster.
 
 
 
