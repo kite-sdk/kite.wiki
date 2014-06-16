@@ -15,8 +15,6 @@ Hadoop recently released an eponymous product to market, a roasted groat cereal 
 
 He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop called up his friends and relatives, and asked them to count up the candy bits in the box of cereal in their cupboard.
 
-![Happy Hadoops taking their cereal boxes](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cerealStampede.png)
-
 When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they sent the results to Hadoop's direct subordinates, Reed and Deuce. Reed got the results for the purple circles, yellow triangles, and orange hexagons. Deuce got the results for the blue squares, green octagons, and red rhombuses.
 
 Reed and Deuce divided sum of each candy element by the number of cereal boxes, and were able to compute an average number of each type of candy in a typical box of Hadoops!
