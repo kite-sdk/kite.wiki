@@ -30,11 +30,11 @@ Here's a flowchart for a MapReduce application that tallies the results in the n
 
 ![Americans Yodel!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/AmericaYodels.png)
 
-The input data consists of the names of the contestants and one vote for each record.
+The input data consists of the names of the contestants and one vote apiece.
 
 The Mapper class scans the file, gathers the votes, and groups them together.
 
-Hadoop performs the magical shuffle phase, where the intermediate results are sent directly to the correct reducer for final processing. In this example, the votes for Jenny and Jerry are sent to one reducer, the votes for Jimmy and Johnny are sent to the second reducer.
+Hadoop performs the shuffle phase, where the intermediate results are sent directly to the correct reducer for final processing. Hadoop does this for you automagically. In this example, the votes for Jenny and Jerry are sent to one reducer, the votes for Jimmy and Johnny are sent to the second reducer.
 
 The reducers add up the votes and send the results to the master node, which compiles the information and returns it in its final form.
 
