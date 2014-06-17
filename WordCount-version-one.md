@@ -1,4 +1,5 @@
-```package org.myorg;
+```Java
+package org.myorg;
 
 import java.io.IOException;
 import java.util.StringTokenizer;
