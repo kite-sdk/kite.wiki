@@ -43,7 +43,7 @@ The reducers summarize the data and send the results to the master node, which c
 You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. This version of WordCount has been implemented to take advantage of the new features of MapReduce2.
 
 ###Hello MapReduce
+[WordCount version one, unsullied source code.](WordCount-version-one)
 
-[WordCount version unsullied source code].(WordCount-Version-One)
 
 
