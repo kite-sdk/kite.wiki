@@ -10,7 +10,7 @@ While it makes sense to think of the map and reduce processes in sequential term
 
 Here's a flowchart for a MapReduce application that tallies the results in the not very popular "America Yodels" television talent contest.
 
-![Americans Yodel!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/AmericaYodels.png}
+![Americans Yodel!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/AmericaYodels.png)
 
 ## A Parable
 Hadoop recently released an eponymous product to market, a roasted groat cereal with treat disguises: purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses.
