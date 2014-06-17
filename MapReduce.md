@@ -8,10 +8,6 @@ You can extend the Reducer class with your own output instructions. You can thin
 
 While it makes sense to think of the map and reduce processes in sequential terms, there might be some overlap at runtime. For example, if all of the output for the same key value is available from the map nodes, that data can be distributed to the reduce nodes, even though the map phase is not completely finished.
 
-Here's a flowchart for a MapReduce application that tallies the results in the not very popular "America Yodels" television talent contest.
-
-![Americans Yodel!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/AmericaYodels.png)
-
 ## A Parable
 Hadoop recently released an eponymous product to market, a roasted groat cereal with treat disguises: purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses.
 
@@ -30,9 +26,21 @@ By spreading the workload around and working in parallel, Hadoop and his friends
 
 ##An Example
 
+Here's a flowchart for a MapReduce application that tallies the results in the not very popular "America Yodels" television talent contest.
+
+![Americans Yodel!](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/AmericaYodels.png)
+
+The input data consists of the names of the contestants and one vote for each record.
+
+The Mapper class scans the file, gathers the votes, and groups them together.
+
+Hadoop performs the magical shuffle phase, where the intermediate results are sent directly to the correct reducer for final processing. In this example, the votes for Jenny and Jerry are sent to one reducer, the votes for Jimmy and Johnny are sent to the second reducer.
+
+The reducers add up the votes and send the results to the master node, which compiles the information and returns it in its final form.
+
+## A Sample
+
 You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps the words in your input and reduces (summarizes) the results with a count of the number of instances of each word.
-
-
 
 
 
