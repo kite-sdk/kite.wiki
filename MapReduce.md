@@ -47,8 +47,9 @@ You can map and reduce data based on a variety of criteria. A common example is 
 
 WordCount version one is a straightforward implementation of a basic MapReduce class. You provide input in the form of one or more text files. The Map class extracts the words from the files, the reducer totals the number of times each word appears in the file and returns the result.
 
-Here is a link to the unsullied source code for [WordCount version one](WordCount-version-one). What
+Here is a link to the unsullied source code for [WordCount version one](WordCount-version-one) that you can copy and run. Let's walk through the code.
 
+Use an appropriate package, or just keep the generic version. The only standard Java classes you need to import are IOException an StringTokenizer, which you'll use to extract the words from the input files.
 
 ```Java
 package org.myorg;
@@ -57,12 +58,15 @@ import java.io.IOException;
 import java.util.StringTokenizer;
 ```
 
+This application extends the class Configured, which means "
 ```Java
 import org.apache.hadoop.conf.Configured;
 import org.apache.hadoop.util.Tool;
 import org.apache.hadoop.util.ToolRunner;
 import org.apache.log4j.Logger;
+```
 
+```Java
 import org.apache.hadoop.fs.Path;
 import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.LongWritable;
