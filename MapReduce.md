@@ -32,15 +32,18 @@ Here's a flowchart for a MapReduce application that tallies the results in the n
 
 The input data consists of the names of the contestants and one vote apiece.
 
-The Mapper class scans the file, gathers the votes, and groups them together.
+The mappers scan the input, extract the votes, and group them together.
 
-Hadoop performs the shuffle phase, where the intermediate results are sent directly to the correct reducer for final processing. Hadoop does this for you automagically. In this example, the votes for Jenny and Jerry are sent to one reducer, the votes for Jimmy and Johnny are sent to the second reducer.
+Hadoop performs the shuffle phase, where the intermediate results are sent directly to the correct reducer for processing. Hadoop does the shuffle for you automagically. In this example, the votes for Jenny and Jerry are sent to one reducer, the votes for Jimmy and Johnny are sent to the second reducer.
 
-The reducers add up the votes and send the results to the master node, which compiles the information and returns it in its final form.
+The reducers summarize the data and send the results to the master node, which compiles the information and presents it in its final form.
 
-## A Sample
+##A Sample
 
-You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps the words in your input and reduces (summarizes) the results with a count of the number of instances of each word.
+You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. This version of WordCount has been implemented to take advantage of the new features of MapReduce2.
 
+###Hello MapReduce
+
+[WordCount version unsullied source code].(WordCount-Version-One)
 
 
