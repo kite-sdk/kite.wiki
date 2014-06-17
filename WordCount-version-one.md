@@ -1,4 +1,4 @@
-package org.myorg;
+"""package org.myorg;
 
 import java.io.IOException;
 import java.util.StringTokenizer;
@@ -66,3 +66,4 @@ public class WordCount extends Configured implements Tool {
     }
   }
 }
+"""
