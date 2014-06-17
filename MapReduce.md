@@ -40,7 +40,7 @@ The reducers summarize the data and send the results to the master node, which c
 
 ##A Sample
 
-You can map and reduce data based on a variety of criteria. A common example is the WordCount class in Java. As the name suggests, this sample class maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. This version of WordCount has been implemented to take advantage of the new features of MapReduce2.
+You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the new features of MapReduce2.
 
 ###WordCount version one
 ####(or Hello MapReduce)
@@ -57,32 +57,46 @@ package org.myorg;
 import java.io.IOException;
 import java.util.StringTokenizer;
 ```
+This application extends the class Configured and implements the Tool utility class. Essentially, you tell Hadoop everything it needs to run your program, including the input, output, mapper class and reducer class, in a Configuration object. Then you use ToolRunner to run your MapReduce application.  
 
-This application extends the class Configured, which means "
 ```Java
 import org.apache.hadoop.conf.Configured;
 import org.apache.hadoop.util.Tool;
 import org.apache.hadoop.util.ToolRunner;
-import org.apache.log4j.Logger;
 ```
 
+The Logger class is useful to send debugging messages from inside the mapper and reducer classes. When you run the application, one of the standard INFO messages gives you an URL you can use to track the job's success. Any messages you pass to the Logger are displayed in the map or reduce logs for the job on your Hadoop server.
+
 ```Java
-import org.apache.hadoop.fs.Path;
-import org.apache.hadoop.io.IntWritable;
-import org.apache.hadoop.io.LongWritable;
-import org.apache.hadoop.io.Text;
+import org.apache.log4j.Logger;
+```
+You need the Job class in order to create, configure, and run an instance of your MapReduce application. You extend the Mapper class with your own Map class and add your own processing instructions. The same is true for the Reducer: you extend it to create and customize your own Reduce class.
+```Java
 import org.apache.hadoop.mapreduce.Job;
 import org.apache.hadoop.mapreduce.Mapper;
 import org.apache.hadoop.mapreduce.Reducer;
+```
+You use the Path class to access file in HDFS. In your job configuration instructions, you pass the paths you use to methods in the FileInputFormat and FileOutputFormat classes.
+```Java
+import org.apache.hadoop.fs.Path;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
-import org.apache.hadoop.mapreduce.lib.input.FileSplit;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+```
+Writable objects have convenience methods for writing, reading, and comparing values during map and reduce activities. Text could be thought of StringWritable, because it performs essentially the same functions as those for integer (IntWritable) and long integer (LongWritable) objects.
+```Java
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.LongWritable;
+import org.apache.hadoop.io.Text;
+```
+WordCount includes `main` and `run` methods, and the inner classes Map and Reduce.
 
-
+```Java
 public class WordCount extends Configured implements Tool {
 
   private static final Logger LOG = Logger.getLogger(WordCount.class);
+```
 
+```Java
   public static void main(String[] args) throws Exception {
     int res = ToolRunner.run(new WordCount(), args);
     System.exit(res);
