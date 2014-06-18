@@ -209,3 +209,17 @@ Create a Jar file for the WordCount application.
 ```Shell
 $ jar -cvf word_count.jar -C build/ .
 ```
+Run the WordCount application from the Jar file, passing the paths to the input and output directories in HDFS.
+```Shell
+$ hadoop jar wordcount.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+```
+Examine the output
+```Shell
+$ hadoop fs -cat /user/cloudera/wordcount/output/*
+```
+ ***Dennis Dawson - remember to put example output here, thank you.***
+
+Remove the output directory `/user/cloudera/wordcount/output` so that you can run the sample again.
+```Shell
+$ hadoop fs -rm -r /user/cloudera/wordcount/output
+```
