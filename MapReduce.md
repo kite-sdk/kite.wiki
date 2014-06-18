@@ -213,7 +213,7 @@ Run the WordCount application from the Jar file, passing the paths to the input 
 ```Shell
 $ hadoop jar wordcount.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
 ```
-Examine the output
+When you look at the output, you'll see that all of the words are listed in UTF-8 alphabetical order (capitalized words first). The number of occurrences from all input files have been reduced to a single sum for each word.
 ```Shell
 $ hadoop fs -cat /user/cloudera/wordcount/output/*
 
@@ -230,7 +230,7 @@ is         3
 what       1
 yellow     2
 ```
-Remove the output directory `/user/cloudera/wordcount/output` so that you can run the sample again.
+If you want to run the sample again, you first need to remove the output directory.
 ```Shell
 $ hadoop fs -rm -r /user/cloudera/wordcount/output
 ```
