@@ -13,16 +13,16 @@ Hadoop recently released an eponymous product to market, a roasted groat cereal 
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops25percent.png)
 
-He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop called up his friends and relatives, and asked them to count up the candy bits in the box of cereal in their cupboard.
+He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop called up his cluster of friends and relatives, and asked them to count up the candy bits in the box of cereal in their cupboard.
 ![Raiding the cupboard.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cupboard.png)
 
 When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they sent the results to Hadoop's direct subordinates, Reed and Deuce. Reed got the results for the purple circles, yellow triangles, and orange hexagons. Deuce got the results for the blue squares, green octagons, and red rhombuses.
 
 ![Reed and Deuce.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/reed_deuce.png)
 
-Reed and Deuce divided the sum of each candy element by the number of cereal boxes, and computed an average number of each type of candy in a typical box of _Hadoops!_ cereal.
+Reed and Deuce summarized (reduced) the results by dividing the sum of each candy element by the number of cereal boxes, computing an average number of each type of candy in a typical box of _Hadoops!_ cereal.
 
-By spreading the workload around and working in parallel, Hadoop and his friends were able to accomplish this cereal task quickly and accurately, without unduly taxing anyone in his cluster.
+By spreading the workload around and working in parallel, Hadoop and his cluster were able to accomplish this cereal task quickly and accurately.
 
 ##An Example
 
@@ -196,7 +196,7 @@ $ hadoop fs -mkdir /user/cloudera/wordcount /user/cloudera/wordcount/input
 Create sample text files as input and move to the input directory in HDFS. You can use any files you choose, but here's  a quick way to create a few of short input files for illustrative purposes:
 ```Shell
 $ echo "Hadoop is an elephant" > file0
-$ echo "Hadoop is yellow" > file1
+$ echo "Hadoop is as yellow as can be" > file1
 $ echo "Oh what a yellow fellow is Hadoop" > file2
 $ hadoop fs -put file* /user/cloudera/wordcount/input
 ```
@@ -217,15 +217,18 @@ Examine the output
 ```Shell
 $ hadoop fs -cat /user/cloudera/wordcount/output/*
 
-Hadoop          3
-Oh              1
-a               1
-an              1
-elephant        1
-fellow          1
-is              3
-what            1
-yellow          2
+Hadoop     3
+Oh         1
+a          1
+an         1
+as         2
+be         1
+can        1
+elephant   1
+fellow     1
+is         3
+what       1
+yellow     2
 ```
 Remove the output directory `/user/cloudera/wordcount/output` so that you can run the sample again.
 ```Shell
