@@ -200,3 +200,12 @@ $ echo "Hadoop is yellow" > file1
 $ echo "Oh what a yellow fellow is Hadoop" > file2
 $ hadoop fs -put file* /user/cloudera/wordcount/input
 ```
+Compile the WordCount class.
+```Shell
+$ mkdir -p build
+$ javac -cp /usr/lib/hadoop/*:/usr/lib/hadoop-mapreduce/* WordCount.java -d build -Xlint
+```
+Create a Jar file for the WordCount application.
+```Shell
+$ jar -cvf word_count.jar -C build/ .
+```
