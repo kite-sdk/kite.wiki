@@ -290,7 +290,14 @@ WordCount version one works well enough with files that only contain words. Just
 $ hadoop fs -rm /user/cloudera/wordcount/input/*
 ```
 Here are three poems from the never to be published work "Songs of Hadoop" that you can add to your input directory.
-```Shell
+
+Hadoop is the Elephant King! | A wonderful king is Hadoop.
+A yellow and elegant thing. | The elephant plays well with Sqoop.
+He never forgets | But what helps him to thrive
+Useful data, or lets | Are Impala, and Hive,
+his extraneous elements cling! | And HDFS in the group.
+
+ ```Shell
 $ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nhis extraneous elements cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
 $ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe never gets mad,\\nOr does anything bad,\\nBecause, at his core, he is yellow." > HadoopPoem2.txt
