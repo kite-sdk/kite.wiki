@@ -181,3 +181,21 @@ The mapper creates a key/value pair for each word, comprised of the word and its
   }
 }
 ```
+####Running WordCount Version One
+You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the Cloudera website. Before you run the sample, you need to arrange for input and output locations in HDFS.
+
+To create the input directory /user/cloudera/wordcount/input in HDFS:
+```Shell
+$ sudo su hdfs
+$ hadoop fs -mkdir /user/cloudera 
+$ hadoop fs -chown cloudera /user/cloudera
+$ exit
+$ sudo su cloudera
+$ hadoop fs -mkdir /user/cloudera/wordcount /user/cloudera/wordcount/input
+```
+Create sample text files as input and move to the input directory:
+```Shell
+$ echo "Hello World Bye World" > file0
+$ echo "Hello Hadoop Goodbye Hadoop" > file1
+$ hadoop fs -put file* /user/cloudera/wordcount/input
+```
