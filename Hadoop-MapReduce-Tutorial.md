@@ -240,17 +240,32 @@ The map method processes one line at a time, splitting the line on whitespace us
 
 For File0 the map method emits these key/value pairs:
 ```Shell
-<Hadoop, 1> <is, 1> <an, 1> <elephant, 1>
+<Hadoop, 1>
+<is, 1> 
+<an, 1> 
+<elephant, 1>
 ```
 
 For File1 the map method emits: 
 ```Shell
-<Hadoop, 1> <is, 1> <as, 1> <yellow, 1> <as, 1> <can, 1> <be, 1>
+<Hadoop, 1> 
+<is, 1> 
+<as, 1> 
+<yellow, 1> 
+<as, 1> 
+<can, 1> 
+<be, 1>
 ```
 
 For File2 the map method emits:
 ```Shell
-<Oh, 1> <what, 1> <a, 1> <yellow, 1> <fellow, 1> <is, 1> <Hadoop, 1>
+<Oh, 1> 
+<what, 1> 
+<a, 1> 
+<yellow, 1> 
+<fellow, 1> 
+<is, 1> 
+<Hadoop, 1>
 ```
 
 
