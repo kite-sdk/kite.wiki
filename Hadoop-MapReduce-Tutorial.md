@@ -1,4 +1,4 @@
-_MapReduce_ is a framework for processing large datasets in parallel using lots of computers (nodes) running in a cluster, behaving as if they were one big computer. 
+Hadoop _MapReduce_ is a framework for processing large datasets in parallel using lots of computers (nodes) running in a cluster, behaving as if they were one big computer. 
 
 You can extend the Mapper class with your own instructions for how to handle input. You might think of the map method as a data extractor that pulls and organizes values from the input source. 
 
@@ -233,3 +233,27 @@ If you want to run the sample again, you first need to remove the output directo
 ```Shell
 $ hadoop fs -rm -r /user/cloudera/wordcount/output
 ```
+###A Walkthrough
+The `main` method invokes the ToolRunner to run the job based on the configuration informaiton
+
+The map method processes one line at a time, splitting the line on whitespace using the StringTokenizer. It emits key/value pairs in the format <_word_, 1>.
+
+For File0 the map method emits these key/value pairs: <Hadoop, 1> <is, 1> <an, 1> <elephant, 1>
+For File1 the map method emits: <Hadoop, 1> <is, 1> <as, 1> <yellow, 1> <as, 1> <can, 1> <be, 1>
+For File2 the map method emits: <Oh, 1> <what, 1> <a, 1> <yellow, 1> <fellow, 1> <is, 1> <Hadoop, 1>
+
+
+The reduce method adds up the number of instances for each key.
+
+Hadoop, 3
+Oh, 1
+a, 1
+an, 1
+as, 2
+be, 1
+can, 1
+elephant, 1
+fellow, 1
+is, 3
+what, 1
+yellow, 2
