@@ -38,7 +38,7 @@ Hadoop performs the shuffle phase, where the intermediate results are sent direc
 
 The reducers summarize the data and send the results to the master node, which compiles the information and presents it in its final form.
 
-## Some Sample Code
+##A Sample
 
 You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the features in the MapReduce2 API.
 
@@ -283,4 +283,15 @@ The reduce method adds up the number of instances for each key, then emits them 
 <is, 3>
 <what, 1>
 <yellow, 2>
+```
+###WordCount Version Two
+WordCount version one works well enough with files that only contain words. Just for grins, let's remove the current input files and replace them with something more complex.
+```Shell
+$ hadoop fs -rm /user/cloudera/wordcount/input/*
+```
+Here are three poems from the never to be published work "Songs of Hadoop" that you can add to your input directory.
+```Shell
+$ echo -e "Hadoop is an elephant king.\\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nhis extraneous elements cling! " > HadoopPoem0.txt
+$ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
+$ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe never gets mad,\\nOr does anything bad,\\nBecause, at his core, he is yellow." > HadoopPoem2.txt
 ```
