@@ -217,15 +217,15 @@ Examine the output
 ```Shell
 $ hadoop fs -cat /user/cloudera/wordcount/output/*
 
-Hadoop	3
-Oh	1
-a	1
-an	1
-elephant	1
-fellow	1
-is	3
-what	1
-yellow	2
+Hadoop          3
+Oh              1
+a               1
+an              1
+elephant        1
+fellow          1
+is              3
+what            1
+yellow          2
 ```
 Remove the output directory `/user/cloudera/wordcount/output` so that you can run the sample again.
 ```Shell
