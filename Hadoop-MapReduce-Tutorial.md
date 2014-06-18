@@ -291,7 +291,8 @@ $ hadoop fs -rm /user/cloudera/wordcount/input/*
 ```
 Here are three poems from the never to be published work "Songs of Hadoop" that you can add to your input directory.
 ```Shell
-$ echo -e "Hadoop is an elephant king.\\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nhis extraneous elements cling! " > HadoopPoem0.txt
+$ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nhis extraneous elements cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
 $ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe never gets mad,\\nOr does anything bad,\\nBecause, at his core, he is yellow." > HadoopPoem2.txt
+$ hadoop fs -put HadoopP* /user/cloudera/wordcount/input
 ```
