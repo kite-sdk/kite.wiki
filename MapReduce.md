@@ -193,9 +193,10 @@ $ exit
 $ sudo su cloudera
 $ hadoop fs -mkdir /user/cloudera/wordcount /user/cloudera/wordcount/input
 ```
-Create sample text files as input and move to the input directory:
+Create sample text files as input and move to the input directory in HDFS. You can use any files you choose, but here's  a quick way to create a few of short input files for illustrative purposes:
 ```Shell
-$ echo "Hello World Bye World" > file0
-$ echo "Hello Hadoop Goodbye Hadoop" > file1
+$ echo "Hadoop is an elephant" > file0
+$ echo "Hadoop is yellow" > file1
+$ echo "Oh what a yellow fellow is Hadoop" > file2
 $ hadoop fs -put file* /user/cloudera/wordcount/input
 ```
