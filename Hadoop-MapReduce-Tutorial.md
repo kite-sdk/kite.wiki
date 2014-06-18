@@ -38,7 +38,7 @@ Hadoop performs the shuffle phase, where the intermediate results are sent direc
 
 The reducers summarize the data and send the results to the master node, which compiles the information and presents it in its final form.
 
-##A Sample
+## Some Sample Code
 
 You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the features in the MapReduce2 API.
 
