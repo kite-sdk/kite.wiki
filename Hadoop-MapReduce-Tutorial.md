@@ -290,6 +290,7 @@ WordCount version one works well enough with files that only contain words. Just
 $ hadoop fs -rm /user/cloudera/wordcount/input/*
 ```
 Here are three poems from the never to be published work "Songs of Hadoop" that you can add to your input directory.
+!HadoopPoem1.txt              | HadoopPoem2.txt             |
 |-----------------------------|-----------------------------|
 |Hadoop is the Elephant King! | A wonderful king is Hadoop.|
 |A yellow and elegant thing. | The elephant plays well with Sqoop.|
