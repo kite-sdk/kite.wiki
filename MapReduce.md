@@ -8,7 +8,7 @@ You can extend the Reducer class with your own output instructions. You can thin
 
 While it makes sense to think of the map and reduce processes in sequential terms, there might be some overlap at runtime. For example, if all of the output for the same key value is available from the map nodes, that data can be distributed to the reduce nodes, even though the map phase is not completely finished.
 
-## A Parable
+##A Parable
 Hadoop recently released an eponymous product to market, a roasted groat cereal with treat disguises: purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses.
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops25percent.png)
@@ -40,12 +40,11 @@ The reducers summarize the data and send the results to the master node, which c
 
 ##A Sample
 
-You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the new features of MapReduce2.
+You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the features in the MapReduce2 API.
 
-###WordCount version one
-####(or Hello MapReduce)
+###WordCount Version One
 
-WordCount version one is a straightforward implementation of a basic MapReduce class. You provide input in the form of one or more text files. The Map class extracts the words from the files, the reducer totals the number of times each word appears in the file and returns the result.
+WordCount version one is a basic implementation of a MapReduce class. You provide input in the form of one or more text files. The Map class extracts the words from the files, the reducer totals the number of times each word appears in the extracted values and returns the result.
 
 Here is a link to the unsullied source code for [WordCount version one](WordCount-version-one) that you can copy and run. Let's walk through the code.
 
@@ -57,7 +56,7 @@ package org.myorg;
 import java.io.IOException;
 import java.util.StringTokenizer;
 ```
-This application extends the class Configured and implements the Tool utility class. Essentially, you tell Hadoop everything it needs to know to run your program in a Configuration object that includes the input, output, mapper class, and reducer class. Then you use ToolRunner to run your MapReduce application.  
+This application extends the class Configured, and implements the Tool utility class. Essentially, you tell Hadoop what it needs to know to run your program in a Configuration object. Then you use ToolRunner to run your MapReduce application.  
 
 ```Java
 import org.apache.hadoop.conf.Configured;
@@ -144,17 +143,17 @@ The `Map` class (an extension of Mapper) transforms key/value input into interme
     private final static IntWritable one = new IntWritable(1);
     private Text word = new Text();
 ```
-Hadoop invokes the `map` method once for every key/value pair from your input source. This does not necessarily correspond to the intermediate key/value pairs output to the `reducer`. In this case, the map method receives as a key the offset of the first character in the current line of input as the key, and a `Text` object as the value. It will be further deconstructed to create the intermediate output.
+Hadoop invokes the `map` method once for every key/value pair from your input source. This does not necessarily correspond to the intermediate key/value pairs output to the `reducer`. In this case, the map method receives the offset of the first character in the current line of input as the key, and a `Text` object representing an entire line of text from the input file as the value. It is further deconstructed to create the intermediate output.
 ```Java
     public void map(LongWritable offset, Text lineText, Context context)
         throws IOException, InterruptedException {
 ```
-Convert the Text object to a string, then use the StringTokenizer to parse the individual words from the line of text.
+Convert the Text object to a string, then use the StringTokenizer to parse individual words from the line of text.
 ```Java
       String line = lineText.toString();
       StringTokenizer tokenizer = new StringTokenizer(line);
 ```
-While there are parsed words in the current `tokenizer` object, set the value of the `word` variable to the current token. Write the word and the value 1 to the intermediate key/value pair. Get the counter for that word from the current set of INPUT_WORDS and increment its value by 1. If there is not a counter for the word, a new counter object is created automatically.
+While there are unprocessed parsed words in the current `tokenizer` object, set the value of the `word` variable to the current token. Write the word and the value 1 as the intermediate key/value pair. Get the counter for that word from the current set of INPUT_WORDS and increment its value by 1. If there is not a counter already assigned to the word, the getCounter method automatically creates a new counter.
 ```Java
       while (tokenizer.hasMoreTokens()) {
         word.set(tokenizer.nextToken());
