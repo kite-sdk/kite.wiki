@@ -254,7 +254,7 @@ For File2 the map method emits:
 ```
 
 
-The reduce method adds up the number of instances for each key.
+The reduce method adds up the number of instances for each key:
 ```Shell
 <Hadoop, 3>
 <Oh, 1>
