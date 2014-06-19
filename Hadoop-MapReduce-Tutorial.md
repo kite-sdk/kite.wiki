@@ -316,7 +316,7 @@ HadoopFile2.txt<p/>
 >Or does anything bad,<br/>
 >Because, at his core, he is yellow.<br/>
 <p/>
-
+You can create the files however you like, but these shell commands will do the trick.
  ```Shell
 $ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nAn extraneous element cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
@@ -326,4 +326,5 @@ $ rm HadoopPoem*
 ```
 If you run the application with these files as input, you'll notice that there are some problems with the results. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day to us that they are the same word. It also considers punctuation to be part of the preceding word. You can update the sample to address these problems and give a more accurate count.
 
-[TO BE CONTINUED...]
+####Hadoop's Sensitive Side
+
