@@ -324,3 +324,6 @@ $ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe ne
 $ hadoop fs -put HadoopP* /user/cloudera/wordcount/input
 $ rm HadoopPoem*
 ```
+If you run the application with these files as input, you'll notice that there are some problems with the results. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day to us that they are the same word. It also considers punctuation to be part of the preceding word. You can update the sample to address these problems and give a more accurate count.
+
+[TO BE CONTINUED...]
