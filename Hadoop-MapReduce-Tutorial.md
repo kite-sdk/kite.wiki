@@ -42,6 +42,8 @@ The reducers summarize the data and send the results to the master node, which c
 
 You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the features in the MapReduce2 API.
 
+The command line arguments to build and run the application are provided throughout. Many of these commands have been consolidated into a <a href="https://github.com/kite-sdk/kite/wiki/Hadoop-MapReduce-Tutorial-Makefile" target="_blank">Makefile</a> for your convenience.
+
 ###WordCount Version One
 
 WordCount version one is a basic implementation of a MapReduce class. You provide input in the form of one or more text files. The Map class extracts the words from the files, the reducer totals the number of times each word appears in the extracted values and returns the result.
