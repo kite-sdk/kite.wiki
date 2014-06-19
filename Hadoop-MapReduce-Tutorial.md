@@ -292,32 +292,33 @@ $ hadoop fs -rm /user/cloudera/wordcount/input/*
 Here are three poems from the never to be published work "Songs of Hadoop" that you can add to your input directory.
 
 HadoopFile0.txt<p/>
-Hadoop is the Elephant King!<br/>
-A yellow and elegant thing.<br/>
-He never forgets<br/>
-Useful data, or lets<br/>
-His extraneous elements cling!<br/>
+>Hadoop is the Elephant King!<br/>
+>A yellow and elegant thing.<br/>
+>He never forgets<br/>
+>Useful data, or lets<br/>
+>An extraneous element cling!<br/>
 <p/>
 
 HadoopFile1.txt<p/>
-A wonderful king is Hadoop.<br/>
-The elephant plays well with Sqoop.<br/>
-But what helps him to thrive<br/>
-Are Impala, and Hive,<br/>
-And HDFS in the group.<br/>
+>A wonderful king is Hadoop.<br/>
+>The elephant plays well with Sqoop.<br/>
+>But what helps him to thrive<br/>
+>Are Impala, and Hive,<br/>
+>And HDFS in the group.<br/>
 <p/>
 
 HadoopFile2.txt<p/>
-Hadoop is an elegant fellow.<br/>
-An elephant gentle and mellow.<br/>
-He never gets mad,<br/>
-Or does anything bad,<br/>
-Because, at his core, he is yellow.<br/>
+>Hadoop is an elegant fellow.<br/>
+>An elephant gentle and mellow.<br/>
+>He never gets mad,<br/>
+>Or does anything bad,<br/>
+>Because, at his core, he is yellow.<br/>
 <p/>
 
  ```Shell
-$ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nHis extraneous elements cling! " > HadoopPoem0.txt
+$ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nAn extraneous element cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
 $ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe never gets mad,\\nOr does anything bad,\\nBecause, at his core, he is yellow." > HadoopPoem2.txt
 $ hadoop fs -put HadoopP* /user/cloudera/wordcount/input
+$ rm HadoopPoem*
 ```
