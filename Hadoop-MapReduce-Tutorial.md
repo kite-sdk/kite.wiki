@@ -299,22 +299,22 @@ Useful data, or lets<br/>
 His extraneous elements cling!<br/>
 <p/>
 
-HadoopFile1.txt
-<p/>
+HadoopFile1.txt<p/>
 A wonderful king is Hadoop.<br/>
 The elephant plays well with Sqoop.<br/>
 But what helps him to thrive<br/>
 Are Impala, and Hive,<br/>
 And HDFS in the group.<br/>
 <p/>
-HadoopFile2.txt
-<p/>
+
+HadoopFile2.txt<p/>
 Hadoop is an elegant fellow.<br/>
 An elephant gentle and mellow.<br/>
 He never gets mad,<br/>
 Or does anything bad,<br/>
 Because, at his core, he is yellow.<br/>
 <p/>
+
  ```Shell
 $ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nHis extraneous elements cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
