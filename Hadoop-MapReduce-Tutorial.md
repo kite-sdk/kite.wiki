@@ -8,7 +8,7 @@ You can extend the Reducer class with your own output instructions. You can thin
 
 While it makes sense to think of the map and reduce processes in sequential terms, there might be some overlap at runtime. For example, if all of the output for the same key value is available from the map nodes, that data can be distributed to the reduce nodes, even though the map phase is not completely finished.
 
-##A Parable
+#A Parable
 Hadoop recently released an eponymous product to market, a roasted groat cereal with treat disguises: purple circles, yellow triangles, orange hexagons, blue squares, green octagons, and red rhombuses.
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops25percent.png)
@@ -24,7 +24,7 @@ Reed and Deuce summarized (reduced) the results by dividing the sum of each cand
 
 By spreading the workload around and working in parallel, Hadoop and his cluster were able to accomplish this cereal task quickly and accurately.
 
-##An Example
+#An Example
 
 Here's a flowchart for a MapReduce application that tallies the results in the not very popular "America Yodels" television talent contest.
 
@@ -38,7 +38,7 @@ Hadoop performs the shuffle phase, where the intermediate results are sent direc
 
 The reducers summarize the data and send the results to the master node, which compiles the information and presents it in its final form.
 
-##A Sample
+#A Sample
 
 You can map and reduce data based on a variety of criteria. A common example is the Java WordCount class. As the name suggests, WordCount maps (extracts) the words in your input and reduces (summarizes) the results with a count of the number of instances of each word. The following versions of WordCount have been implemented to take advantage of the features in the MapReduce2 API.
 
@@ -182,7 +182,7 @@ The mapper creates a key/value pair for each word, comprised of the word and its
   }
 }
 ```
-####Running WordCount Version One
+###Running WordCount Version One
 You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the Cloudera website. Before you run the sample, you need to arrange for input and output locations in HDFS.
 
 To create the input directory /user/cloudera/wordcount/input in HDFS:
@@ -286,7 +286,7 @@ The reduce method adds up the number of instances for each key, then emits them 
 <what, 1>
 <yellow, 2>
 ```
-###WordCount Version Two
+##WordCount Version Two
 WordCount version one works well enough with files that only contain words. Just for grins, let's remove the current input files and replace them with something more complex.
 ```Shell
 $ hadoop fs -rm /user/cloudera/wordcount/input/*
@@ -398,7 +398,7 @@ Now, if you run the application normally, the default behavior is to convert all
 ```Shell
 $ hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
 ```
-When you look at the results, you'll see that all words have been converted to lowercase. Now we get three small _elephants_.
+When you look at the results, you'll see that all words have been converted to lowercase. Now you get three small _elephants_.
 ```Shell
 $ hadoop fs -cat /user/cloudera/wordcount/output/*
 . . .
@@ -418,3 +418,5 @@ Elephant	1
 elephant	2
 . . .
 ```
+##Wordcount Version Three
+You can further improve the quality of your results by filtering out information that is unnecessary or corrupts your desired output.
