@@ -48,5 +48,11 @@ poetry:
 
 showResult:
 	hadoop fs -cat /user/cloudera/wordcount/output/*
+	
+stopwords:
+	hadoop fs -rm -f /user/cloudera/wordcount/stop_words.text
+	echo -e "a\\n\\nan\\nand\\nbut\\nis\\nor\\nthe\\nto\\n\\.\\n\\,\\n\\!" >stop_words.text
+	hadoop fs -put stop_words.text /user/cloudera/wordcount/
+	rm stop_words.text
 
 ```
