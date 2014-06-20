@@ -1,7 +1,12 @@
 ```Makefile
+
 run: jar
 	hadoop fs -rm -f -r  /user/cloudera/wordcount/output
 	hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+
+run_caseSensitive: jar
+	hadoop fs -rm -f -r  /user/cloudera/wordcount/output
+	hadoop jar word_count.jar org.myorg.WordCount -Dwordcount.case.sensitive=true /user/cloudera/wordcount/input /user/cloudera/wordcount/output 
 
 run_stopwords: jar
 	hadoop fs -rm -f -r output_with_stopwords.text
@@ -34,4 +39,5 @@ poetry:
 
 showResult:
 	hadoop fs -cat /user/cloudera/wordcount/output/*
+
 ```
