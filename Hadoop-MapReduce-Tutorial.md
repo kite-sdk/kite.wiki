@@ -420,5 +420,29 @@ elephant	2
 ```
 ##Wordcount Version Three
 You can further improve the quality of your results by filtering out information that is unnecessary or corrupts your desired output. You can create a list of stop words and punctuation, then have the application skip past them at runtime.
+
+While it is not a perfect use case, this example demonstrates how to create a distributed cache file to make information available to all machines in a cluster. In practice, you would more likely just create a String[] variable in your Java class to store your stop words and punctuation and be done with it.
+
 ###Stop Making &cent;'s
-Create a list of words and punctuation you want to omit from the output and save them in a text file. (If you're very serious about the problem of words and how to stop them, you can visit a site such as Google's [stop-words](https://code.google.com/p/stop-words/) page.
+Create a list of words and punctuation you want to omit from the output and save it in a text file. (If you're very serious about the problem of words and how to stop them, you can visit a site such as Google's [stop-words](https://code.google.com/p/stop-words/) page.)
+
+Here are some suggested terms and punctuation for this example. Note that the punctuation marks must be preceded by an escape character. Create your list and save it in a file named `stop_words.text`.
+```Shell
+a
+an
+and
+but
+is
+or
+the
+to
+\.
+\,
+\!
+```
+Put stop_words.txt into the Hadoop file system.
+```Shell
+$ hadoop fs -put stop_words.txt /user/cloudera/wordcount/
+```
+###Update the Code
+You can see the complete source code at 
