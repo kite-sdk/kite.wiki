@@ -28,6 +28,15 @@ build/org/myorg/WordCount.class: WordCount.java
 clean:
 	rm -rf build word_count.jar
 
+data:
+	hadoop fs -rm -f -r /user/cloudera/wordcount/input
+	hadoop fs -mkdir /user/cloudera/wordcount/input
+	echo "Hadoop is an elephant" > file0
+	echo "Hadoop is as yellow as can be" > file1
+	echo "Oh what a yellow fellow is Hadoop" > file2
+	hadoop fs -put file* /user/cloudera/wordcount/input
+	rm file*
+
 poetry:
 	hadoop fs -rm -f -r /user/cloudera/wordcount/input
 	hadoop fs -mkdir /user/cloudera/wordcount/input
