@@ -421,3 +421,4 @@ elephant	2
 ##Wordcount Version Three
 You can further improve the quality of your results by filtering out information that is unnecessary or corrupts your desired output. You can create a list of stop words and punctuation, then have the application skip past them at runtime.
 ###Stop Making &cent;'s
+Create a list of words and punctuation you want to omit from the output and save them in a text file. (If you're very serious about the problem of words and how to stop them, you can visit a site such as Google's [stop-words](https://code.google.com/p/stop-words/) page.
