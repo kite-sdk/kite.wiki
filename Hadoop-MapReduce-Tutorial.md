@@ -363,7 +363,7 @@ Lines 59 - 65: Add a setup method. Hadoop calls this method automatically when y
     }
 ```
 
-Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, the line converts to lowercase.
+Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, the entire line converts to lowercase before it is parsed by the StringTokenizer.
 
 ```Java
       if (!caseSensitive) {
@@ -371,4 +371,10 @@ Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is f
       }
 ```
 ###Running WordCount Version Two
-[To be continued]
+Rebuild the application. You can enter these instructions at the command line, or you can use the <a href="https://github.com/kite-sdk/kite/wiki/Hadoop-MapReduce-Tutorial-Makefile" target="_blank">Makefile</a> command `make jar`.
+```Shell
+$ rm -rf build word_count.jar
+$ mkdir -p build
+$ javac -cp /usr/lib/hadoop/*:/usr/lib/hadoop-mapreduce/* WordCount.java -d build -Xlint
+$ jar -cvf word_count.jar -C build/ .
+```
