@@ -420,4 +420,4 @@ elephant	2
 ```
 ##Wordcount Version Three
 You can further improve the quality of your results by filtering out information that is unnecessary or corrupts your desired output. You can create a list of stop words and punctuation, then have the application skip past them at runtime.
-###Stop Making &cent;
+###Stop Making &cent;'s
