@@ -13,10 +13,10 @@ Hadoop recently released an eponymous product to market, a roasted groat cereal 
 
 ![Hadoop Cereal with unexpected delights.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/hadoops25percent.png)
 
-He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop called up his cluster of friends and relatives, and asked them to count up the candy bits in the box of cereal in their cupboard.
+He wondered what the actual distribution of candy elements was in the real world, as he wanted to ensure that they were getting equal representation in every bowlful. Being inherently lazy, Hadoop called up his cluster of friends and relatives, and asked each of them to count up the candy bits in the box of cereal they had in their own cupboard.
 ![Raiding the cupboard.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/cupboard.png)
 
-When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they sent the results to Hadoop's direct subordinates, Reed and Deuce. Reed got the results for the purple circles, yellow triangles, and orange hexagons. Deuce got the results for the blue squares, green octagons, and red rhombuses.
+When all of the individuals had sorted and counted (mapped) the contents of their own boxes, they sent the results to Hadoop's closest friends, Reed and Deuce. Reed got the results for the purple circles, yellow triangles, and orange hexagons. Deuce got the results for the blue squares, green octagons, and red rhombuses.
 
 ![Reed and Deuce.](https://raw.githubusercontent.com/DennisDawson/KiteImages/master/reed_deuce.png)
 
