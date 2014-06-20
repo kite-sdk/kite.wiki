@@ -333,7 +333,7 @@ View the results.
 ```Shell
 $ hadoop fs -cat /user/cloudera/wordcount/output/*
 ```
-You'll notice that there are some problems with the results. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day that they are the same word.
+You'll notice that there are some problems with the output. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day that they are the same word.
 ```Shell
 . . .
 Elephant	1
@@ -398,14 +398,23 @@ Now, if you run the application normally, the default behavior is to convert all
 ```Shell
 $ hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
 ```
-When you look at the results, you'll see that all words have been converted to lowercase. Now we get three small elephants, which are still plenty big.
+When you look at the results, you'll see that all words have been converted to lowercase. Now we get three small _elephants_.
 ```Shell
+$ hadoop fs -cat /user/cloudera/wordcount/output/*
 . . .
 elephant	3
 . . .
 ```
 To turn case sensitivity on, pass the system variable `-Dwordcount.case.sensitive=true` on the command line at runtime.
 ```Shell
-hadoop fs -rm -f -r  /user/cloudera/wordcount/output
-hadoop jar word_count.jar org.myorg.WordCount -Dwordcount.case.sensitive=true /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+$ hadoop fs -rm -f -r  /user/cloudera/wordcount/output
+$ hadoop jar word_count.jar org.myorg.WordCount -Dwordcount.case.sensitive=true /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+```
+View the results, and you get your big _Elephant_ back, if that's important for your use case.
+```Shell
+. . .
+$ hadoop fs -cat /user/cloudera/wordcount/output/*
+Elephant	1
+elephant	2
+. . .
 ```
