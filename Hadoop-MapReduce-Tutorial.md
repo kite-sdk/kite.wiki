@@ -324,22 +324,34 @@ $ echo -e "Hadoop is an elegant fellow.\\nAn elephant gentle and mellow.\\nHe ne
 $ hadoop fs -put HadoopP* /user/cloudera/wordcount/input
 $ rm HadoopPoem*
 ```
-If you run the application with these files as input, you'll notice that there are some problems with the results. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day that they are the same word.
+Remove the previous results and the application with the poems as input.
+```Shell
+$ hadoop fs -rm -r -f /user/cloudera/wordcount/output
+$ hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+```
+View the results.
+```Shell
+$ hadoop fs -cat /user/cloudera/wordcount/output/*
+```
+You'll notice that there are some problems with the results. The WordCount application counts lowercase words separately from words that start with uppercase letters, even though it's plain as day that they are the same word.
 ```Shell
 . . .
 Elephant	1
 elephant	2
+. . .
 ```
 Hadoop also considers punctuation to be part of the preceding word. 
 ```Shell
+. . .
 yellow	1
 yellow.	1
+. . .
 ```
-You can update your sample code to address these problems and give a more accurate count.
+You can update your sample code to address these problems and return a more accurate count.
 
 ####Hadoop's Sensitive Side
 
-First, you can add a few lines of code to remove case sensitivity. You can see the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
+First, you can add a few lines of code to remove case sensitivity. You can get the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
 
 Line 6: Import the Configuration class. You use it to access command line arguments at runtime.
 ```Java
@@ -377,4 +389,23 @@ $ rm -rf build word_count.jar
 $ mkdir -p build
 $ javac -cp /usr/lib/hadoop/*:/usr/lib/hadoop-mapreduce/* WordCount.java -d build -Xlint
 $ jar -cvf word_count.jar -C build/ .
+```
+Remove the previous results.
+```Shell
+$ hadoop fs -rm -r -f /user/cloudera/wordcount/output
+```
+Now, if you run the application normally, the default behavior is to convert all words to lowercase before counting.
+```Shell
+$ hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output
+```
+When you look at the results, you'll see that all words have been converted to lowercase. Now we get three small elephants, which are still plenty big.
+```Shell
+. . .
+elephant	3
+. . .
+```
+To turn case sensitivity on, pass the system variable `-Dwordcount.case.sensitive=true` on the command line at runtime.
+```Shell
+hadoop fs -rm -f -r  /user/cloudera/wordcount/output
+hadoop jar word_count.jar org.myorg.WordCount -Dwordcount.case.sensitive=true /user/cloudera/wordcount/input /user/cloudera/wordcount/output
 ```
