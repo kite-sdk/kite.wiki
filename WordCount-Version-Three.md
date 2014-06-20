@@ -1,3 +1,4 @@
+```Java
 package org.myorg;
 
 import java.io.BufferedReader;
@@ -144,3 +145,4 @@ public class WordCount extends Configured implements Tool {
     }
   }
 }
+```
