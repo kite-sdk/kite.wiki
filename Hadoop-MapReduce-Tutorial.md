@@ -339,5 +339,36 @@ You can update your sample code to address these problems and give a more accura
 
 ####Hadoop's Sensitive Side
 
-First, you can add a few lines of code to remove case sensitivity. You can see the full source code at .
+First, you can add a few lines of code to remove case sensitivity. You can see the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
 
+Line 6: Import the Configuration class. You can use it to access command line arguments.
+```Java
+import org.apache.hadoop.conf.Configuration;
+```
+
+Line 54: Create a variable for the case sensitivity setting in the Map class.
+```Java
+private boolean caseSensitive = false;
+```
+
+Lines 59 - 65: Add a setup method. This method is called automatically by Hadoop when you submit the job. It instantiates a Configuration object, then sets the caseSensitive variable based on the wordcount.case.sensitive system variable, set on the command line at runtime. If you don't set a value, it defaults to false.
+
+```Java
+    protected void setup(Mapper.Context context)
+        throws IOException,
+        InterruptedException 
+    {
+      Configuration config = context.getConfiguration();
+      this.caseSensitive = config.getBoolean("wordcount.case.sensitive", false);
+    }
+```
+
+Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, change the line to lowercase.
+
+```Java
+      if (!caseSensitive) {
+        line = line.toLowerCase();
+      }
+```
+###Running WordCount version 2
+[To be continued]
