@@ -349,7 +349,7 @@ yellow.	1
 ```
 You can update your sample code to address these problems and return a more accurate count.
 
-####Hadoop's Sensitive Side
+###Hadoop's Sensitive Side
 
 First, you can add a few lines of code to remove case sensitivity. You can get the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
 
@@ -444,5 +444,4 @@ Put stop_words.txt into the Hadoop file system.
 ```Shell
 $ hadoop fs -put stop_words.txt /user/cloudera/wordcount/
 ```
-###Update the Code
-You can see the complete source code at 
+Now, you can update the code to use that list of stop-words to filter your input. You can see the complete source code at [WordCount Version Three](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Three).
