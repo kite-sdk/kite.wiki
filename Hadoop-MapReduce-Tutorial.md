@@ -351,7 +351,7 @@ Line 54: Create a variable for the case sensitivity setting in the Map class.
 private boolean caseSensitive = false;
 ```
 
-Lines 59 - 65: Add a setup method. Hadoop calls this method automatically by Hadoop when you submit a job. This code instantiates a Configuration object, then sets the caseSensitive variable to the value of the wordcount.case.sensitive system variable. You set the value of the system variable from the command line. If you don't set a value, it defaults to false.
+Lines 59 - 65: Add a setup method. Hadoop calls this method automatically when you submit a job. This code instantiates a Configuration object, then sets the class caseSensitive variable to the value of the wordcount.case.sensitive system variable, set from the command line. If you don't set a value, the default is _false_.
 
 ```Java
     protected void setup(Mapper.Context context)
@@ -363,7 +363,7 @@ Lines 59 - 65: Add a setup method. Hadoop calls this method automatically by Had
     }
 ```
 
-Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, convert the line to lowercase.
+Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, the line converts to lowercase.
 
 ```Java
       if (!caseSensitive) {
