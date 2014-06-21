@@ -1,3 +1,4 @@
+```Java
 package org.myorg;
 
 import java.io.BufferedReader;
@@ -127,6 +128,7 @@ public class WordCount extends Configured implements Tool {
             + "from the input: " + input);
       }
     }
+
   }
 
   public static class Reduce extends Reducer<Text, IntWritable, Text, IntWritable> {
@@ -141,3 +143,4 @@ public class WordCount extends Configured implements Tool {
     }
   }
 }
+```
