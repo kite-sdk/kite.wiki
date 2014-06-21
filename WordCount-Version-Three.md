@@ -1,4 +1,3 @@
-```Java
 package org.myorg;
 
 import java.io.BufferedReader;
@@ -9,6 +8,7 @@ import java.net.URI;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringTokenizer;
+import java.util.regex.Pattern;
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.conf.Configured;
 import org.apache.hadoop.fs.Path;
@@ -40,9 +40,8 @@ public class WordCount extends Configured implements Tool {
 
     for (int i = 0; i < args.length; i += 1) {
       if ("-skip".equals(args[i])) {
-        // update the Job's configuration, which is based on getConf()
         job.getConfiguration().setBoolean("wordcount.skip.patterns", true);
-        i += 1; // get the next arg, the pattern file name
+        i += 1;
         job.addCacheFile(new Path(args[i]).toUri());
         // this demonstrates logging
         LOG.info("Added file to the distributed cache: " + args[i]);
@@ -69,7 +68,9 @@ public class WordCount extends Configured implements Tool {
     private long numRecords = 0;
     private String input;
     private Set<String> patternsToSkip = new HashSet<String>();
-
+    
+	private static final Pattern WORD_BOUNDARY = Pattern.compile("\\s*\\b\\s*");
+	
     protected void setup(Mapper.Context context)
         throws IOException,
         InterruptedException {
@@ -112,25 +113,20 @@ public class WordCount extends Configured implements Tool {
       if (!caseSensitive) {
         line = line.toLowerCase();
       }
+      Text currentWord = new Text();
+	  for (String word : WORD_BOUNDARY.split(line)) {
+		if (word.isEmpty() || patternsToSkip.contains(word)) {
+			continue;
+		}
+			currentWord = new Text(word);
+			context.write(currentWord,one);
+		}	      
       
-      for (String pattern : patternsToSkip) {
-       line = line.replaceAll(pattern, "");
-      }
-
-      StringTokenizer tokenizer = new StringTokenizer(line);
-      while (tokenizer.hasMoreTokens()) {
-        word.set(tokenizer.nextToken());
-        context.write(word, one);
-        context.getCounter(Counters.INPUT_WORDS).increment(1);
-      }
-
       if ((++numRecords % 100) == 0) {
         context.setStatus("Finished processing " + numRecords + " records "
             + "from the input: " + input);
       }
     }
-
-    private enum Counters {INPUT_WORDS}
   }
 
   public static class Reduce extends Reducer<Text, IntWritable, Text, IntWritable> {
@@ -145,4 +141,3 @@ public class WordCount extends Configured implements Tool {
     }
   }
 }
-```
