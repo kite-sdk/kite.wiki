@@ -436,9 +436,9 @@ is
 or
 the
 to
-\.
-\,
-\!
+.
+,
+!
 ```
 Put stop_words.txt into the Hadoop file system.
 ```Shell
