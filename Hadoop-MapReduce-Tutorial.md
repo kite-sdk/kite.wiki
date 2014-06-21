@@ -445,3 +445,21 @@ Put stop_words.txt into the Hadoop file system.
 $ hadoop fs -put stop_words.txt /user/cloudera/wordcount/
 ```
 Now, you can update the code to use that list of stop-words to filter your input. You can see the complete source code at [WordCount Version Three](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Three).
+
+Let's look at the changes to the code.
+
+Lines 3-9: Import classes for handling file I/O and set support.
+```Java
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.net.URI;
+import java.util.HashSet;
+import java.util.Set;
+```
+Line 21: Import FileSplit, which is used to process a portion of an input file rather than the entire file at once.
+```
+import org.apache.hadoop.mapreduce.lib.input.FileSplit;
+```
+Line 23: Import StringUtils, which, not surprisingly, has a shed load of string utilities. 
