@@ -463,3 +463,5 @@ Line 21: Import FileSplit, which is used to process a portion of an input file r
 import org.apache.hadoop.mapreduce.lib.input.FileSplit;
 ```
 Line 23: Import StringUtils, which, not surprisingly, has a shed load of string utilities. 
+
+**[To be revised: backport the tokenizing strategy from version 3 to previous versions. Update the description to match.]**
