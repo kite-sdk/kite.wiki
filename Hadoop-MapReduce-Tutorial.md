@@ -188,7 +188,9 @@ The mapper creates a key/value pair for each word, comprised of the word and the
 }
 ```
 ###Running WordCount Version One
-You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the [Cloudera](http://www.cloudera.com) website. Before you run the sample, you need to create input and output locations in HDFS.
+You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the [Cloudera](http://www.cloudera.com) website. 
+
+Before you run the sample, you need to create input and output locations in HDFS.
 
 To create the input directory /user/cloudera/wordcount/input in HDFS:
 ```Shell
@@ -199,7 +201,7 @@ $ exit
 $ sudo su cloudera
 $ hadoop fs -mkdir /user/cloudera/wordcount /user/cloudera/wordcount/input
 ```
-Create sample text files as input and move to the input directory in HDFS. You can use any files you choose, but here's  a quick way to create a few of short input files for illustrative purposes:
+Create sample text files as input and move to the input directory in HDFS. You can use any files you choose, but here's a shell script to create a few of short input files for illustrative purposes. The [Hadoop MapReduce Makefile](https://github.com/kite-sdk/kite/wiki/Hadoop-MapReduce-Tutorial-Makefile) also contains most of the commands that follow, for your convenience. 
 ```Shell
 $ echo "Hadoop is an elephant" > file0
 $ echo "Hadoop is as yellow as can be" > file1
@@ -243,7 +245,7 @@ $ hadoop fs -rm -r /user/cloudera/wordcount/output
 ###A Walkthrough
 The `main` method invokes the ToolRunner to run the job based on the configuration information
 
-The map method processes one line at a time, splitting the line on whitespace using the StringTokenizer. It emits key/value pairs in the format <_word_, 1>.
+The map method processes one line at a time, splitting the line on regular expression word boundaries. It emits key/value pairs in the format <_word_, 1>.
 
 For File0 the map method emits these key/value pairs:
 ```Shell
@@ -276,7 +278,7 @@ For File2 the map method emits:
 ```
 
 
-The reduce method adds up the number of instances for each key, then emits them sorted in UTF-8 alphabetical order (all uppercase words, then all lowercase words):
+The reduce method adds up the number of instances for each key, then emits them sorted in UTF-8 alphabetical order (all uppercase words, then all lowercase words). Note that the WordCount code specifies key/value pairs. The Mapper and Reducer classes handle the rest of the processing for you.
 ```Shell
 <Hadoop, 3>
 <Oh, 1>
@@ -292,7 +294,7 @@ The reduce method adds up the number of instances for each key, then emits them 
 <yellow, 2>
 ```
 ##WordCount Version Two
-WordCount version one works well enough with files that only contain words. Just for grins, let's remove the current input files and replace them with something more complex.
+WordCount version one works well enough with files that only contain words. Just for grins, let's remove the current input files and replace them with something slightly more complex.
 ```Shell
 $ hadoop fs -rm /user/cloudera/wordcount/input/*
 ```
@@ -321,7 +323,7 @@ HadoopFile2.txt<p/>
 >Or does anything bad,<br/>
 >Because, at his core, he is yellow.<br/>
 <p/>
-You can create the files however you like, but these shell commands will do the trick.
+You can create the files however you like, but these shell commands will do the trick (or you can use the Makefile command "make poetry").
  ```Shell
 $ echo -e "Hadoop is the Elephant King! \\nA yellow and elegant thing.\\nHe never forgets\\nUseful data, or lets\\nAn extraneous element cling! " > HadoopPoem0.txt
 $ echo -e "A wonderful king is Hadoop.\\nThe elephant plays well with Sqoop.\\nBut what helps him to thrive\\nAre Impala, and Hive,\\nAnd HDFS in the group." > HadoopPoem1.txt
@@ -345,11 +347,15 @@ Elephant	1
 elephant	2
 . . .
 ```
-Hadoop also considers punctuation to be part of the preceding word. 
+Hadoop also considers punctuation and small words significant. 
 ```Shell
 . . .
-yellow	1
-yellow.	1
+!	2
+,	7
+.	7
+A	2
+An	2
+And	1
 . . .
 ```
 You can update your sample code to address these problems and return a more accurate count.
