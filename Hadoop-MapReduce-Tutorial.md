@@ -364,17 +364,17 @@ You can update your sample code to address these problems and return a more accu
 
 First, you can add a few lines of code to remove case sensitivity, so that both lowercase and capitalized versions of your words are included in a single count. You can get the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
 
-Line 6: Import the Configuration class. You use it to access command line arguments at runtime.
+Line 5: Import the Configuration class. You use it to access command line arguments at runtime.
 ```Java
 import org.apache.hadoop.conf.Configuration;
 ```
 
-Line 54: Create a variable for the case sensitivity setting in the Map class.
+Line 47: Create a variable for the case sensitivity setting in the Map class.
 ```Java
 private boolean caseSensitive = false;
 ```
 
-Lines 59 - 65: Add a setup method. Hadoop calls this method automatically when you submit a job. This code instantiates a Configuration object, then sets the class caseSensitive variable to the value of the wordcount.case.sensitive system variable, set from the command line. If you don't set a value, the default is _false_.
+Lines 50 - 55: Add a setup method. Hadoop calls this method automatically when you submit a job. This code instantiates a Configuration object, then sets the class caseSensitive variable to the value of the wordcount.case.sensitive system variable, set from the command line. If you don't set a value, the default is _false_.
 
 ```Java
     protected void setup(Mapper.Context context)
@@ -386,7 +386,7 @@ Lines 59 - 65: Add a setup method. Hadoop calls this method automatically when y
     }
 ```
 
-Lines 78 - 80: Here's where you turn off case sensitivity. If caseSensitive is false, the entire line converts to lowercase before it is parsed by the StringTokenizer.
+Lines 60 - 62: Here's where you turn off case sensitivity. If caseSensitive is false, the entire line converts to lowercase before it is parsed by the StringTokenizer.
 
 ```Java
       if (!caseSensitive) {
