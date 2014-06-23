@@ -429,7 +429,7 @@ Elephant	1
 elephant	2
 . . .
 ```
-##Wordcount Version Three
+##WordCount Version Three
 You can further improve the quality of your results by filtering out information that is unnecessary or corrupts your desired output. You can create a list of stop words and punctuation, then have the application skip past them at runtime.
 
 While it is not a perfect use case, this example demonstrates how to create a distributed cache file to make information available to all machines in a cluster. In practice, you would more likely just create a String[] variable in your Java class to store your stop words and punctuation and be done with it.
