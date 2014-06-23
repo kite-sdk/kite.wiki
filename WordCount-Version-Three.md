@@ -24,10 +24,13 @@ import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.util.StringUtils;
+
 import org.apache.log4j.Logger;
 
 public class WordCount extends Configured implements Tool {
+
   private static final Logger LOG = Logger.getLogger(WordCount.class);
+
   public static void main(String[] args) throws Exception {
     int res = ToolRunner.run(new WordCount(), args);
     System.exit(res);
@@ -35,6 +38,15 @@ public class WordCount extends Configured implements Tool {
 
   public int run(String[] args) throws Exception {
     Job job = Job.getInstance(getConf(), "wordcount");
+    for (int i = 0; i < args.length; i += 1) {
+      if ("-skip".equals(args[i])) {
+        job.getConfiguration().setBoolean("wordcount.skip.patterns", true);
+        i += 1;
+        job.addCacheFile(new Path(args[i]).toUri());
+        // this demonstrates logging
+        LOG.info("Added file to the distributed cache: " + args[i]);
+      }
+    }
     job.setJarByClass(this.getClass());
     // Use TextInputFormat, the default unless job.setInputFormatClass is used
     FileInputFormat.addInputPath(job, new Path(args[0]));
@@ -44,7 +56,6 @@ public class WordCount extends Configured implements Tool {
     job.setReducerClass(Reduce.class);
     job.setOutputKeyClass(Text.class);
     job.setOutputValueClass(IntWritable.class);
-
     return job.waitForCompletion(true) ? 0 : 1;
   }
 
@@ -52,9 +63,9 @@ public class WordCount extends Configured implements Tool {
     private final static IntWritable one = new IntWritable(1);
     private Text word = new Text();
     private boolean caseSensitive = false;
+    private long numRecords = 0;
     private String input;
     private Set<String> patternsToSkip = new HashSet<String>();
-    
 	private static final Pattern WORD_BOUNDARY = Pattern.compile("\\s*\\b\\s*");
 	
     protected void setup(Mapper.Context context)
@@ -100,7 +111,7 @@ public class WordCount extends Configured implements Tool {
 		}
 			currentWord = new Text(word);
 			context.write(currentWord,one);
-		}	      
+		}	          
     }
   }
 
