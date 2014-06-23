@@ -362,7 +362,7 @@ You can update your sample code to address these problems and return a more accu
 
 ###Hadoop's Sensitive Side
 
-First, you can add a few lines of code to remove case sensitivity. You can get the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
+First, you can add a few lines of code to remove case sensitivity, so that both lowercase and capitalized versions of your words are included in a single count. You can get the full source code at [WordCount Version Two](https://github.com/kite-sdk/kite/wiki/WordCount-Version-Two). Let's look at the changes.
 
 Line 6: Import the Configuration class. You use it to access command line arguments at runtime.
 ```Java
