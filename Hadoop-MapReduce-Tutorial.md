@@ -50,15 +50,15 @@ WordCount version one is a basic implementation of a MapReduce class. You provid
 
 Here is a link to the unsullied source code for [WordCount version one](WordCount-version-one) that you can copy and run. Let's walk through the code.
 
-Use an appropriate package, or just keep the generic version. The only standard Java classes you need to import are IOException an StringTokenizer, which you'll use to extract the words from the input files.
+Use an appropriate package, or just keep the generic version. The only standard Java classes you need to import are `IOException` and `regex.Pattern`, which you'll use to extract words from the input files.
 
 ```Java
 package org.myorg;
 
 import java.io.IOException;
-import java.util.StringTokenizer;
+import java.util.regex.Pattern;
 ```
-This application extends the class Configured, and implements the Tool utility class. Essentially, you tell Hadoop what it needs to know to run your program in a Configuration object. Then you use ToolRunner to run your MapReduce application.  
+This application extends the class `Configured`, and implements the `Tool` utility class. Essentially, you tell Hadoop what it needs to know to run your program in a configuration object. Then you use ToolRunner to run your MapReduce application.  
 
 ```Java
 import org.apache.hadoop.conf.Configured;
@@ -66,24 +66,24 @@ import org.apache.hadoop.util.Tool;
 import org.apache.hadoop.util.ToolRunner;
 ```
 
-The Logger class is useful to send debugging messages from inside the mapper and reducer classes. When you run the application, one of the standard INFO messages gives you an URL you can use to track the job's success. Any messages you pass to the Logger are displayed in the map or reduce logs for the job on your Hadoop server.
+The Logger class is useful to send debugging messages from inside the mapper and reducer classes. When you run the application, one of the standard INFO messages provides an URL you can use to track the job's success. Any messages you pass to the Logger are displayed in the map or reduce logs for the job on your Hadoop server.
 
 ```Java
 import org.apache.log4j.Logger;
 ```
-You need the Job class in order to create, configure, and run an instance of your MapReduce application. You extend the Mapper class with your own Map class and add your own processing instructions. The same is true for the Reducer: you extend it to create and customize your own Reduce class.
+You need the `Job` class in order to create, configure, and run an instance of your MapReduce application. You extend the `Mapper` class with your own `Map` class and add your own processing instructions. The same is true for the `Reducer`: you extend it to create and customize your own `Reduce` class.
 ```Java
 import org.apache.hadoop.mapreduce.Job;
 import org.apache.hadoop.mapreduce.Mapper;
 import org.apache.hadoop.mapreduce.Reducer;
 ```
-You use the Path class to access file in HDFS. In your job configuration instructions, you pass the paths you use to methods in the FileInputFormat and FileOutputFormat classes.
+You use the `Path` class to access files in HDFS. In your job configuration instructions, you pass required paths using the FileInputFormat and FileOutputFormat classes.
 ```Java
 import org.apache.hadoop.fs.Path;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 ```
-Writable objects have convenience methods for writing, reading, and comparing values during map and reduce activities. Text could be thought of StringWritable, because it performs essentially the same functions as those for integer (IntWritable) and long integer (LongWritable) objects.
+Writable objects have convenience methods for writing, reading, and comparing values during map and reduce processing. You might think of the `Text` class as _StringWritable_, because it performs essentially the same functions as those for integer (`IntWritable`) and long integer (`LongWritable`) objects.
 ```Java
 import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.LongWritable;
@@ -105,7 +105,7 @@ The main method invokes ToolRunner, which creates and runs a new instance of Wor
     System.exit(res);
   }
 ```
-The `run` method configures the job, which includes setting paths passed in at the command line, starts the job, waits for the job to complete, then returns a success flag of true or false.
+The `run` method configures the job (which includes setting paths passed in at the command line), starts the job, waits for the job to complete, then returns a boolean success flag.
 ```Java
   public int run(String[] args) throws Exception {
 ```
@@ -113,11 +113,11 @@ Create a new instance of the Job object. This example uses the Configured.getCon
 ```Java 
     Job job = Job.getInstance(getConf(), "wordcount");
 ```
-Set the jar to use based on the location of the class.
+Set the jar to use, based on the class in use.
 ```Java
     job.setJarByClass(this.getClass());
 ```
-Set the input and output paths for your application. Before running the application, you store your input files in HDFS, then pass the input and output paths as command line arguments at runtime.
+Set the input and output paths for your application. You store your input files in HDFS, then pass the input and output paths as command line arguments at runtime.
 ```Java   
     FileInputFormat.setInputPaths(job, new Path(args[0]));
     FileOutputFormat.setOutputPath(job, new Path(args[1]));
@@ -139,34 +139,39 @@ In Unix, 0 indicates success, while anything other than 0 indicates a failure. S
     return job.waitForCompletion(true) ? 0 : 1;
   }
 ```
-The `Map` class (an extension of Mapper) transforms key/value input into intermediate key/value pairs to be sent to the Reducer. The class defines two global variables: an IntWritable for the value 1, and a Text object used to store each word as it is parsed from the input string.
+The `Map` class (an extension of Mapper) transforms key/value input into intermediate key/value pairs to be sent to the Reducer. The class defines several global variables, starting with an IntWritable for the value 1, and a Text object used to store each word as it is parsed from the input string.
 ```Java
-  public static class Map extends Mapper<LongWritable, Text, Text, IntWritable> {
-    private final static IntWritable one = new IntWritable(1);
-    private Text word = new Text();
+public static class Map extends Mapper<LongWritable, Text, Text, IntWritable> {
+   private final static IntWritable one = new IntWritable(1);
+   private Text word = new Text();
 ```
-Hadoop invokes the `map` method once for every key/value pair from your input source. This does not necessarily correspond to the intermediate key/value pairs output to the `reducer`. In this case, the map method receives the offset of the first character in the current line of input as the key, and a `Text` object representing an entire line of text from the input file as the value. It is further deconstructed to create the intermediate output.
+Create a regular expression pattern you can use to parse each line of input text on word boundaries ("\\b"). Word boundaries include spaces, tabs, and punctuation.
+```Java
+   private static final Pattern WORD_BOUNDARY = Pattern.compile("\\s*\\b\\s*");
+```
+Hadoop invokes the `map` method once for every key/value pair from your input source. This does not necessarily correspond to the intermediate key/value pairs output to the `reducer`. In this case, the map method receives the offset of the first character in the current line of input as the key, and a `Text` object representing an entire line of text from the input file as the value. It further parses the words on the line to create the intermediate output.
 ```Java
     public void map(LongWritable offset, Text lineText, Context context)
         throws IOException, InterruptedException {
 ```
-Convert the Text object to a string, then use the StringTokenizer to parse individual words from the line of text.
+Convert the Text object to a string. Create the currentWord variable, which you'll use to capture individual words from each input string.
 ```Java
       String line = lineText.toString();
-      StringTokenizer tokenizer = new StringTokenizer(line);
+      Text currentWord = new Text();
 ```
-While there are unprocessed parsed words in the current `tokenizer` object, set the value of the `word` variable to the current token. Write the word and the value 1 as the intermediate key/value pair. Get the counter for that word from the current set of INPUT_WORDS and increment its value by 1. If there is not a counter already assigned to the word, the getCounter method automatically creates a new counter.
+Use the regular expression pattern to split the line into individual words based on word boundaries. If the word object is empty (for example, consists of white space), go to the next parsed object. Otherwise, write a key/value pair to the context object for the job.
+
 ```Java
-      while (tokenizer.hasMoreTokens()) {
-        word.set(tokenizer.nextToken());
-        context.write(word, one);
-        context.getCounter(Counters.INPUT_WORDS).increment(1);
-      }
-    }
-    private enum Counters {INPUT_WORDS}
-  }
+for (String word : WORD_BOUNDARY.split(line)) {
+   if (word.isEmpty()) {
+       continue;
+   }
+       currentWord = new Text(word);
+       context.write(currentWord,one);
+   }
+}
 ```
-The mapper creates a key/value pair for each word, comprised of the word and its count. The reducer processes each pair, adding the count for the current word in the key/value pair to the overall count of that word from all mappers. It then writes the result for that word to the reducer context object, and moves on to the next. When all of the intermediate key/value pairs are processed, the map/reduce task is complete, and the application saves the results to the output location in HDFS.
+The mapper creates a key/value pair for each word, comprised of the word and the `IntWritable` value _1_. The reducer processes each pair, adding one to the count for the current word in the key/value pair to the overall count of that word from all mappers. It then writes the result for that word to the reducer context object, and moves on to the next. When all of the intermediate key/value pairs are processed, the map/reduce task is complete. The application saves the results to the output location in HDFS.
 
 ```Java
   public static class Reduce extends Reducer<Text, IntWritable, Text, IntWritable> {
@@ -183,7 +188,7 @@ The mapper creates a key/value pair for each word, comprised of the word and its
 }
 ```
 ###Running WordCount Version One
-You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the Cloudera website. Before you run the sample, you need to arrange for input and output locations in HDFS.
+You can run the sample in your own Hadoop environment. If you don't have one available, you can download and install the Quickstart virtual machine from the [Cloudera](http://www.cloudera.com) website. Before you run the sample, you need to create input and output locations in HDFS.
 
 To create the input directory /user/cloudera/wordcount/input in HDFS:
 ```Shell
