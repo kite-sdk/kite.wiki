@@ -469,10 +469,17 @@ import java.net.URI;
 import java.util.HashSet;
 import java.util.Set;
 ```
-Line 21: Import FileSplit, which is used to process a portion of an input file rather than the entire file at once.
-```
+Line 20: Import FileSplit, which is used to process a portion of an input file rather than the entire file at once.
+```Java
 import org.apache.hadoop.mapreduce.lib.input.FileSplit;
 ```
-Line 23: Import StringUtils, which, not surprisingly, has a shed load of string utilities. 
+Line 25: Import StringUtils, which, not surprisingly, has a shed load of utilities for working with strings in Hadoop. See the 
+```Java
+import org.apache.hadoop.util.StringUtils;
+```
+Line 42: This time, you can add the optional combiner class to your job configuration. The combiner is run on each of the mapper nodes in the cluster to process information locally before sending it to the reducer node. The combiner can do anything you want in order to prepare the intermediate values prior to sending them to the reducer.
 
-**[To be revised: backport the tokenizing strategy from version 3 to previous versions. Update the description to match.]**
+In this case, setting the `Reduce` class as the combiner counts up the keys locally. For example, of sending `<elephant, 1> <elephant, 1>` to the reducer, the mapper node combines them together as `<elephant, 2>` before forwarding the results to the reducer. Combining values before transmission can save a great deal of bandwidth and transfer time in most cases. 
+```Java
+job.setCombinerClass(Reduce.class);
+```
