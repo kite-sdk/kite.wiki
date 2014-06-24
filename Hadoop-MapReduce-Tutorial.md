@@ -2,7 +2,7 @@ Hadoop _MapReduce_ is a framework for processing large datasets in parallel usin
 
 You can extend the Mapper class with your own instructions for how to handle input. You might think of the map method as a data extractor that pulls and organizes values from the input source. 
 
-During the _map_ process, the master node instructs worker nodes to process their local input data. Hadoop performs a _shuffle_ process, where each worker node passes its results to the appropriate _reducer_ node. The master node collects the results of all the reducer nodes and computes the answer to the overall query.
+During the _map_ process, the master node instructs worker nodes to process their local input data. Hadoop performs a _shuffle_ process, where each worker node passes its results to the appropriate _reducer_ node. The master node collects the results of all the reducer nodes and compiles the answer to the overall query.
 
 You can extend the Reducer class with your own output instructions. You can think of the reduce method as a "summarizer," gathering the results from the map method and generating useful output.
 
