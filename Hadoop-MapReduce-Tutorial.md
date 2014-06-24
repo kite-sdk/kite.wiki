@@ -561,3 +561,48 @@ Run the application with the -skip switch and the name of the stop_words.text fi
 ```Shell
 hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output -skip stop_words.text
 ```
+Now the results provide the most useful results so far, converting all words to lowercase, omitting the punctuation and less significant words. You can continue to tweak the code to meet your particular business needs.
+```Shell
+anything	1
+are	1
+at	1
+bad	1
+because	1
+cling	1
+core	1
+data	1
+does	1
+elegant	2
+element	1
+elephant	3
+extraneous	1
+fellow	1
+forgets	1
+gentle	1
+gets	1
+group	1
+hadoop	3
+hdfs	1
+he	3
+helps	1
+him	1
+his	1
+hive	1
+impala	1
+in	1
+king	2
+lets	1
+mad	1
+mellow	1
+never	2
+plays	1
+sqoop	1
+thing	1
+thrive	1
+useful	1
+well	1
+what	1
+with	1
+wonderful	1
+yellow	2
+```
