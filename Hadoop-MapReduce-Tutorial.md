@@ -89,7 +89,7 @@ import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
 ```
-WordCount includes `main` and `run` methods, and the inner classes Map and Reduce.
+WordCount includes `main` and `run` methods, and the inner classes `Map` and `Reduce`.
 
 ```Java
 public class WordCount extends Configured implements Tool {
