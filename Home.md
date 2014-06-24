@@ -24,3 +24,9 @@ This is the default landing page for Kite SDK documentation.
 <li><a href="https://github.com/kite-sdk/kite/wiki/Column-Mapping">Column Mapping</a></li>
 <li><a href="https://github.com/kite-sdk/kite/wiki/HBase-Storage-Cells">HBase Storage Cells</a></li>
 </ul>
+
+<h2>Developer Information</h2>
+<ul>
+<li><a href="https://github.com/kite-sdk/kite/wiki/How-to-release">How to release</a></li>
+<li><a href="https://github.com/kite-sdk/kite/wiki/Building-Kite">Building Kite</a></li>
+</ul>
