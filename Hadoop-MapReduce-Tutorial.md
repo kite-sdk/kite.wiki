@@ -473,13 +473,91 @@ Line 20: Import FileSplit, which is used to process a portion of an input file r
 ```Java
 import org.apache.hadoop.mapreduce.lib.input.FileSplit;
 ```
-Line 25: Import StringUtils, which, not surprisingly, has a shed load of utilities for working with strings in Hadoop. See the 
+Line 25: Import StringUtils, which, not surprisingly, has a shed load of utilities for working with strings in Hadoop. See the [StringUtils Javadoc](http://hadoop.apache.org/docs/r1.1.1/api/org/apache/hadoop/util/StringUtils.html) to see all of the handy methods this class provides. This example uses the `stringifyException()` method to convert any `IOExceptions` to a string before passing it to the `System.error.println()` method.
 ```Java
 import org.apache.hadoop.util.StringUtils;
 ```
-Line 42: This time, you can add the optional combiner class to your job configuration. The combiner is run on each of the mapper nodes in the cluster to process information locally before sending it to the reducer node. The combiner can do anything you want in order to prepare the intermediate values prior to sending them to the reducer.
+Lines 40-48
+```Java
+for (int i = 0; i < args.length; i += 1) {
+  if ("-skip".equals(args[i])) {
+    job.getConfiguration().setBoolean("wordcount.skip.patterns", true);
+    i += 1;
+    job.addCacheFile(new Path(args[i]).toUri());
+    // this demonstrates logging
+    LOG.info("Added file to the distributed cache: " + args[i]);
+  }
+}
+```
+Line 54: This time, you can add the optional combiner class to your job configuration. The combiner is run on each of the mapper nodes in the cluster to process information locally before sending it to the reducer node. The combiner can do anything you want in order to prepare the intermediate values prior to sending them to the reducer.
 
 In this case, setting the `Reduce` class as the combiner counts up the keys locally. For example, of sending `<elephant, 1> <elephant, 1>` to the reducer, the mapper node combines them together as `<elephant, 2>` before forwarding the results to the reducer. Combining values before transmission can save a great deal of bandwidth and transfer time in most cases. 
 ```Java
 job.setCombinerClass(Reduce.class);
+```
+Line 66: Add a variable to store an input chunk from a split file.
+
+```Java
+private String input;
+```
+Line 67: Create a `Set` of strings called _patternsToSkip_. This is the list of punctuation and superfluous words to be removed from the final results.
+```Java
+private Set<String> patternsToSkip = new HashSet<String>();
+```
+Lines 73-77: Convert information from split sources to a string for processing.
+```Java
+if (context.getInputSplit() instanceof FileSplit) {
+  this.input = ((FileSplit) context.getInputSplit()).getPath().toString();
+} else {
+  this.input = context.getInputSplit().toString();
+}
+```
+Lines 80-83: If the system variable wordcount.skip.patterns is true, get the list of patterns to skip from a distributed cache file and forward the URI of the file to the parseSkipFile method.
+```Java
+if (config.getBoolean("wordcount.skip.patterns", false)) {
+  URI[] localPaths = context.getCacheFiles();
+  parseSkipFile(localPaths[0]);
+}
+```
+Lines 86-98: Get the distributed cache file from HDFS at the local URI. Read a line at a time until you run out of lines. Add each line to the set of strings to skip.
+```Java
+private void parseSkipFile(URI patternsURI) {
+  LOG.info("Added file to the distributed cache: " + patternsURI);
+  try {
+    BufferedReader fis = new BufferedReader(new FileReader(new File(patternsURI.getPath()).getName()));
+    String pattern;
+    while ((pattern = fis.readLine()) != null) {
+      patternsToSkip.add(pattern);
+    }
+  } catch (IOException ioe) {
+    System.err.println("Caught exception while parsing the cached file '"
+      + patternsURI + "' : " + StringUtils.stringifyException(ioe));
+  }
+}
+```
+Lines 108-110: Modify the `if` statement so that if the word variable is empty or it contains one of the defined patterns to skip, the `for` loop continues without writing a value to the context.
+```Java
+if (word.isEmpty() || patternsToSkip.contains(word)) {
+  continue;
+}
+```
+###Running WordCount Version 3
+Rebuild the application. You can enter these instructions at the command line, or you can use the <a href="https://github.com/kite-sdk/kite/wiki/Hadoop-MapReduce-Tutorial-Makefile" target="_blank">Makefile</a> command `make jar`.
+```Shell
+$ rm -rf build word_count.jar
+$ mkdir -p build
+$ javac -cp /usr/lib/hadoop/*:/usr/lib/hadoop-mapreduce/* WordCount.java -d build -Xlint
+$ jar -cvf word_count.jar -C build/ .
+```
+Remove the previous results.
+```Shell
+$ hadoop fs -rm -r -f /user/cloudera/wordcount/output
+```
+Create a list of stop words. Put each stop word on a new line. Store them in a file named stop_words.text.
+```Shell
+$ echo -e "a\\n\\nan\\nand\\nbut\\nis\\nor\\nthe\\nto\\n.\\n,\\n!" > stop_words.text
+```
+Run the application with the -skip switch and the name of the stop_words.text file.
+```Shell
+hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /user/cloudera/wordcount/output -skip stop_words.text
 ```
