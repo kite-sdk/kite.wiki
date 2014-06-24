@@ -563,6 +563,7 @@ hadoop jar word_count.jar org.myorg.WordCount /user/cloudera/wordcount/input /us
 ```
 Now the results provide the most useful results so far, converting all words to lowercase, omitting the punctuation and less significant words. You can continue to tweak the code to meet your particular business needs.
 ```Shell
+hadoop fs -cat /user/cloudera/wordcount/output/*
 anything	1
 are	1
 at	1
