@@ -2,7 +2,8 @@ This page documents how to make a Kite release. Pre-requisites:
 * You must have sent an email to the list saying when the release is planned for and when committers should stop committing to the master branch.
 * You must have run through all of the [Kite examples](https://github.com/kite-sdk/kite-examples) manually.
 * You must have the correct credentials to commit to the [Kite repo](https://github.com/kite-sdk/kite) and [Kite examples repo](https://github.com/kite-sdk/kite-examples) from the command line. (This [GitHub article about SSH issues](https://help.github.com/articles/error-permission-denied-publickey) has some useful advice if you are getting an error.)
-* You must have the necessary credentials in `~/.m2/settings.xml` to deploy artifacts to the Cloudera Maven repository.
+* You must have the necessary credentials in `~/.m2/settings.xml` to deploy artifacts to the [Sonatype OSSRH repository](http://central.sonatype.org/pages/ossrh-guide.html), which are automatically synced with Maven Central.
+* You must have a public GPG key. See [this ASF document](http://www.apache.org/dev/openpgp.html) for guidance.
 * You must add your GitHub credentials to `~/.m2/settings.xml` to deploy the site documentation to GitHub pages (more [details](https://github.com/github/maven-plugins)):
 ```
 <server>
@@ -36,18 +37,18 @@ open /tmp/kite-stage/docs/*/index.html
 
 ### Do the release
 * We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
-* First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct.
+* First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct. If you don't have `gpg-agent` then you can pass your passphrase in using `-Darguments="-Dgpg.passphrase=XXX` to avoid having to enter it for each artifact.
 ```bash
 export VERSION=...
-mvn release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION -DdryRun=true
+mvn release:prepare -DreleaseVersion=$VERSION -DdryRun=true -Prelease
 ```
-* If the dry run worked, then prepare the release.
+* If the dry run worked, then prepare the release. The tests can be skipped if they passed during the dry run.
 ```bash
-mvn release:clean release:prepare -DautoVersionSubmodules=true -DreleaseVersion=$VERSION
+mvn release:clean release:prepare -DreleaseVersion=$VERSION -Prelease -Darguments="-DskipTests"
 ```
 * Perform the release - this will deploy the artifacts to Maven.
 ```bash
-mvn release:perform
+mvn release:perform -Prelease -Darguments="-DskipTests
 ```
 * Note that if anything fails you can rollback with `mvn release:rollback`, although this does not delete tags in the repo, so you should delete these [manually](http://nathanhoad.net/how-to-delete-a-remote-git-tag).
 * If you need to run the dry run more than once and know the tests are passing, you can skip the tests using `-Darguments="-DskipTests"` ([source](https://stackoverflow.com/questions/8685100/how-can-i-get-maven-release-plugin-to-skip-my-tests))
