@@ -14,7 +14,9 @@ When you store records in HDFS, the data is stored in partitions. Partitions pro
 For example, you might most often retrieve your data using time-based queries. You can define your partitioning strategy by year, month, day, or hour. Your queries run more quickly if the columns used to partition your data correspond with your most common type of query.
 
 ##Partition Strategies
-Partition strategies configure how kite will logically divide your dataset. Good partitioning enhances performance by making it easier to look in the correct places (and more importantly, to avoid looking in places where the data is not likely to be found). For example, if you partition a database by Year and Month, then send a query to locate data from February 2012, the system knows to only search for records in the partition for February in the year 2012: it doesn't have to search any other year, or any other month in the same year. This can lead to great improvements in performance.
+Partition strategies configure how Kite logically divides your dataset. Good partitions enhance performance by making it easier for your system to look in the correct place. More importantly, they help to avoid looking in places where the data is not likely to be found.
+
+For example, you might partition a database by Year and Month. You can send a query to locate data from February 2012. The system knows to only search for records in the partition for February in the year 2012. It doesn't have to search any other year or any other month in the same year. This can lead to great improvement in performance.
 
 A partition strategy is defined using JSON notation.
 
@@ -35,15 +37,15 @@ Partition strategies have the following traits:
 *Hash also requires an integer, representing the number of partitions into which the field entries should be distributed.
 </blockquote>
 
-You can create a partition strategy by hand, but it's usually easier to use the CLI to create the definition in valid JSON format and check it against your schema, then edit it if needed.
+You can create a partition strategy by hand. However, it's usually easier to use the CLI to create the definition in JSON format and check it against your schema. The, you can edit it, if needed.
 
-If you write your own field definition with _source_ and _type_, the system fills in the _name_ automatically. If you change the default name, the system internally still uses the original name of the field when the partition strategy was created to maintain consistency.
+If you write your own field definition with _source_ and _type_, the system fills in the _name_ automatically. If you change the default name, the system still uses the original name of the field internally. This helps to maintain consistency.
 
 ###Defining a Partitioning Strategy
 
-Partitioning strategies are described in JSON format. You have the option of providing a partitioning strategy when you first create a dataset (you cannot apply a partitioning strategy to an existing dataset after you create it).
+You describe partition strategies in JSON format. You can provide a partition strategy when you first create a dataset. You cannot apply a partition strategy to an existing dataset after you create it.
 
-For example, here is a schema for a dataset that keeps track of visitors to a casino who belong to a loyalty club called the &quot;High Rollers.&quot; The dataset stores information about their activity them UserID, recording when they enter the casino and how long they stay each time they visit.
+For example, here is a schema for a dataset that keeps track of visitors to a casino. These visitors belong to a loyalty club called the &quot;High Rollers.&quot; The dataset stores information about their activity by UserID.  It records when they enter the casino, and how long they stay each time they visit.
 
 ####HighRollers.avsc
 
@@ -68,8 +70,7 @@ For example, here is a schema for a dataset that keeps track of visitors to a ca
 }
 ```
 
-
-Since the most common query against this data is time-based, you can define a partitioning strategy that gives Hadoop a hint that it should partition the information by year, month, and day. The partitioning strategy looks like this.
+Since the most common query against this data is time-based, you can define a partition strategy that gives Hadoop a hint that it should partition the information by year, month, and day. The partition strategy looks like this.
 
 ####HighRollers.json
 
@@ -89,17 +90,18 @@ Since the most common query against this data is time-based, you can define a pa
 } ]
 ```
 
-You can also use the command line interface command `partition-config` to generate the JSON file. See [partition-config](kitedatasetcli.html#partition-config).
+You can also use the command `partition-config` from the command line interface to generate the JSON file. See [partition-config](kitedatasetcli.html#partition-config).
 
 ###Creating a Dataset That Uses a Partition Strategy
 
 When you create a new dataset, you can specify the partition strategy along with the schema in the command line arguments. You can apply a partition strategy only when creating the dataset. You cannot apply a partition strategy to an existing dataset.
 
-For example, you can create a dataset for our HighRollers club using this command.
+For example, you can create a dataset for our High Rollers club using this command.
 
 ```
 dataset create HighRollersClub -s HighRollers.avsc -p HighRollers.json 
 ```
 
 See [create](kitedatasetcli.html#create) for more options when creating a dataset.
-You can also use Kite to manage datasets in HBase, using the same tools and APIs. HBase datasets work differently than datasets backed by files in HDFS in two ways. First, dataset partitioning is handled by HBase and configuring it is a little different. Second, HBase stores data as a group of values, or cells, so you will need to configure how Kite divides your records into separate cells.
+
+You can also use Kite to manage datasets in HBase, using the same tools and APIs. HBase datasets work differently than datasets stored in HDFS in two ways. First, HBase handles its own dataset partitions, and configures them differently. Second, HBase stores data as a group of values, or cells; you need to configure how Kite will divide your records into separate cells.
