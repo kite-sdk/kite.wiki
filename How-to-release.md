@@ -54,9 +54,13 @@ mvn release:perform -Prelease -Darguments="-DskipTests"
 * If you need to run the dry run more than once and know the tests are passing, you can skip the tests using `-Darguments="-DskipTests"` ([source](https://stackoverflow.com/questions/8685100/how-can-i-get-maven-release-plugin-to-skip-my-tests))
 
 ### Publish the docs
+Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md).
 ```bash
 export MAVEN_OPTS=-Xmx512m
 export REMOTE=origin
+cd kite-docs
+jekyll build
+cd ../kite
 git checkout release-$VERSION
 mvn site-deploy
 git checkout -b gh-pages $REMOTE/gh-pages
