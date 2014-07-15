@@ -52,6 +52,7 @@ mvn release:perform -Prelease -Darguments="-DskipTests"
 ```
 * Note that if anything fails you can rollback with `mvn release:rollback`, although this does not delete tags in the repo, so you should delete these [manually](http://nathanhoad.net/how-to-delete-a-remote-git-tag).
 * If you need to run the dry run more than once and know the tests are passing, you can skip the tests using `-Darguments="-DskipTests"` ([source](https://stackoverflow.com/questions/8685100/how-can-i-get-maven-release-plugin-to-skip-my-tests))
+* Log in to https://oss.sonatype.org/#stagingRepositories and the URL of your staging repository. 
 
 ### Publish the docs
 Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md).
