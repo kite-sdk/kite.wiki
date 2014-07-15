@@ -150,6 +150,10 @@ git push $REMOTE snapshot:snapshot
 ### Post-release sanity checks
 * Run a sanity check such as trying one of the examples.
 
+### Synchronize with Maven Central
+* Log in to https://oss.sonatype.org/#stagingRepositories and release your staging repo.
+* Wait until the artifacts are in Maven Central
+
 ### Post-release tasks
 * Update _current_ docs link to point to the new release: 
 ```bash
