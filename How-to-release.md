@@ -65,7 +65,7 @@ cd ../kite
 git checkout release-$VERSION
 mvn site-deploy
 git checkout -b gh-pages $REMOTE/gh-pages
-cp -r ../kite-docs/build/ docs/$VERSION/guide
+cp -r ../kite-docs/_site docs/$VERSION/guide
 git add docs/$VERSION/guide
 git commit -m "Add content for guide version $VERSION"
 git push $REMOTE gh-pages
