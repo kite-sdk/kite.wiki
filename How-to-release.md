@@ -65,11 +65,9 @@ cd ../kite
 git checkout release-$VERSION
 mvn site-deploy
 git checkout -b gh-pages $REMOTE/gh-pages
-git pull $REMOTE gh-pages
-rm -rf docs/current
-cp -r docs/$VERSION docs/current
-git add --all docs/current
-git commit -am "Update 'current' link to $VERSION."
+cp -r ../kite-docs/build/ docs/$VERSION/guide
+git add docs/$VERSION/guide
+git commit -m "Add content for guide version $VERSION"
 git push $REMOTE gh-pages
 git checkout master
 ```
@@ -78,7 +76,7 @@ Then check in the jdiff files for the release:
 ```bash
 cp ./target/site/jdiff/*.xml ./src/jdiff/
 git add src/jdiff
-# Update `previous.project.version` in the top-level _pom.xml_ to be the new version number.
+vi pom.xml # Update `previous.project.version` in the top-level _pom.xml_ to be the new version number.
 git commit -am "Update jdiff files."
 git push $REMOTE master
 ```
@@ -156,6 +154,19 @@ git push $REMOTE snapshot
 * Run a sanity check such as trying one of the examples.
 
 ### Post-release tasks
+* Update _current_ docs link to point to new release: 
+```bash
+export VERSION=...
+export REMOTE=origin
+git checkout gh-pages
+git pull $REMOTE gh-pages
+rm -rf docs/current
+cp -r docs/$VERSION docs/current
+git add --all docs/current
+git commit -am "Update 'current' link to $VERSION."
+git push $REMOTE gh-pages
+git checkout master
+```
 * In JIRA, under [Manage Versions](https://issues.cloudera.org/secure/project/ManageVersions.jspa?pid=10143), click 'release' to show the version is released.
 
 ### Announce the release
