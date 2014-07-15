@@ -82,42 +82,38 @@ git push $REMOTE master
 ```
 
 ### Update kite-examples and associated integration tests
-* Update the `master` branch:
+* Create a new branch for the current version:
 ```bash
 # in the kite-examples project
 SED="sed -i ''" # on Linux omit argument after -i: "sed -i"
 VERSION=... # e.g., 0.10.0
 git checkout master
+git checkout -b $VERSION
 git merge -X theirs snapshot # merge all changes from snapshot
 for module in $(ls -d -- */); do
   (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
 done
-# Edit all POMs that reference Kite to use the current version
-find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
-git commit -am "Update stable examples for version $VERSION"
-git push $REMOTE master
+# Edit all POMs that reference Kite to use the current version, unfortunately we can't use mvn versions:update-parent since the version isn't in Maven central yet
+SNAPSHOT_VERSION=... # e.g. 0.9.1-SNAPSHOT
+find . -name pom.xml | xargs $SED "s|<version>$SNAPSHOT_VERSION</version>|<version>$VERSION</version>|"
 # build so the integration tests can run
 for module in $(ls -d -- */); do
   (cd $module; mvn clean install)
 done
-```
-* Create a new branch for the current version:
-```bash
-git checkout master
-git checkout -b $VERSION
+git commit -am "Update stable examples for version $VERSION"
 git push $REMOTE $VERSION
 ```
 * Update the `snapshot` branch:
 ```bash
-VERSION=... # e.g.,  # e.g., 0.10.1-SNAPSHOT
+NEW_VERSION=... # e.g., 0.10.1-SNAPSHOT
 git checkout snapshot
-git merge -X theirs master # merge all changes from master
+git merge -X theirs $VERSION # merge all changes from master
 for module in $(ls -d -- */); do
-  (cd $module; mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false)
+  (cd $module; mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false)
 done
 # Edit all POMs that reference Kite to use the current version
-find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
-git commit -am "Update snapshot examples for version $VERSION"
+find . -name pom.xml | xargs $SED "s|<version>$VERSION</version>|<version>$NEW_VERSION</version>|"
+git commit -am "Update snapshot examples for version $NEW_VERSION"
 git push $REMOTE snapshot
 ```
 * Update `kite-examples-integration-tests` for the new version and run against the QuickStart VM:
@@ -125,6 +121,7 @@ git push $REMOTE snapshot
 # in the kite-examples-integration-tests project
 VERSION=... # e.g., 0.10.0
 git checkout master
+git checkout -b $VERSION
 git merge -X theirs snapshot # merge all changes from snapshot
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference Kite to use the new, non-snapshot version
@@ -133,28 +130,28 @@ git diff
 # run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Update to use version $VERSION artifacts."
-git push $REMOTE master
+git push $REMOTE $VERSION:$VERSION
 ```
 * Update the snapshot branch too:
 ```bash
-VERSION=... # e.g., 0.10.1-SNAPSHOT
+NEW_VERSION=... # e.g., 0.10.1-SNAPSHOT
 git checkout snapshot
-git merge -X theirs master # merge all changes from master
-mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
+git merge -X theirs $VERSION # merge all changes from master
+mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false
 # Edit all POMs that reference Kite to use the new, non-snapshot version
-find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
+find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$NEW_VERSION</kite-version>|"
 git diff
 # run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
 git commit -am "Prepare for next development iteration $VERSION"
-git push $REMOTE snapshot
+git push $REMOTE snapshot:snapshot
 ```
 
 ### Post-release sanity checks
 * Run a sanity check such as trying one of the examples.
 
 ### Post-release tasks
-* Update _current_ docs link to point to new release: 
+* Update _current_ docs link to point to the new release: 
 ```bash
 export VERSION=...
 export REMOTE=origin
@@ -166,6 +163,13 @@ git add --all docs/current
 git commit -am "Update 'current' link to $VERSION."
 git push $REMOTE gh-pages
 git checkout master
+```
+* Update the `master` branches for both kite-examples and kite-examples-integration-tests
+```bash
+export VERSION=...
+git checkout master
+git reset --hard $VERSION
+git push $REMOTE master
 ```
 * In JIRA, under [Manage Versions](https://issues.cloudera.org/secure/project/ManageVersions.jspa?pid=10143), click 'release' to show the version is released.
 
