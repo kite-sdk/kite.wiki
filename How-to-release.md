@@ -37,7 +37,7 @@ open /tmp/kite-stage/docs/*/index.html
 
 ### Do the release
 * We use the [Maven release plugin](http://maven.apache.org/maven-release/maven-release-plugin/).
-* First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct. If you don't have `gpg-agent` then you can pass your passphrase in using `-Darguments="-Dgpg.passphrase=XXX` to avoid having to enter it for each artifact.
+* First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct. If you don't have `gpg-agent` then you can pass your passphrase in using `-Darguments="-Dgpg.passphrase=XXX"` to avoid having to enter it for each artifact.
 ```bash
 export VERSION=...
 mvn release:prepare -DreleaseVersion=$VERSION -DdryRun=true -Prelease
