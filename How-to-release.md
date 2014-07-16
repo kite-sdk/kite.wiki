@@ -143,7 +143,7 @@ find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-versi
 git diff
 # run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
-git commit -am "Prepare for next development iteration $VERSION"
+git commit -am "Prepare for next development iteration $NEW_VERSION"
 git push $REMOTE snapshot:snapshot
 ```
 
