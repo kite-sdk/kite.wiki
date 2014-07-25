@@ -9,12 +9,13 @@ benefit our users. In order to make the contribution process as painless as poss
 we've established a few guidelines, as well as even fewer hard rules that we ask you
 to follow.
 
-## Join the cdk-dev group
+## One-time Tasks
+### Join the cdk-dev Group
 
 Join the [cdk-dev](https://groups.google.com/a/cloudera.org/forum/#!forum/cdk-dev)
 group for discussion of Kite development.
 
-## Complete a Contributor License Agreement
+### Complete a Contributor License Agreement
 
 In order to accept _any_ contribution, the contributor _must_ complete and
 return a _Contributor License Agreement_, or CLA. Separate CLAs exist for
@@ -36,15 +37,47 @@ snail mailed to Cloudera's headquarters:
 [cloudera-icla]: http://kitesdk.org/docs/current/cloudera_icla.pdf "Cloudera ICLA"
 [cloudera-ccla]: http://kitesdk.org/docs/current/cloudera_ccla.pdf "Cloudera CCLA"
 
-## Create a Pull Request
+### Create a JIRA Account
 
-Kite's source code and documentation are hosted on Github. Pull requests are
-the easiest form of contribution to accept and are preferred. If this sounds
-like Klingon to you, Github has an excellent description of
-[using pull requests][gh-pr]. We follow the _Fork & Pull_ model described in
-the Github documentation.
+Kite uses JIRA to track bugs, feature requests, documentation enhancements, and any other task related to the project. In order to submit issues, you must first create an account on our tracker. To create an account, simply fill out and submit [the sign up form]. The only prerequisite is an e-mail address. After you sign up, you'll be asked to confirm your e-mail address by clicking on a link sent to your inbox.
+
+[cloudera-jira]: https://issues.cloudera.org/secure/Signup!default.jspa "Cloudera JIRA"
+
+## Contribution Process
+
+### Submit an Issue
+
+One of the most valuable forms of contribution is to submit new issues. Issues can include bug reports, feature requests, documentation suggestions, or other project related tasks. You don't need any special background to submit an issue. In particular, we love it when new people find bugs or have feature requests. Issues can be submitted to the [Kite SDK Issue Tracker][kite-jira]. From anywhere on the issue tracker click the Create Issue link. If it's not already selected, be sure to set the project to Kite SDK.
+
+Most issues will be either a Bug, New Feature, or Improvement. But don't worry too much about which issue type to use. We can always update it later.
+
+[kite-jira]: https://issues.cloudera.org/browse/CDK "Kite SDK Issue Tracker"
+
+### Find an Issue
+
+If you'd like to work on an issue you submitted, that's great! However, some folks may like to get involved before they've found a bug or have a specific feature request. To try and make it easier, we curate [a list of newbie issues][newbie-issues] that we think will be accessible to new comers. You should, however, not feel constrained to only work on these issues. We simply maintain the list to make it easier for the community to find issues that don't assume a lot of prior knowledge with the project codebase.
+
+[newbie-issues]: https://issues.cloudera.org/secure/IssueNavigator.jspa?mode=hide&requestId=10733 "Unresolved Newbie Issues"
+
+### Get Assigned to an Issue
+
+If you're working on a code patch or other task, you'll want to get assigned to the corresponding issue. If this is your first contribution, post a comment to the issue that you're interested in and one of the committers will add you as a contributor to the project and assign the issue to you. After you've been added as a contributor, you'll be able to assign issues to yourself.
+
+### Create a Pull Request
+
+Kite's source code and documentation are hosted on Github. Pull requests are the easiest form of contribution to accept and are preferred. If this sounds like Klingon to you, Github has an excellent description of [using pull requests][gh-pr]. We follow the _Fork & Pull_ model described in the Github documentation.
+
+Be sure to reference the issue number (e.g. CDK-555) in the title of your pull request so that it's easy for us to track submissions to issues. After the pull request has been created, you may also post a link to the pull request as a comment on the issue.
 
 [gh-pr]: http://help.github.com/articles/using-pull-requests "Github - Using Pull Requests"
+
+### The Review Process
+
+Kite follows a review then commit model. That means that all code submissions, including submissions by committers, are reviewed by members of the community prior to being committed to the project. After you pull request is submitted, others in the community will review your work and provide feedback. Everyone is welcome to participate in the feedback process, not just committers. In particular, we love to see contributors and newbies provide feedback to help increase broad participation by the community. Be sure to check out the tips below for some good recommendations on how to receive and respond to feedback. Remember, our feedback should always be directed at the code, not the person.
+
+After your patch has been approved by one or more committers on the project, they will perform the last step of merging your code with the project. They may ask for you to rebase and/or squash the commits in your pull request prior to merging. Rich Jones has a [useful post] on contributing patches through GitHub, including a section on rebasing squashing commits. If you need help with the process, just send a note to the cdk-dev group and we'll get you sorted.
+
+[how-to-gh]: https://gun.io/blog/how-to-github-fork-branch-and-pull-request/ "How to GitHub"
 
 ## Tips
 
