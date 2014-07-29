@@ -55,7 +55,7 @@ The cool thing is we can use the same schema to load the data into HBase. Since 
 
 We also need to map the fields in the data to the HBase row key and to columns in the table:
 
-    ./dataset create-column-mapping userId:key movieId:key rating:f timestamp:f -s rating.avsc -p rating-hbase-part.json -o rating-mapping.json
+    ./dataset mapping-config userId:key movieId:key rating:f timestamp:f -s rating.avsc -p rating-hbase-part.json -o rating-mapping.json
 
 Now we can create the HBase-backed dataset using the schema, partition configuration, and mapping configuration:
 
