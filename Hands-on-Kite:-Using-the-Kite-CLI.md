@@ -39,7 +39,7 @@ Now we can create the ratings dataset from the schema and partition configuratio
 Since we want to write to a partitioned dataset, it's useful to stage the raw data in HDFS so we can launch a MapReduce job to partition the data and load it into the dataset:
 
     hdfs dfs -put ml-100k/u.data
-    ./dataset csv-import hdfs://joey-cdh51/user/joey/u.data ratings
+    ./dataset csv-import hdfs://localhost.localdomain/user/cloudera/u.data ratings
 
 Let's take a look at some of the movies data:
 
@@ -59,12 +59,12 @@ We also need to map the fields in the data to the HBase row key and to columns i
 
 Now we can create the HBase-backed dataset using the schema, partition configuration, and mapping configuration:
 
-    ./dataset create dataset:hbase:joey-cdh51/ratings -s rating.avsc -p rating-hbase-part.json -m rating-mapping.json
+    ./dataset create dataset:hbase:localhost.localdomain/ratings -s rating.avsc -p rating-hbase-part.json -m rating-mapping.json
 
 Once the dataset is created, we can import the same data we imported into HDFS into HBase instead:
 
-    ./dataset csv-import hdfs://joey-cdh51/user/joey/u.data dataset:hbase:joey-cdh51/ratings
+    ./dataset csv-import hdfs://localhost.localdomain/user/joey/u.data dataset:hbase:localhost.localdomain/ratings
 
 Finally, we can use Kite's view URIs to grab a single record from HBase based on the fields that make up the key:
 
-    ./dataset show "view:hbase:joey-cdh51/ratings?userId=196&movieId=242"
+    ./dataset show "view:hbase:localhost.localdomain/ratings?userId=196&movieId=242"
