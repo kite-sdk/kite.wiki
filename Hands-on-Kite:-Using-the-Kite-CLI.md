@@ -1,6 +1,6 @@
 Download the Kite dataset tool:
 
-    curl http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -o dataset
+    wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
     chmod +x dataset
 
 Download the sample data:
