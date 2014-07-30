@@ -1,11 +1,11 @@
 If you want to check your work or get lost, you can refer to the [lab solution](https://github.com/kite-sdk/kite/wiki/Hands-on-Kite-Lab-1:-Using-the-Kite-CLI-(Solution)) at any time.
 
-Download the Kite dataset tool:
+First you should download the Kite dataset tool:
 
     wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
     chmod +x dataset
 
-Download the sample data:
+and then download the sample data:
 
     wget --http-user=kite --http-password=kite http://bits.cloudera.com/10c0b54d/ml-100k.tar.gz
     tar -zxf ml-100k.tar.gz
