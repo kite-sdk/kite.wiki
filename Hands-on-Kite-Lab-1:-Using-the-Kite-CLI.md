@@ -18,13 +18,13 @@ The current release of Kite will infer that any field is nullable. Since we'll b
 
     sed -iorig -e 's/\[ "null", "long" \]/"long"/' rating.avsc
 
-Now use the [`create` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `movies` dataset from the movies schema you just created.
+Now use the [create command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `movies` dataset from the movies schema you just created.
 
-Once the dataset is created, you can import the data using the [`cvs-import` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from the local file system.
+Once the dataset is created, you can import the data using the [cvs-import command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from the local file system.
 
-Before you can create the `ratings` dataset you need to create the partition configuration. Use the [`partition-config` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#partition-config) to take the `timestamp` field and partition the data by year, month and day.
+Before you can create the `ratings` dataset you need to create the partition configuration. Use the [partition-config command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#partition-config) to take the `timestamp` field and partition the data by year, month and day.
 
-Now use the [`create` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `ratings` dataset from the ratings schema and ratings partition configuration you just created.
+Now use the [create command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `ratings` dataset from the ratings schema and ratings partition configuration you just created.
 
 Since the `ratings` dataset is partitioned, it's useful to upload the raw data into HDFS before using the `cvs-import` command. You can import the raw data using the `hdfs dfs` command and then specify the input to the `cvs-import` command as an HDFS URI:
 
@@ -32,4 +32,4 @@ Since the `ratings` dataset is partitioned, it's useful to upload the raw data i
 
 If you put the data into your home directory as above, then you can use an input URI of `hdfs://<namenode>/user/<user>/u.data` where `<namenode>` is the hostname of the namenode and `<user>` is your user name.
 
-Finally, use the [`show` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#show) to print the first 10 records in each dataset to your terminal.
+Finally, use the [show command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#show) to print the first 10 records in each dataset to your terminal.
