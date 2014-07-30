@@ -1,5 +1,9 @@
 If you want to check your work or get lost, you can refer to the [lab solution](https://github.com/kite-sdk/kite/wiki/Hands-on-Kite-Lab-1:-Using-the-Kite-CLI-(Solution)) at any time.
 
+If you're running the lab on a CDH5 cluster installed with packages, such as the Cloudera QuickStart VM, then you need to set the following environment variable:
+
+    export HADOOP_MAPRED_HOME=/usr/lib/hadoop-mapreduce
+
 1. First you need to download the Kite dataset tool:
 
         wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
