@@ -12,7 +12,7 @@ If you want to check your work or get lost, you can refer to the [lab solution](
 
     The movie lens data that you just downloaded includes a number of different files. For this lab, we'll be working with the movie data and the ratings data. The movie data is in the `ml-100k/u.item` file and the ratings data is in the `ml-100k/u.data` file.
 
-1. Use the [csv-schema command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvSchema) to infer the schema of the two CSV files.
+1. Use the [csv-schema command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvSchema) to infer the schema for each dataset from the two CSV files.
 
 1. Use the [create command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `movies` dataset from the movies schema you just created.
 
