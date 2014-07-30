@@ -53,7 +53,10 @@ mvn clean install
 mvn run-tool
 ```
 
-The `toolClass` is already configured in the POM, but could instead be added to the command line with `-Dkite.toolClass=com.cloudera.Movies`. You can find more information on the Kite maven plugin in the [kitesdk.org usage docs|http://kitesdk.org/docs/current/kite-maven-plugin/usage.html] and about other tasks it can perform in the [goal docs|http://kitesdk.org/docs/current/kite-maven-plugin/plugin-info.html].
+The `toolClass` is already configured in the POM, but could instead be added to the command line with `-Dkite.toolClass=com.cloudera.Movies`. You can find more information on the Kite maven plugin in the [kitesdk.org usage docs][plugin-usage] and about other tasks it can perform in the [goal docs][plugin-goals].
+
+[plugin-usage]: http://kitesdk.org/docs/current/kite-maven-plugin/usage.html
+[plugin-goals]: http://kitesdk.org/docs/current/kite-maven-plugin/plugin-info.html
 
 ## Running the tool
 
