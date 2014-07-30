@@ -8,7 +8,7 @@ In this example, you'll build and run a crunch job that calculates the number of
 Download the maven project tarball and unzip it:
 
 ```
-wget http://...
+wget  --http-user=kite --http-password=kite http://bits.cloudera.com/c68eb8e4/movies-crunch.tar.gz
 tar xzf movies-crunch.tar.gz
 ```
 
