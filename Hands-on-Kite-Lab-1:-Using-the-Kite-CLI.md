@@ -1,3 +1,5 @@
+If you want to check your work or get lost, you can refer to the [lab solution](https://github.com/kite-sdk/kite/wiki/Hands-on-Kite-Lab-1:-Using-the-Kite-CLI-(Solution)) at any time.
+
 Download the Kite dataset tool:
 
     wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
@@ -30,4 +32,4 @@ Since the `ratings` dataset is partitioned, it's useful to upload the raw data i
 
 If you put the data into your home directory as above, then you can use an input URI of `hdfs://<namenode>/user/<user>/u.data` where `<namenode>` is the hostname of the namenode and `<user>` is your user name.
 
-Finally, use the [`show` command]() to print the first 10 records in each dataset to your terminal.
+Finally, use the [`show` command](\) to print the first 10 records in each dataset to your terminal.
