@@ -14,7 +14,7 @@ If you want to check your work or get lost, you can refer to the [lab solution](
 
 1. Use the [csv-schema command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvSchema) to infer the schema of the two CSV files.
 
-    The current release of Kite will infer that any field is nullable. Since we'll be partitioning the ratings data by some of the fields, you need to modify the schema. You can either open up a text editor and change the type of each field from `[ "null", "long" ]` to `"long"` or you can use the following `sed` command to do it all at once:
+    The current release of Kite will infer that any field as nullable. Since we'll be partitioning the ratings data by some of the fields, you need to modify the schema. You can either open up a text editor and change the type of each field from `[ "null", "long" ]` to `"long"` or you can use the following `sed` command to do it all at once:
 
         sed -iorig -e 's/\[ "null", "long" \]/"long"/' rating.avsc
 
