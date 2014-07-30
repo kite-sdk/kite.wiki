@@ -1,3 +1,13 @@
+Download the Kite dataset tool:
+
+    wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
+    chmod +x dataset
+
+Download the sample data:
+
+    wget --http-user=kite --http-password=kite http://bits.cloudera.com/10c0b54d/ml-100k.tar.gz
+    tar -zxf ml-100k.tar.gz
+
 Infer the schema for movie records from the sample data:
 
     ./dataset csv-schema ml-100k/u.item --delimiter '|' --class org.kitesdk.examples.data.Movie -o movie.avsc
