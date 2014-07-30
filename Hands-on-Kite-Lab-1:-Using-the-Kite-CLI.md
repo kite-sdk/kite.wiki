@@ -16,9 +16,9 @@ If you want to check your work or get lost, you can refer to the [lab solution](
 
 1. Use the [create command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#create) to create the `movies` dataset from the movies schema you just created.
 
-1. Once the `movies` dataset is created, import the data using the [csv-import command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from the local file system.
+1. Import the `ml-100k/u.item` file into the `movies` dataset using the [csv-import command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from the local file system.
 
-1. Before you can create the `ratings` dataset you need to create the partition configuration. The current release of Kite will infer that any field as nullable. Since we're partitioning the ratings data by some of the fields, you need to modify the schema to make the fields non-null. You can either open up a text editor and change the type of each field from `[ "null", "long" ]` to `"long"` or you can use the following `sed` command to do it all at once:
+1. Before you can create the `ratings` dataset you need to create the partition configuration. The current release of Kite will generate each field with a nullable type. Since we're partitioning the ratings data by some of the fields, you need to modify the schema to make the fields non-null. You can either open up a text editor and change the type of each field from `[ "null", "long" ]` to `"long"` or you can use the following `sed` command to do it all at once:
 
         sed -iorig -e 's/\[ "null", "long" \]/"long"/' rating.avsc
 
@@ -32,6 +32,6 @@ If you want to check your work or get lost, you can refer to the [lab solution](
 
     If you put the data into your home directory as above, then you can use an input URI of `hdfs://<namenode>/user/<user>/u.data` where `<namenode>` is the hostname of the namenode and `<user>` is your user name.
 
-    Now import the data into the `ratings` dataset using the [csv-import command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from HDFS.
+    Import the `u.data` file into the `ratings` dataset using the [csv-import command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvImport) to import the CSV file from HDFS.
 
 1. Finally, use the [show command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#show) to print the first 10 records in each dataset to your terminal.
