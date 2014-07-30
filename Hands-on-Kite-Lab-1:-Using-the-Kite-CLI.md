@@ -12,7 +12,7 @@ and then download the sample data:
 
 The movie lens data that you just downloaded includes a number of different files. For this lab, we'll be working with the movie data and the ratings data. The movie data is in the `ml-100k/u.item` file and the ratings data is in the `ml-100k/u.data` file.
 
-You can use the [`cvs-schema` command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvSchema) to infer the schema of two CSV files.
+You can use the [cvs-schema command](http://kitesdk.org/docs/current/guide/Kite-Dataset-Command-Line-Interface/#csvSchema) to infer the schema of two CSV files.
 
 The current release of Kite will infer that any field is nullable. Since we'll be partitioning the ratings data by some of the fields, you need to modify the schema. You can either open up a text editor and change the type of each field from `[ "null", "long" ]` to `"long"` or you can use the following `sed` command to do it all at once:
 
