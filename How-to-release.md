@@ -30,6 +30,7 @@ open /tmp/kite-stage/docs/*/index.html
 * Check _target/site/jdiff/missingSinces.txt_ for missing javadoc documentation and @since tags and fix anything that it reports.
 
 ### Generate release notes
+* File an Task in [JIRA](https://issues.cloudera.org/browse/CDK) for the release. You'll reference this JIRA number in release commits.
 * In [JIRA](https://issues.cloudera.org/browse/CDK), create a new release version for the release _after_ the one you are doing.
 * If there are any open issues against the release, then fix them or push them to the next release.
 * Update _src/site/markdown/release_notes.md_ with a section for the new release describing the high-level changes.
