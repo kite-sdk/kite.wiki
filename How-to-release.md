@@ -41,12 +41,12 @@ open /tmp/kite-stage/docs/*/index.html
 * First do a dry run to check everything is working. You will be prompted for the SCM release tag, and the new development version - the defaults should be correct. If you don't have `gpg-agent` then you can pass your passphrase in using `-Darguments="-Dgpg.passphrase=XXX"` to avoid having to enter it for each artifact.
 ```bash
 export VERSION=...
-export COMMIT_PREFIX="CDK-XXX: "
+export COMMIT_PREFIX="CDK-XXX:"
 mvn release:prepare -DreleaseVersion=$VERSION -DdryRun=true -Prelease
 ```
 * If the dry run worked, then prepare the release. The tests can be skipped if they passed during the dry run.
 ```bash
-mvn release:clean release:prepare -DscmCommentPrefix="$COMMIT_PREFIX" -DreleaseVersion=$VERSION -Prelease -Darguments="-DskipTests"
+mvn release:clean release:prepare -DscmCommentPrefix="$COMMIT_PREFIX " -DreleaseVersion=$VERSION -Prelease -Darguments="-DskipTests"
 ```
 * Perform the release - this will deploy the artifacts to Maven.
 ```bash
@@ -69,8 +69,7 @@ mvn site-deploy
 git checkout -b gh-pages $REMOTE/gh-pages
 cp -r ../kite-docs/_site docs/$VERSION/guide
 git add docs/$VERSION/guide
-# Replace CDK-XXX with the issue number for generating the release
-git commit -m "CDK-XXX: Add content for guide version $VERSION"
+git commit -m "${COMMIT_PREFIX} Add content for guide version $VERSION"
 git push $REMOTE gh-pages
 git checkout master
 ```
@@ -80,7 +79,7 @@ Then check in the jdiff files for the release:
 cp ./target/site/jdiff/*.xml ./src/jdiff/
 git add src/jdiff
 vi pom.xml # Update `previous.project.version` in the top-level _pom.xml_ to be the new version number.
-git commit -am "CDK-XXX: Update jdiff files."
+git commit -am "${COMMIT_PREFIX} Update jdiff files."
 git push $REMOTE master
 ```
 
@@ -103,7 +102,7 @@ find . -name pom.xml | xargs $SED "s|<version>$SNAPSHOT_VERSION</version>|<versi
 for module in $(ls -d -- */); do
   (cd $module; mvn clean install)
 done
-git commit -am "CDK-XXX: Update stable examples for version $VERSION"
+git commit -am "${COMMIT_PREFIX} Update stable examples for version $VERSION"
 git push $REMOTE $VERSION
 ```
 * Update the `snapshot` branch:
@@ -116,7 +115,7 @@ for module in $(ls -d -- */); do
 done
 # Edit all POMs that reference Kite to use the current version
 find . -name pom.xml | xargs $SED "s|<version>$VERSION</version>|<version>$NEW_VERSION</version>|"
-git commit -am "CDK-XXX: Update snapshot examples for version $NEW_VERSION"
+git commit -am "${COMMIT_PREFIX} Update snapshot examples for version $NEW_VERSION"
 git push $REMOTE snapshot
 ```
 * Update `kite-examples-integration-tests` for the new version and run against the QuickStart VM:
@@ -132,7 +131,7 @@ find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-versi
 git diff
 # run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
-git commit -am "CDK-XXX: Update to use version $VERSION artifacts."
+git commit -am "${COMMIT_PREFIX} Update to use version $VERSION artifacts."
 git push $REMOTE $VERSION:$VERSION
 ```
 * Update the snapshot branch too:
@@ -146,7 +145,7 @@ find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-versi
 git diff
 # run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
 mvn clean verify
-git commit -am "CDK-XXX: Prepare for next development iteration $NEW_VERSION"
+git commit -am "${COMMIT_PREFIX} Prepare for next development iteration $NEW_VERSION"
 git push $REMOTE snapshot:snapshot
 ```
 
@@ -167,7 +166,7 @@ git pull $REMOTE gh-pages
 rm -rf docs/current
 cp -r docs/$VERSION docs/current
 git add --all docs/current
-git commit -am "CDK-XXX: Update 'current' link to $VERSION."
+git commit -am "${COMMIT_PREFIX} Update 'current' link to $VERSION."
 git push $REMOTE gh-pages
 git checkout master
 ```
