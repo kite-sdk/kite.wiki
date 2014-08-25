@@ -6,7 +6,7 @@ If you're running the lab on a CDH5 cluster installed with packages, such as the
 
 1. First you need to download the Kite dataset tool:
 
-        wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.15.0/kite-tools-0.15.0-binary.jar -O dataset
+        wget http://central.maven.org/maven2/org/kitesdk/kite-tools/0.16.0/kite-tools-0.16.0-binary.jar -O dataset
         chmod +x dataset
 
     and then download the sample data:
