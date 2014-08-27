@@ -50,7 +50,7 @@ The POM also adds the Kite maven plugin, which performs Kite-specific tasks in m
 ```
 cd movies-crunch
 mvn clean install
-mvn run-tool
+mvn kite:run-tool
 ```
 
 The `toolClass` is already configured in the POM, but could instead be added to the command line with `-Dkite.toolClass=com.cloudera.Movies`. You can find more information on the Kite maven plugin in the [kitesdk.org usage docs][plugin-usage] and about other tasks it can perform in the [goal docs][plugin-goals].
