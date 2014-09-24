@@ -17,6 +17,7 @@ This page documents how to make a Kite release. Pre-requisites:
  * Check the [latest Travis CI builds](https://travis-ci.org/kite-sdk/kite/builds) for master or build locally with:
    * `mvn clean install`
     * `mvn clean install -Dhadoop.profile=1 -Dthrift.version=0.9.0 # see CDK-357 for why we need thrift.version`
+ * If you have access, check the internal Cloudera CI Kite jobs are all passing
 * Ensure the java-7 build is clean:
  * `mvn clean install -DjavaVersion=1.7 # switch local JDK to Java 7 first`
 * Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings28/trendDetails/?
