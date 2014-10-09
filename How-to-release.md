@@ -19,9 +19,9 @@ This page documents how to make a Kite release. Pre-requisites:
     * `mvn clean install -Dhadoop.profile=1 -Dthrift.version=0.9.0 # see CDK-357 for why we need thrift.version`
  * If you have access, check the internal Cloudera CI Kite jobs are all passing
 * Ensure the java-6 build is clean:
- * `mvn clean install -DjavaVersion=1.6 # switch local JDK to Java 6 first`
- * Or check the Java 6 Jenkins job: http://sandbox.jenkins.cloudera.com/view/Kite/job/kite-java6/
-* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings28/trendDetails/?
+ * Check the [latest Java 6 Jenkins builds](http://sandbox.jenkins.cloudera.com/view/Kite/job/kite-java6/) or build locally with:
+   * `mvn clean install -DjavaVersion=1.6 # switch local JDK to Java 6 first`
+* Check that there are no Javadoc warnings: http://sandbox.jenkins.cloudera.com/job/kite/warnings28/trendDetails/
 * Check that `previous.project.version` in the top-level _pom.xml_ is the version of the previous release.
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation. Are there any new packages that we shouldn't be publishing Javadoc for?
 ```bash
@@ -32,7 +32,7 @@ open /tmp/kite-stage/docs/*/index.html
 * Check _target/site/jdiff/missingSinces.txt_ for missing javadoc documentation and @since tags and fix anything that it reports.
 
 ### Generate release notes
-* File an Task in [JIRA](https://issues.cloudera.org/browse/CDK) for the release. You'll reference this JIRA number in release commits.
+* File a Task in [JIRA](https://issues.cloudera.org/browse/CDK) for the release. You'll reference this JIRA number in release commits.
 * In [JIRA](https://issues.cloudera.org/browse/CDK), create a new release version for the release _after_ the one you are doing.
 * If there are any open issues against the release, then fix them or push them to the next release.
 * Update _src/site/markdown/release_notes.md_ with a section for the new release describing the high-level changes.
