@@ -25,7 +25,7 @@ This page documents how to make a Kite release. Pre-requisites:
 * Check that `previous.project.version` in the top-level _pom.xml_ is the version of the previous release.
 * Generate the site documentation locally and read it through. Is anything missing (e.g. new features)? If so, then add more documentation. Are there any new packages that we shouldn't be publishing Javadoc for?
 ```bash
-export MAVEN_OPTS=-Xmx512m
+export MAVEN_OPTS=-Xmx1g
 mvn post-site site:stage -DstagingDirectory=/tmp/kite-stage -DtopSiteURL=http://kite-sdk.org
 open /tmp/kite-stage/docs/*/index.html
 ```
@@ -61,7 +61,7 @@ mvn release:perform -Prelease -Darguments="-DskipTests"
 ### Publish the docs
 Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md).
 ```bash
-export MAVEN_OPTS=-Xmx512m
+export MAVEN_OPTS=-Xmx1g
 export REMOTE=origin
 cd kite-docs
 jekyll build
