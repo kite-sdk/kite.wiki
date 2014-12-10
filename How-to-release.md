@@ -60,6 +60,8 @@ mvn release:perform -Prelease -Darguments="-DskipTests"
 
 ### Publish the docs
 Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md).
+If you get an error running `mvn site-deploy`, check that your email is listed on your [github profile page](https://github.com/settings/profile); see discussion [here](https://github.com/github/maven-plugins/issues/69). 
+
 ```bash
 export MAVEN_OPTS=-Xmx1g
 export REMOTE=origin
