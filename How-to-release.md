@@ -87,7 +87,7 @@ git commit -am "${COMMIT_PREFIX} Update jdiff files."
 git push $REMOTE master
 ```
 
-### Update kite-examples and associated integration tests
+### Update kite-examples
 * Create a new branch for the current version:
 ```bash
 # in the kite-examples project
@@ -102,9 +102,9 @@ done
 # Edit all POMs that reference Kite to use the current version, unfortunately we can't use mvn versions:update-parent since the version isn't in Maven central yet
 SNAPSHOT_VERSION=... # e.g. 0.9.1-SNAPSHOT
 find . -name pom.xml | xargs $SED "s|<version>$SNAPSHOT_VERSION</version>|<version>$VERSION</version>|"
-# build so the integration tests can run
+# run the integration tests
 for module in $(ls -d -- */); do
-  (cd $module; mvn clean install)
+  (cd $module; mvn clean verify; if [ $? -ne 0 ]; then break; fi)
 done
 git commit -am "${COMMIT_PREFIX} Update stable examples for version $VERSION"
 git push $REMOTE $VERSION
@@ -121,36 +121,6 @@ done
 find . -name pom.xml | xargs $SED "s|<version>$VERSION</version>|<version>$NEW_VERSION</version>|"
 git commit -am "${COMMIT_PREFIX} Update snapshot examples for version $NEW_VERSION"
 git push $REMOTE snapshot
-```
-* Update `kite-examples-integration-tests` for the new version and run against the QuickStart VM:
-```bash
-# in the kite-examples-integration-tests project
-VERSION=... # e.g., 0.10.0
-git checkout master
-git checkout -b $VERSION
-git merge -X theirs snapshot # merge all changes from snapshot
-mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
-# Edit all POMs that reference Kite to use the new, non-snapshot version
-find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$VERSION</kite-version>|"
-git diff
-# run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
-mvn clean verify
-git commit -am "${COMMIT_PREFIX} Update to use version $VERSION artifacts."
-git push $REMOTE $VERSION:$VERSION
-```
-* Update the snapshot branch too:
-```bash
-NEW_VERSION=... # e.g., 0.10.1-SNAPSHOT
-git checkout snapshot
-git merge -X theirs $VERSION # merge all changes from master
-mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false
-# Edit all POMs that reference Kite to use the new, non-snapshot version
-find . -name pom.xml | xargs $SED "s|<kite-version>.*</kite-version>|<kite-version>$NEW_VERSION</kite-version>|"
-git diff
-# run the tests (see instructions at https://github.com/kite-sdk/kite-examples-integration-tests)
-mvn clean verify
-git commit -am "${COMMIT_PREFIX} Prepare for next development iteration $NEW_VERSION"
-git push $REMOTE snapshot:snapshot
 ```
 
 ### Post-release sanity checks
@@ -174,7 +144,7 @@ git commit -am "${COMMIT_PREFIX} Update 'current' link to $VERSION."
 git push $REMOTE gh-pages
 git checkout master
 ```
-* Update the `master` branches for both kite-examples and kite-examples-integration-tests
+* Update the `master` branches for kite-examples
 ```bash
 export VERSION=...
 git checkout master
