@@ -129,7 +129,7 @@ git push $REMOTE snapshot
 
 ### Synchronize with Maven Central
 * Log in to https://oss.sonatype.org/#stagingRepositories and release your staging repo.
-* Wait until the artifacts are in [Maven Central|http://repo1.maven.org/maven2/org/kitesdk/kite-parent/]
+* Wait until the artifacts are in [Maven Central](http://repo1.maven.org/maven2/org/kitesdk/kite-parent/)
 
 ### Post-release tasks
 * Update _current_ docs link to point to the new release: 
