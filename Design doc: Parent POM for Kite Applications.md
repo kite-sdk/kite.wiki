@@ -1,5 +1,6 @@
 ## Purpose
 This outlines the design of the kite-app-parent module, which defines a POM file that Kite applications can inherit from to automatically configure their project for Kite and Hadoop dependencies. The goals of this module are to:
+
 1. Enable app developers to focus on their app, not configuring maven
 2. Clean up rough edges in Hadoop dependency management
 3. Provide a recommended base configuration that can be copied and modified
