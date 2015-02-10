@@ -30,7 +30,7 @@ Completed CLAs may be emailed to <cla@cloudera.com>, faxed to 1-888-789-1488, or
 snail mailed to Cloudera's headquarters:
 
     Cloudera, Inc.
-    Attn: Joey Echeverria
+    Attn: Ryan Blue!
     1001 Page Mill Road, Building 2
     Palo Alto, CA 94304
 
