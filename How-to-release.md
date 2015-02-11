@@ -27,7 +27,7 @@ This page documents how to make a Kite release. Pre-requisites:
 ```bash
 export MAVEN_OPTS=-Xmx1g
 mvn post-site site:stage -DstagingDirectory=/tmp/kite-stage -DtopSiteURL=http://kite-sdk.org
-open /tmp/kite-stage/docs/*/index.html
+open /tmp/kite-stage/docs/*/apidocs/index.html 
 ```
 * Check _target/site/jdiff/missingSinces.txt_ for missing javadoc documentation and @since tags and fix anything that it reports.
 
