@@ -35,7 +35,7 @@ open /tmp/kite-stage/docs/*/index.html
 * File a Task in [JIRA](https://issues.cloudera.org/browse/CDK) for the release. You'll reference this JIRA number in release commits.
 * In [JIRA](https://issues.cloudera.org/browse/CDK), create a new release version for the release _after_ the one you are doing.
 * If there are any open issues against the release, then fix them or push them to the next release.
-* Update _kite-docs/release_notes.md_ with a section for the new release describing the high-level changes.
+* Update _kite-docs/release-notes.md_ with a section for the new release describing the high-level changes.
 * Push all your changes.
 
 ### Do the release
