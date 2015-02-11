@@ -59,28 +59,13 @@ mvn release:perform -Prelease -Darguments="-DskipTests"
 * Log in to https://oss.sonatype.org/#stagingRepositories and make a note of the URL of your staging repository. 
 
 ### Publish the docs
-Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md).
-If you get an error running `mvn site-deploy`, check that your email is listed on your [github profile page](https://github.com/settings/profile); see discussion [here](https://github.com/github/maven-plugins/issues/69). 
+Before you publish the docs, be sure that you've checked out the [kite-docs project](https://github.com/kite-sdk/kite-docs) and you can build it according to the [README instructions](https://github.com/kite-sdk/kite-docs/blob/master/README.md). 
 
-```bash
-export MAVEN_OPTS=-Xmx1g
-export REMOTE=origin
-cd kite-docs
-jekyll build
-cd ../kite
-git checkout release-$VERSION
-mvn site-deploy
-git checkout -b gh-pages $REMOTE/gh-pages
-cp -r ../kite-docs/_site docs/$VERSION/guide
-git add docs/$VERSION/guide
-git commit -m "${COMMIT_PREFIX} Add content for guide version $VERSION"
-git push $REMOTE gh-pages
-git checkout master
-```
-Then check in the jdiff files for the release:
+In the Kite repository, check in the jdiff files for the release:
 * Copy and commit the jdiff XML file:
 ```bash
-cp ./target/site/jdiff/*.xml ./src/jdiff/
+git checkout master
+cp /tmp/kite-stage/docs/$VERSION/jdiff/*.xml ./src/jdiff/
 git add src/jdiff
 vi pom.xml # Update `previous.project.version` in the top-level _pom.xml_ to be the new version number.
 git commit -am "${COMMIT_PREFIX} Update jdiff files."
