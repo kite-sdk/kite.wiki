@@ -137,7 +137,7 @@ git checkout master
 git reset --hard $VERSION
 git push $REMOTE master
 ```
-* In JIRA, under [Manage Versions](https://issues.cloudera.org/secure/project/ManageVersions.jspa?pid=10143), click 'release' to show the version is released.
+* In JIRA, under [Manage Versions](https://issues.cloudera.org/plugins/servlet/project-config/CDK/versions), click 'release' to show the version is released.
 
 ### Announce the release
 * Consult a previous release for an example.
