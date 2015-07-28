@@ -39,7 +39,7 @@ snail mailed to Cloudera's headquarters:
 
 ### Create a JIRA Account
 
-Kite uses JIRA to track bugs, feature requests, documentation enhancements, and any other task related to the project. In order to submit issues, you must first create an account on our tracker. To create an account, simply fill out and submit [the sign up form](cloudera-jira). The only prerequisite is an e-mail address. After you sign up, you'll be asked to confirm your e-mail address by clicking on a link sent to your inbox.
+Kite uses JIRA to track bugs, feature requests, documentation enhancements, and any other task related to the project. In order to submit issues, you must first create an account on our tracker. To create an account, simply fill out and submit [the sign up form][cloudera-jira]. The only prerequisite is an e-mail address. After you sign up, you'll be asked to confirm your e-mail address by clicking on a link sent to your inbox.
 
 [cloudera-jira]: https://issues.cloudera.org/secure/Signup!default.jspa "Cloudera JIRA"
 
