@@ -215,7 +215,7 @@ $ javac -cp /usr/lib/hadoop/*:/usr/lib/hadoop-mapreduce/* WordCount.java -d buil
 ```
 Create a Jar file for the WordCount application.
 ```Shell
-$ jar -cvf word_count.jar -C build/ .
+$ jar -cvf wordcount.jar -C build/ .
 ```
 Run the WordCount application from the Jar file, passing the paths to the input and output directories in HDFS.
 ```Shell
